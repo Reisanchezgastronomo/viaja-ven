@@ -48,7 +48,7 @@ export function GET() {
         <div style={{ display: "flex", alignItems: "center", gap: "16px", zIndex: 1 }}>
           <div style={{ width: 14, height: 14, borderRadius: "50%", background: "#C9A96A", display: "flex" }} />
           <div style={{ fontSize: 27, letterSpacing: "2.2px", fontWeight: 700, color: "#1A3B35", display: "flex" }}>
-            VENEZUELA AUTÉNTICA
+            VIAJA
           </div>
         </div>
         <div
@@ -73,12 +73,12 @@ export function GET() {
               color: "#16352F",
             }}
           >
-            <span>Del valor de un territorio</span>
-            <span>a experiencias gastronómicas</span>
-            <span>organizadas.</span>
+            <span>Plataforma de turismo</span>
+            <span>gastronómico</span>
+            <span>Destinos de Valor</span>
           </div>
           <div style={{ display: "flex", fontSize: 27, color: "#8A6A33", fontWeight: 600 }}>
-            VIAJA · Demostrador de Colonia Tovar
+            Experiencias · Rutas · Identidad · Negocio
           </div>
         </div>
         <div
@@ -100,7 +100,7 @@ export function GET() {
             Rei Sánchez | Dirección Ejecutiva
           </div>
           <div style={{ display: "flex", fontSize: 16, color: "#E7D9BA" }}>
-            Prototipo ilustrativo · Sin reservas ni pagos
+            Venezuela Auténtica
           </div>
         </div>
       </div>
