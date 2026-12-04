@@ -23,13 +23,13 @@ const playfair = Playfair_Display({
 
 // Dominio público de la plataforma. Debe coincidir con la URL que se comparte.
 const siteUrl = "https://viaja-ven-rei-sanchez.vercel.app";
-const shareImage = siteUrl + "/api/og?v=3";
+const shareImage = siteUrl + "/api/og?v=4";
 const pageTitle = "VIAJA | Plataforma de turismo gastronómico";
 const shareDescription = "Conectamos rutas, marcas y experiencias gastronómicas para transformar territorios en destinos de valor y generar nuevas oportunidades de negocio.";
 
 export const metadata: Metadata = {
-  title: pageTitle,
-  description: shareDescription,
+  title: pageTitle + " · Venezuela Auténtica",
+  description: shareDescription + " VIAJA forma parte de Venezuela Auténtica.",
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: siteUrl,
@@ -39,16 +39,16 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: pageTitle,
-    description: shareDescription,
+    title: pageTitle + " · Venezuela Auténtica",
+    description: shareDescription + " VIAJA forma parte de Venezuela Auténtica.",
     url: siteUrl,
-    siteName: "VIAJA",
+    siteName: "Venezuela Auténtica",
     images: [
       {
         url: shareImage,
         width: 1200,
         height: 630,
-        alt: "Venezuela Auténtica | VIAJA. Del valor de un territorio a experiencias gastronómicas organizadas.",
+        alt: "Venezuela Auténtica · VIAJA | Plataforma de turismo gastronómico",
         type: "image/png",
       },
     ],
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: pageTitle,
-    description: shareDescription,
+    title: pageTitle + " · Venezuela Auténtica",
+    description: shareDescription + " VIAJA forma parte de Venezuela Auténtica.",
     images: [shareImage],
   },
 };

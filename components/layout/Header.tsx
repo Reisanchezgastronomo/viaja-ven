@@ -44,7 +44,7 @@ export default function Header() {
                     <div className={`relative transition-all duration-500 ${isTransparent ? 'brightness-0 invert' : ''}`}>
                         <Image
                             src="/logo.svg"
-                            alt="VIAJA logo"
+                            alt="Venezuela Auténtica"
                             width={32}
                             height={32}
                             className="w-8 h-8 transition-transform group-hover:rotate-[360deg] duration-700"
@@ -52,10 +52,10 @@ export default function Header() {
                         />
                     </div>
                     <span
-                        className={`font-[family-name:var(--font-display)] font-bold text-xl tracking-tight italic transition-colors duration-300 ${isTransparent ? 'text-white' : 'text-primary-dark'
+                        className={`font-[family-name:var(--font-display)] font-bold text-base sm:text-lg tracking-tight italic transition-colors duration-300 ${isTransparent ? 'text-white' : 'text-primary-dark'
                             }`}
                     >
-                        VIAJA
+                        Venezuela Auténtica
                     </span>
                 </Link>
 

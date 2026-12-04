@@ -48,6 +48,7 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/70" />
 
           <div className="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 text-center">
+            <p className="mb-4 text-sm sm:text-base font-semibold uppercase tracking-widest text-white">Venezuela Auténtica</p>
             {/* Animated headline — word by word */}
             <h1 className="font-[family-name:var(--font-display)] italic font-bold !text-white text-3xl sm:text-5xl lg:text-6xl leading-tight mb-3 drop-shadow-xl">
               {HERO_WORDS_L1.map((word, i) => (
@@ -127,9 +128,9 @@ export default function HomePage() {
 
         <section id="identidad" aria-label="Sobre el ecosistema" className="border-y border-line bg-white px-4 py-7 sm:px-6">
           <div className="mx-auto max-w-7xl">
-            <p className="text-sm font-semibold text-gray-900">Venezuela Auténtica · una iniciativa de Rei Sánchez | Dirección Ejecutiva</p>
+            <p className="text-sm font-semibold text-gray-900">Venezuela Auténtica · Ecosistema de turismo gastronómico</p>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-text-muted">
-              Convertimos la identidad gastronómica de un destino en experiencias turísticas de valor. INTEGRA mejora cómo funcionan
+              VIAJA forma parte de Venezuela Auténtica, un ecosistema impulsado por Rei Sánchez | Dirección Ejecutiva. Convertimos la identidad gastronómica de un destino en experiencias turísticas de valor. INTEGRA mejora cómo funcionan
               los negocios; Sello Valor prepara la evaluación de estándares; VIAJA articula rutas, marcas y experiencias; SCI registra preferencias para generar inteligencia comercial.
               Este es el demostrador de Colonia Tovar, con información ilustrativa y sin compras ni sellos otorgados.
             </p>

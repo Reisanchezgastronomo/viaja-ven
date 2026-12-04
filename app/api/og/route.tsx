@@ -48,7 +48,7 @@ export function GET() {
         <div style={{ display: "flex", alignItems: "center", gap: "16px", zIndex: 1 }}>
           <div style={{ width: 14, height: 14, borderRadius: "50%", background: "#C9A96A", display: "flex" }} />
           <div style={{ fontSize: 27, letterSpacing: "2.2px", fontWeight: 700, color: "#1A3B35", display: "flex" }}>
-            VIAJA
+            VENEZUELA AUTÉNTICA
           </div>
         </div>
         <div
@@ -73,7 +73,7 @@ export function GET() {
               color: "#16352F",
             }}
           >
-            <span>Plataforma de turismo</span>
+            <span>VIAJA · Plataforma de turismo</span>
             <span>gastronómico</span>
             <span>Destinos de Valor</span>
           </div>
@@ -100,7 +100,7 @@ export function GET() {
             Rei Sánchez | Dirección Ejecutiva
           </div>
           <div style={{ display: "flex", fontSize: 16, color: "#E7D9BA" }}>
-            Venezuela Auténtica
+            Ecosistema de turismo gastronómico
           </div>
         </div>
       </div>

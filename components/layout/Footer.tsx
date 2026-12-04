@@ -46,17 +46,17 @@ export default function Footer() {
                         <Link href="/" className="flex items-center gap-2 mb-4 group">
                             <Image
                                 src="/logo.svg"
-                                alt="VIAJA logo"
+                                alt="Venezuela Auténtica"
                                 width={28}
                                 height={28}
                                 className="w-7 h-7 transition-transform group-hover:rotate-90 duration-500"
                             />
                             <span className="font-[family-name:var(--font-display)] font-bold text-xl tracking-tight text-primary-dark italic">
-                                VIAJA
+                                Venezuela Auténtica
                             </span>
                         </Link>
                         <p className="text-sm text-text-muted leading-relaxed max-w-xs mb-6">
-                            Plataforma de turismo gastronómico. El demostrador de Colonia Tovar contiene experiencias ilustrativas; Sello Valor está en desarrollo.
+                            VIAJA es la plataforma de turismo gastronómico del ecosistema Venezuela Auténtica. El demostrador de Colonia Tovar contiene experiencias ilustrativas; Sello Valor está en desarrollo.
                         </p>
 
                         <div className="mb-5 flex flex-wrap gap-3 text-xs font-semibold">
@@ -121,7 +121,7 @@ export default function Footer() {
 
                 <div className="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p className="text-xs text-text-muted">
-                        © {new Date().getFullYear()} VIAJA · Turismo Gastronómico. Todos los derechos reservados.
+                        © {new Date().getFullYear()} Venezuela Auténtica · VIAJA. Todos los derechos reservados.
                     </p>
                     <p className="text-xs text-text-muted">
                         Hecho con ❤️ desde Colonia Tovar
