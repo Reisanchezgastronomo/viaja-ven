@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   calidad:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
