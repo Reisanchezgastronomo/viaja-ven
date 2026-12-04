@@ -28,7 +28,7 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variantClasses: Record<ButtonVariant, string> = {
     primary:
-        'bg-accent-hot text-white font-medium hover:bg-accent-soft active:scale-[0.97] shadow-sm hover:shadow-md hover:shadow-accent-hot/20 disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none',
+        'bg-primary-dark text-white font-medium hover:bg-[#86123D] active:scale-[0.97] shadow-sm hover:shadow-md hover:shadow-accent-hot/20 disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none',
     secondary:
         'border border-primary-soft text-primary font-medium hover:bg-primary-soft/10 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none',
     ghost:

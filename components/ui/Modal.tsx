@@ -52,13 +52,13 @@ export default function Modal({
             ref={dialogRef}
             aria-modal="true"
             aria-label={title || 'Modal'}
-            className="fixed inset-0 z-50 m-0 flex min-h-screen w-screen items-end sm:items-center justify-center bg-transparent p-0 backdrop:bg-black/50"
+            className="fixed inset-0 z-50 m-0 flex min-h-dvh max-h-none w-screen max-w-none items-end sm:items-center justify-center bg-transparent p-0 backdrop:bg-black/50"
             onClick={(e) => {
                 if (e.target === dialogRef.current) onClose();
             }}
         >
             <div
-                className={`relative w-full max-w-lg bg-white rounded-t-2xl sm:rounded-2xl p-6 shadow-xl animate-in ${className}`}
+                className={`relative max-h-dvh w-full max-w-lg overflow-y-auto bg-white rounded-t-2xl sm:rounded-2xl p-6 shadow-xl animate-in ${className}`}
                 role="document"
             >
                 {/* Close button */}
