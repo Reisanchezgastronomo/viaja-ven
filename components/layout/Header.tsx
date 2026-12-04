@@ -9,7 +9,8 @@ import Button from '@/components/ui/Button';
 const navItems = [
     { label: 'Experiencias', href: '/explore' },
     { label: 'Rutas', href: '/#rutas' },
-    { label: 'Planificar', href: '/plan' },
+    { label: 'Identidad', href: '/#identidad' },
+    { label: 'Negocio', href: '/#negocio' },
 ];
 
 export default function Header() {
@@ -43,7 +44,7 @@ export default function Header() {
                     <div className={`relative transition-all duration-500 ${isTransparent ? 'brightness-0 invert' : ''}`}>
                         <Image
                             src="/logo.svg"
-                            alt="VenezueLautentica logo"
+                            alt="VIAJA logo"
                             width={32}
                             height={32}
                             className="w-8 h-8 transition-transform group-hover:rotate-[360deg] duration-700"
@@ -54,14 +55,14 @@ export default function Header() {
                         className={`font-[family-name:var(--font-display)] font-bold text-xl tracking-tight italic transition-colors duration-300 ${isTransparent ? 'text-white' : 'text-primary-dark'
                             }`}
                     >
-                        VenezueLautentica
+                        VIAJA
                     </span>
                 </Link>
 
                 {/* Desktop nav */}
-                <nav className="hidden md:flex items-center gap-8" aria-label="Navegación principal">
+                <nav className="hidden md:flex items-center gap-4 lg:gap-8" aria-label="Navegación principal">
                     {navItems.map((item) => {
-                        const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href.split('#')[0]));
+                        const isActive = pathname === item.href || (!item.href.includes('#') && item.href !== '/' && pathname.startsWith(item.href));
                         return (
                             <Link
                                 key={item.href}
