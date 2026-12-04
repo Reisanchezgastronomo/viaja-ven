@@ -37,21 +37,16 @@ export default function HomePage() {
     <>
       <div className="page-enter">
         {/* ── Hero ── */}
-        <section className="relative h-[90vh] min-h-[560px] max-h-[800px] flex items-center justify-center overflow-hidden">
-          <Image
-            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&h=800&fit=crop"
-            alt="Paisaje montañoso ilustrativo"
-            fill
-            className="object-cover scale-105"
-            priority
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/70" />
-
-          <div className="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <p className="mb-4 text-sm sm:text-base font-semibold uppercase tracking-widest text-white">Venezuela Auténtica</p>
+        <section className="relative overflow-hidden bg-[#F7F1E7] pt-20 md:pt-14 md:grid md:grid-cols-[.96fr_1.04fr] md:min-h-[640px]">
+          <div className="md:order-2 grid h-[260px] sm:h-[340px] md:h-full grid-cols-2 grid-rows-[1.25fr_1fr] gap-1.5 bg-[#F7F1E7]" aria-label="Fotografías ilustrativas de gastronomía">
+            <div className="relative col-span-2 overflow-hidden"><Image src="/images/identidad/charcuteria.webp" alt="Selección de embutidos artesanales" fill className="object-cover" priority sizes="(max-width: 768px) 100vw, 55vw"/></div>
+            <div className="relative overflow-hidden"><Image src="/images/identidad/agricultura.webp" alt="Fresas frescas en una cesta de cosecha" fill className="object-cover" sizes="(max-width: 768px) 50vw, 28vw"/></div>
+            <div className="relative overflow-hidden"><Image src="/images/identidad/bakery.webp" alt="Pan artesanal recién horneado" fill className="object-cover" sizes="(max-width: 768px) 50vw, 28vw"/></div>
+          </div>
+          <div className="relative z-10 w-full md:order-1 self-center px-6 py-10 sm:px-10 lg:px-14 text-left">
+            <p className="mb-4 text-sm sm:text-base font-semibold uppercase tracking-widest text-[#A5472F]">Venezuela Auténtica</p>
             {/* Animated headline — word by word */}
-            <h1 className="font-[family-name:var(--font-display)] italic font-bold !text-white text-3xl sm:text-5xl lg:text-6xl leading-tight mb-3 drop-shadow-xl">
+            <h1 className="font-[family-name:var(--font-display)] font-bold !text-[#26372F] text-3xl sm:text-5xl lg:text-6xl leading-tight mb-4">
               {HERO_WORDS_L1.map((word, i) => (
                 <span
                   key={`l1-${i}`}
@@ -74,44 +69,44 @@ export default function HomePage() {
             </h1>
 
             <p
-              className="hero-word text-white/80 text-base sm:text-lg max-w-lg mx-auto mb-8 leading-relaxed"
+              className="hero-word text-[#625D54] text-base sm:text-lg max-w-lg mb-8 leading-relaxed"
               style={{ animationDelay: '1s' }}
             >
               Conectamos rutas, marcas y experiencias gastronómicas para transformar territorios en destinos de valor y generar nuevas oportunidades de negocio.
             </p>
 
-            <p className="text-white font-semibold text-sm sm:text-base mb-6">Experiencias · Rutas · Identidad · Negocio</p>
+            <p className="text-[#A5472F] font-semibold text-sm sm:text-base mb-6">Experiencias · Rutas · Identidad · Negocio</p>
             {/* Search bar CTA */}
             <button
               onClick={() => setSearchTerm('')}
-              className="hero-word bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-2xl p-1.5 flex items-center gap-2 max-w-xl mx-auto w-full text-left cursor-pointer hover:bg-white/15 hover:shadow-[0_20px_60px_rgba(0,0,0,0.2)] transition-all duration-300"
+              className="hero-word bg-white border border-[#D5C9B7] rounded-2xl shadow-sm p-1.5 flex items-center gap-2 max-w-xl w-full text-left cursor-pointer hover:shadow-md transition-all duration-300"
               style={{ animationDelay: '1.15s' }}
             >
               <div className="flex items-center gap-3 px-4 flex-1">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-white/70 shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-[#625D54] shrink-0">
                   <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.5" />
                   <path d="M16 16l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
                 <div>
-                  <p className="text-sm font-semibold text-white">Experiencias, restaurantes, destinos</p>
-                  <p className="text-xs text-white/70">Explora el demostrador de Colonia Tovar</p>
+                  <p className="text-sm font-semibold text-[#26372F]">Experiencias, restaurantes, destinos</p>
+                  <p className="text-xs text-[#625D54]">Explora el demostrador de Colonia Tovar</p>
                 </div>
               </div>
-              <span className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold shrink-0 shadow-lg">
+              <span className="px-5 py-2.5 rounded-xl bg-[#A5472F] text-white text-sm font-semibold shrink-0 shadow-lg">
                 Buscar
               </span>
             </button>
 
             {/* Floating popular tags */}
             <div
-              className="hero-word flex flex-wrap justify-center gap-2 mt-6"
+              className="hero-word flex flex-wrap gap-2 mt-6"
               style={{ animationDelay: '1.4s' }}
             >
               {POPULAR_TAGS.map((tag) => (
                 <button
                   key={tag}
                   onClick={() => setSearchTerm(tag.split(' ')[0])}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium text-white/90 bg-white/15 backdrop-blur-sm border border-white/20 hover:bg-white/25 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium text-[#625D54] bg-white border border-[#D5C9B7] hover:bg-[#EFE2CF] transition-all cursor-pointer"
                 >
                   {tag}
                 </button>
@@ -119,12 +114,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Scroll indicator */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 scroll-indicator">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-white/60">
-              <path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
         </section>
 
         <section id="identidad" aria-label="Sobre el ecosistema" className="border-y border-line bg-white px-4 py-7 sm:px-6">
@@ -186,7 +175,7 @@ export default function HomePage() {
               Descubre las rutas del territorio
             </h2>
             <p className="text-sm text-text-muted mb-10 max-w-lg">
-              Colonia Tovar · nueve hipótesis de experiencias vinculadas a la identidad del nodo. Curaduría y acuerdos pendientes. Imágenes editoriales generadas, no fotografías documentales.
+              Colonia Tovar · nueve hipótesis de experiencias vinculadas a la identidad del nodo. Curaduría y acuerdos pendientes. Fotografías reales de referencia y patrimonio venezolano; no acreditan proveedores. <a className="underline" href="/images/identidad/creditos.html">Créditos fotográficos.</a>
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -294,7 +283,7 @@ export default function HomePage() {
           className="reveal relative overflow-hidden py-20 sm:py-28"
         >
           {/* Animated gradient BG */}
-          <div className="absolute inset-0 gradient-shift bg-gradient-to-br from-primary-dark via-primary to-accent-hot" />
+          <div className="absolute inset-0 gradient-shift bg-gradient-to-br from-[#873A26] via-[#A5472F] to-[#BC6A3A]" />
 
           {/* Floating shapes */}
           <div className="absolute top-8 left-[10%] w-32 h-32 rounded-full bg-white/5 float" style={{ animationDelay: '0s' }} />

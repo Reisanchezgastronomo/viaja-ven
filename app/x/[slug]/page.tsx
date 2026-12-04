@@ -186,7 +186,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
                     {/* Sticky side card (desktop) */}
                     <div className="hidden lg:block">
                         <div className="sticky top-24 bg-white border border-line rounded-2xl p-6 shadow-sm">
-                            <p className="mb-4 text-sm text-text-muted">Propuesta ilustrativa · precio, actores y condiciones por validar.</p>
+                            <p className="mb-4 text-sm text-text-muted">Propuesta ilustrativa · precio, actores y condiciones por validar. <a href="/images/identidad/creditos.html" className="underline">Créditos fotográficos.</a></p>
                             <Button onClick={handleTogglePlan} fullWidth className="mb-3">
                                 {inPlan ? '✓ En tu plan' : 'Agregar al plan'}
                             </Button>

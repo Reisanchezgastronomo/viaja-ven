@@ -25,7 +25,7 @@ export default function ExperienceCard({
             <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
                     src={experience.imageUrl}
-                    alt={'Ilustración editorial generada · '+experience.title}
+                    alt={'Fotografía de referencia · '+experience.title}
                     fill
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-108"
                     sizes="(max-width: 640px) 80vw, (max-width: 1024px) 33vw, 25vw"

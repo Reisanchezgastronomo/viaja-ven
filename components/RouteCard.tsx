@@ -16,14 +16,14 @@ export default function RouteCard({ route }: RouteCardProps) {
         >
             <Image
                 src={route.imageUrl}
-                alt={'Ilustración editorial generada · '+route.title}
+                alt={'Fotografía de referencia · '+route.title}
                 fill
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 sizes="(max-width: 640px) 100vw, 33vw"
             />
 
             {/* Animated gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/90 transition-all duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent group-hover:from-black/90 transition-all duration-500" />
 
             {/* Content at bottom */}
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">

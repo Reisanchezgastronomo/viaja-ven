@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-// Assets propios del MVP. Composición editorial generada, no fotografía documental.
+// Fotografías licenciadas y curadas. Procedencia y créditos en /images/identidad/creditos.html.
 export async function ogArtwork(name: string) {
  if(!/^[a-z]+$/.test(name)) throw new Error('Invalid artwork');
  const bytes=await readFile(join(process.cwd(),'public','images','identidad',name+'.webp'));

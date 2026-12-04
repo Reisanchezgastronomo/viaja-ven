@@ -5,12 +5,12 @@
   --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), 'Playfair Display', Georgia, serif;
 
-  /* Brand palette — derived from logo (pink-crimson pinwheel) */
-  --color-primary-dark: #A01548;
-  --color-primary: #D63B63;
-  --color-primary-soft: #E8446D;
-  --color-accent-hot: #FF3366;
-  --color-accent-soft: #F9A8B8;
+  /* VIAJA: editorial gastronómica, marfil y terracota; verde institucional como apoyo. */
+  --color-primary-dark: #873A26;
+  --color-primary: #A5472F;
+  --color-primary-soft: #BC6A3A;
+  --color-accent-hot: #C78B3F;
+  --color-accent-soft: #F0D8B3;
 
   /* Neutrals */
   --color-text-main: #475467;

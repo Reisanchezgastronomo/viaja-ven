@@ -24,7 +24,7 @@ const playfair = Playfair_Display({
 
 // Dominio público de la plataforma. Debe coincidir con la URL que se comparte.
 const siteUrl = siteOrigin();
-const shareImage = siteUrl + "/api/og?v=5";
+const shareImage = siteUrl + "/api/og?v=6";
 const pageTitle = "VIAJA | Plataforma de turismo gastronómico";
 const shareDescription = "Conectamos rutas, marcas y experiencias gastronómicas para transformar territorios en destinos de valor y generar nuevas oportunidades de negocio.";
 

@@ -34,7 +34,7 @@ export default function ExperienceExplorer({ slug }: { slug?: string }) {
                     </p>
                 </div>
 
-                <p className="mx-auto max-w-7xl px-4 pb-4 text-xs text-text-muted">Experiencias demostrativas; actores, disponibilidad y condiciones por validar. Imágenes editoriales generadas.</p>
+                <p className="mx-auto max-w-7xl px-4 pb-4 text-xs text-text-muted">Experiencias demostrativas; actores, disponibilidad y condiciones por validar. Fotografías reales de referencia; <a href="/images/identidad/creditos.html" className="underline">créditos y procedencia.</a></p>
                 {route && <Link href={'/plan?ruta='+route.slug} className="mx-auto block max-w-7xl px-4 pb-4 font-semibold text-primary underline">Probar esta ruta en el planificador →</Link>}
                 {route && <Link className="mx-auto block max-w-7xl px-4 pb-4 text-primary underline" href="/explore">Ver todas las experiencias</Link>}
                 {/* Filters */}
