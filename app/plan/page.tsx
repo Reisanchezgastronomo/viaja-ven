@@ -4,6 +4,8 @@ import { Suspense, useState, useCallback, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getAnchorProposal, generateAnchorItinerary } from '@/lib/anchor-proposals';
+import { segmentOptions, normalizeSegment } from '@/lib/segments';
+import { getRouteBySlug, routeExperiences } from '@/lib/mock/routes';
 import Button from '@/components/ui/Button';
 import Stepper from '@/components/ui/Stepper';
 import Toast from '@/components/ui/Toast';
@@ -11,7 +13,7 @@ import ConfirmationModal from '@/components/ConfirmationModal';
 import ItineraryTimeline from '@/components/ItineraryTimeline';
 import { usePlan } from '@/lib/plan-context';
 import { generateItinerary } from '@/lib/mock/recommend';
-import type { Category, TimeOfDay, PriceTier, Pace } from '@/lib/types';
+import type { TimeOfDay, PriceTier, Pace } from '@/lib/types';
 
 function localDateISO() {
     const d = new Date();
@@ -26,14 +28,7 @@ const timeChips: { value: TimeOfDay; label: string; subLabel: string; icon: stri
     { value: 'tarde', label: '02:00 PM', subLabel: 'Tarde', icon: '🌇' },
 ];
 
-const interestOptions: { value: Category; label: string; icon: string }[] = [
-    { value: 'café y postres', label: 'Café y postres', icon: '☕' },
-    { value: 'comida típica', label: 'Comida típica', icon: '🍽️' },
-    { value: 'cerveza artesanal', label: 'Cerveza artesanal', icon: '🍺' },
-    { value: 'paseos cortos', label: 'Paseos cortos', icon: '🚶' },
-    { value: 'familiar', label: 'Familiar', icon: '👨‍👩‍👧' },
-    { value: 'alemana', label: 'Comida alemana', icon: '🥨' },
-];
+const interestOptions = segmentOptions;
 
 const budgetOptions: { value: PriceTier; label: string; icon: string }[] = [
     { value: 'económico', label: 'Económico', icon: '$' },
@@ -89,7 +84,9 @@ export default function PlanPage() {
 }
 function Planner() {
     const router = useRouter();
-    const anchor = getAnchorProposal(useSearchParams().get('ancla'));
+    const params = useSearchParams();
+    const anchor = getAnchorProposal(params.get('ancla'));
+    const preset = getRouteBySlug(params.get('ruta'));
     const { state, dispatch } = usePlan();
     const [step, setStep] = useState(1);
     const [showModal, setShowModal] = useState(false);
@@ -127,16 +124,16 @@ function Planner() {
     };
 
     const handleGenerateItinerary = useCallback(() => {
-        const itinerary = anchor ? generateAnchorItinerary(anchor,selections) : generateItinerary(selections, state.selectedExperiences);
+        const itinerary = anchor ? generateAnchorItinerary(anchor,selections) : generateItinerary(selections, preset ? routeExperiences(preset.slug) : state.selectedExperiences, Boolean(preset));
         dispatch({ type: 'SET_ITINERARY', payload: itinerary });
         setShowResult(true);
         setShowConfetti(true);
         setShowToast(true);
         setTimeout(() => setShowConfetti(false), 2500);
-    }, [anchor, selections, state.selectedExperiences, dispatch]);
+    }, [anchor, preset, selections, state.selectedExperiences, dispatch]);
 
     const canProceedStep1 = selections.date && selections.date >= localDateISO() && selections.timeOfDay;
-    const canProceedStep2 = selections.groupSize > 0 && (Boolean(anchor) || selections.interests.length > 0);
+    const canProceedStep2 = selections.groupSize > 0 && (Boolean(anchor || preset) || selections.interests.some(i=>Boolean(normalizeSegment(i))));
     const canProceedStep3 = selections.budget && selections.pace;
 
     const now = new Date();
@@ -157,6 +154,7 @@ function Planner() {
             {showConfetti && <Confetti />}
 
             <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-20 pb-8">
+                {preset && !anchor && <div className="mb-5 rounded-2xl bg-[#16352F] p-5 text-white"><Link className="text-xs underline text-[#E0C38A]" href={'/explore?route='+preset.slug}>← Volver a la ruta</Link><p className="mt-2 font-semibold text-lg">{preset.title}</p><p className="mt-1 text-sm text-white/80">Nodo Colonia Tovar · Ruta demostrativa, condiciones por validar.</p></div>}
                 {anchor && <div className="mb-5 rounded-2xl bg-[#16352F] p-5 text-white"><Link className="text-xs underline text-[#E0C38A]" href={"/con/"+anchor.slug}>← Volver a la propuesta</Link><p className="mt-2 font-semibold text-lg">VIAJA con {anchor.company}</p><p className="mt-1 text-sm text-white/80">{anchor.routeTitle} · Ruta demostrativa. No es una reserva ni tiene precio confirmado.</p></div>}
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6">
@@ -178,7 +176,7 @@ function Planner() {
                 </div>
 
                 {!showResult && (
-                    <Stepper currentStep={step} totalSteps={3} labels={anchor ? ["Fecha y horario", "Personas", "Presupuesto y ritmo"] : stepLabels} />
+                    <Stepper currentStep={step} totalSteps={3} labels={anchor || preset ? ["Fecha y horario", "Personas", "Presupuesto y ritmo"] : stepLabels} />
                 )}
 
                 {/* ── Step 1: Date & Time ── */}
@@ -311,9 +309,9 @@ function Planner() {
                         </div>
 
                         {/* Interests */}
-                        {anchor ? <div className="rounded-xl bg-surface p-4 text-sm"><strong>Ruta seleccionada:</strong> {anchor.routeTitle}. La empresa ancla abre y cierra el recorrido.</div> : <div>
-                            <p className="font-medium text-sm text-[#1D2939] mb-2">Intereses</p>
-                            <p className="text-xs text-text-muted mb-4">Selecciona al menos uno para personalizar tu ruta.</p>
+                        {anchor || preset ? <div className="rounded-xl bg-surface p-4 text-sm"><strong>Ruta seleccionada:</strong> {anchor?.routeTitle || preset?.title}. {anchor ? 'La empresa ancla abre y cierra el recorrido.' : 'Las paradas corresponden a esta hipótesis de producto.'}</div> : <div>
+                            <p className="font-medium text-sm text-[#1D2939] mb-2">Descubre la identidad de tu destino</p>
+                            <p className="text-xs text-text-muted mb-4">Selecciona las expresiones gastronómicas que te gustaría experimentar.</p>
                             <div className="grid grid-cols-2 gap-3">
                                 {interestOptions.map((opt) => {
                                     const isSelected = selections.interests.includes(opt.value);
@@ -396,7 +394,7 @@ function Planner() {
                                 })}
                             </div>
                             <p className="text-xs text-text-muted mt-2">
-                                {anchor ? 'Preferencia orientativa; no representa una tarifa ni servicios incluidos.' : 'Incluye comidas, entradas y transporte local.'}
+                                Preferencia orientativa; no representa una tarifa ni servicios incluidos.
                             </p>
                         </div>
 

@@ -4,11 +4,11 @@ import { useState } from 'react';
 import ExperienceCard from '@/components/ExperienceCard';
 import FiltersBar from '@/components/FiltersBar';
 import Link from 'next/link';
-import { routes } from '@/lib/mock/routes';
+import { getRouteBySlug } from '@/lib/mock/routes';
 import { experiences } from '@/lib/mock/experiences';
 
 export default function ExperienceExplorer({ slug }: { slug?: string }) {
-    const route = routes.find(item => item.slug === slug);
+    const route = getRouteBySlug(slug);
     const pool = route ? route.experienceSlugs.flatMap(slug => experiences.filter(item => item.slug === slug)) : experiences;
     const [activeCategory, setActiveCategory] = useState('all');
 
@@ -22,7 +22,7 @@ export default function ExperienceExplorer({ slug }: { slug?: string }) {
         <div className="page-enter">
             {/* Header */}
             <div className="bg-surface border-b border-line">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-6">
                     <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">
                         Descubre
                     </p>
@@ -30,10 +30,12 @@ export default function ExperienceExplorer({ slug }: { slug?: string }) {
                         {route?.title || 'Explora experiencias'}
                     </h1>
                     <p className="text-sm text-text-muted max-w-md">
-                        {route?.description || 'Elige restaurantes, cafés y actividades según tu plan.'}
+                        {route?.description || 'Descubre expresiones de identidad gastronómica del nodo Colonia Tovar.'}
                     </p>
                 </div>
 
+                <p className="mx-auto max-w-7xl px-4 pb-4 text-xs text-text-muted">Experiencias demostrativas; actores, disponibilidad y condiciones por validar.</p>
+                {route && <Link href={'/plan?ruta='+route.slug} className="mx-auto block max-w-7xl px-4 pb-4 font-semibold text-primary underline">Probar esta ruta en el planificador →</Link>}
                 {route && <Link className="mx-auto block max-w-7xl px-4 pb-4 text-primary underline" href="/explore">Ver todas las experiencias</Link>}
                 {/* Filters */}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-5">

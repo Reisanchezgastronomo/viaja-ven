@@ -49,11 +49,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
         .filter((e) => e.category === experience.category && e.id !== experience.id)
         .slice(0, 3);
 
-    const priceTierLabel: Record<string, string> = {
-        económico: 'Económico',
-        medio: 'Medio',
-        premium: 'Premium',
-    };
+    
 
     return (
         <div className="page-enter">
@@ -84,7 +80,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
 
                 {/* Featured badge */}
                 <div className="absolute bottom-6 left-4 sm:left-6 z-10">
-                    <Badge variant="category" className="mb-2">Experiencia destacada</Badge>
+                    <Badge variant="category" className="mb-2">Experiencia demostrativa</Badge>
                 </div>
             </section>
 
@@ -128,7 +124,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
                             <div>
                                 <p className="text-xs text-text-muted mb-1">Presupuesto</p>
                                 <p className="text-sm font-medium text-text-main">
-                                    {priceTierLabel[experience.priceTier]}
+                                    Por validar
                                 </p>
                             </div>
                         </div>
@@ -144,7 +140,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
                         {/* What's included */}
                         <div className="mb-8">
                             <h2 className="font-heading font-semibold text-lg text-[#1D2939] mb-3">
-                                Qué incluye
+                                Contenido propuesto
                             </h2>
                             <ul className="space-y-2">
                                 {experience.includes.map((item) => (
@@ -190,24 +186,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
                     {/* Sticky side card (desktop) */}
                     <div className="hidden lg:block">
                         <div className="sticky top-24 bg-white border border-line rounded-2xl p-6 shadow-sm">
-                            <div className="flex items-center justify-between mb-4">
-                                <div>
-                                    <p className="text-xs text-text-muted">Precio por persona</p>
-                                    <p className="font-heading font-bold text-2xl text-[#1D2939]">
-                                        {experience.pricePerPerson
-                                            ? `$${experience.pricePerPerson}`
-                                            : 'Gratis'}
-                                    </p>
-                                </div>
-                                <div className="flex items-center gap-1 text-sm">
-                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                        <path d="M7 1l1.8 3.65L13 5.24 9.97 8.15l.7 4L7 10.365 3.33 12.15l.7-4L1 5.24l4.2-.59L7 1z" fill="#F59E0B" />
-                                    </svg>
-                                    <span className="font-medium">{experience.rating}</span>
-                                    <span className="text-text-muted">({experience.reviewCount})</span>
-                                </div>
-                            </div>
-
+                            <p className="mb-4 text-sm text-text-muted">Propuesta ilustrativa · precio, actores y condiciones por validar.</p>
                             <Button onClick={handleTogglePlan} fullWidth className="mb-3">
                                 {inPlan ? '✓ En tu plan' : 'Agregar al plan'}
                             </Button>
@@ -223,9 +202,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
             <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-line p-3 flex gap-3 z-30 sticky-cta">
                 <div className="flex-1">
                     <p className="text-xs text-text-muted">
-                        {experience.pricePerPerson
-                            ? `$${experience.pricePerPerson} / persona`
-                            : 'Gratis'}
+                        Demostración · sin precio confirmado
                     </p>
                 </div>
                 <Button onClick={handleTogglePlan} size="md">

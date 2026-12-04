@@ -9,6 +9,7 @@ import {
     type ReactNode,
 } from 'react';
 import type { PlanState, PlanAction, Experience } from '@/lib/types';
+import { normalizeSegment, type Segment } from '@/lib/segments';
 
 const STORAGE_KEY = 'colonia-tovar-plan';
 
@@ -106,7 +107,9 @@ export function PlanProvider({ children }: { children: ReactNode }) {
         if (typeof window === 'undefined') return initial;
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
-            return saved ? JSON.parse(saved) : initial;
+            if(!saved)return initial;
+            const parsed=JSON.parse(saved) as PlanState;
+            return {...parsed,selections:{...parsed.selections,interests:[...new Set(parsed.selections.interests.map(normalizeSegment).filter((i):i is Segment=>Boolean(i)))]}};
         } catch {
             return initial;
         }

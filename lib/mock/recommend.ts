@@ -1,11 +1,12 @@
 import { experiences } from './experiences';
-import type { PlanSelections, Itinerary, ItineraryItem, Experience, Category } from '@/lib/types';
+import type { PlanSelections, Itinerary, ItineraryItem, Experience } from '@/lib/types';
+import { normalizeSegment } from '@/lib/segments';
 
 /**
  * Deterministic recommendation engine.
  * Composes an itinerary based on planner selections.
  */
-export function generateItinerary(selections: PlanSelections, chosen: Experience[] = []): Itinerary {
+export function generateItinerary(selections: PlanSelections, chosen: Experience[] = [], exactRoute=false): Itinerary {
     const {
         date,
         timeOfDay,
@@ -15,59 +16,23 @@ export function generateItinerary(selections: PlanSelections, chosen: Experience
         pace,
     } = selections;
 
-    // 1. Filter experiences by budget
-    const pool = experiences.filter((e) => {
-        if (!budget) return true;
-        if (budget === 'económico') return e.priceTier === 'económico';
-        if (budget === 'medio') return e.priceTier !== 'premium';
-        return true; // premium includes all
-    });
-
-    // 2. Score by interest match
-    const interestSet = new Set<string>(interests as string[]);
-    const scored = pool.map((e) => {
-        let score = 0;
-        if (interestSet.has(e.category)) score += 3;
-        // Broader match: tag-based
-        e.tags.forEach((tag) => {
-            const lower = tag.toLowerCase();
-            interests.forEach((interest) => {
-                if (lower.includes(interest.toLowerCase())) score += 1;
-            });
-        });
-        // Family bonus
-        if (interestSet.has('familiar' as Category) && e.idealFor.some((i) => i.toLowerCase().includes('familia'))) {
-            score += 2;
+    // Preferencias de identidad, no categorías genéricas. Nunca rellenar con un segmento ajeno.
+    const wanted=new Set(interests.map(normalizeSegment).filter(Boolean));
+    const selected=chosen.flatMap(c=>experiences.filter(e=>e.slug===c.slug));
+    const maxItems=pace==='relajado'?3:pace==='intenso'?6:4;
+    if(!exactRoute){
+        const candidates=experiences.filter(e=>wanted.has(normalizeSegment(e.category)));
+        const affordable=(e:Experience)=>budget==='económico'?e.priceTier==='económico':budget==='medio'?e.priceTier!=='premium':true;
+        const ranked=[...candidates.filter(affordable),...candidates.filter(e=>!affordable(e))];
+        for(const interest of wanted){
+            if(selected.length>=maxItems)break;
+            if(selected.some(e=>normalizeSegment(e.category)===interest))continue;
+            const candidate=ranked.find(e=>normalizeSegment(e.category)===interest&&!selected.some(s=>s.id===e.id));
+            if(candidate)selected.push(candidate);
         }
-        return { experience: e, score };
-    });
-
-    scored.sort((a, b) => b.score - a.score);
-
-    // 3. Determine how many items based on pace
-    let maxItems = 4;
-    if (pace === 'relajado') maxItems = 3;
-    if (pace === 'intenso') maxItems = 6;
-
-    // 4. Select top experiences, avoiding duplicates in category
-    const selected = experiences.filter(item => chosen.some(choice => choice.id === item.id));
-
-    for (const { experience } of scored) {
-        if (selected.length >= maxItems) break;
-        // Allow max 2 per category for variety
-        const catCount = selected.filter((s) => s.category === experience.category).length;
-        if (catCount < 2 && !selected.some(item => item.id === experience.id)) {
-            selected.push(experience);
-        }
-    }
-
-    // Fallback: if not enough, add remaining
-    if (selected.length < 3) {
-        for (const exp of pool) {
-            if (selected.length >= maxItems) break;
-            if (!selected.find((s) => s.id === exp.id)) {
-                selected.push(exp);
-            }
+        for(const e of ranked){
+            if(selected.length>=maxItems)break;
+            if(!selected.some(s=>s.id===e.id))selected.push(e);
         }
     }
 

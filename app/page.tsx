@@ -16,7 +16,7 @@ const trending = getTrendingExperiences();
 
 const HERO_WORDS_L1 = ['VIAJA'];
 const HERO_WORDS_L2 = ['Plataforma', 'de', 'turismo', 'gastronómico'];
-const POPULAR_TAGS = ['Café ☕', 'Strudel 🥮', 'Cerveza 🍺', 'Fresas 🍓', 'Chocolate 🍫', 'Fondue 🧀'];
+const POPULAR_TAGS = ['Charcutería 🥓', 'Café ☕', 'Bakery 🥐', 'Agricultura 🍓', 'Cacao 🌱', 'Cervecería 🍺'];
 
 const VALUE_CHAIN = [
   { title: 'Experiencias', detail: 'Descubrir y conectar con la gastronomía de cada territorio.' },
@@ -147,7 +147,7 @@ export default function HomePage() {
         <section id="experiencias" ref={trendingRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <div className="flex items-end justify-between mb-10">
             <div>
-              <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Tendencia</p>
+              <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Identidad territorial</p>
               <h2 className="font-heading font-bold text-2xl sm:text-3xl text-gray-900">
                 Experiencias de muestra
               </h2>
@@ -181,12 +181,12 @@ export default function HomePage() {
         {/* ── Curated Routes ── */}
         <section id="rutas" className="bg-surface py-16 sm:py-24">
           <div ref={routesRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6">
-            <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Rutas curadas</p>
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-white mb-3">
-              Rutas para disfrutar
+            <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Rutas de identidad · MVP</p>
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-gray-900 mb-3">
+              Descubre las rutas del territorio
             </h2>
             <p className="text-sm text-text-muted mb-10 max-w-lg">
-              Recorridos curados para diferentes gustos y estilos de viaje.
+              Colonia Tovar · nueve hipótesis de experiencias vinculadas a la identidad del nodo. Curaduría y acuerdos pendientes.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -199,7 +199,7 @@ export default function HomePage() {
 
             <div className="text-center mt-10">
               <Button href="/explore" variant="secondary">
-                Ver todas las rutas
+                Explorar todas las experiencias
               </Button>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { Experience } from '@/lib/types';
 
-export const experiences: Experience[] = [
+const legacyExperiences: Experience[] = [
     {
         id: '1',
         slug: 'la-casita-del-fondue',
@@ -291,6 +291,45 @@ export const experiences: Experience[] = [
     },
 ];
 
+// Conservar slugs, imágenes y estructura; retirar nombres de proveedores simulados, tarifas y reseñas ficticias.
+import { segments } from '@/lib/segments';
+const identities: Record<string,{segment:number;title:string;detail:string}> = {
+ 'la-casita-del-fondue':{segment:6,title:'La mesa de tradición alemana',detail:'Interpretar la fondue y otros sabores de tradición local a través de una mesa de identidad.'},
+ 'cerveceria-benitz':{segment:5,title:'El oficio cervecero',detail:'Conocer la tradición cervecera, materias primas y procesos mediante un productor por seleccionar.'},
+ 'restaurante-bergland':{segment:6,title:'Recetario de la montaña',detail:'Explorar recetas tradicionales y su relación con los productos del territorio.'},
+ 'cafe-muhstall':{segment:0,title:'Café de origen · Ritual de montaña',detail:'Descubrir el origen del café, su preparación y su cultura sensorial; procedencia y actores por validar.'},
+ 'chocolates-moritz':{segment:3,title:'Cacao · Del grano a la transformación',detail:'Explorar la identidad del cacao venezolano y su transformación artesanal; sin atribuir producción de cacao a la Colonia.'},
+ 'embutidos-tovarenses':{segment:2,title:'El oficio de la charcutería alemana',detail:'Interpretar el legado charcutero, técnicas y productos de tradición alemana con productores por acordar.'},
+ 'selva-negra-cake':{segment:1,title:'Pastelería de tradición local',detail:'Descubrir la identidad de la pastelería local a través de recetas y oficios artesanales.'},
+ 'fresas-con-crema':{segment:4,title:'Fresas · Del cultivo a la mesa',detail:'Conocer la cadena de valor de la fresa de montaña, su temporada y posibilidades de transformación.'},
+ 'cerveza-negra-artesanal':{segment:5,title:'Fermentación y cultura cervecera',detail:'Explorar procesos, perfiles sensoriales y patrimonio cervecero con actores por confirmar.'},
+ 'pan-artesanal-aleman':{segment:1,title:'Pan artesanal · Tradición y oficio',detail:'Conocer masas, fermentaciones y oficios de panificación local en un formato por acordar.'},
+ 'mermeladas-de-montana':{segment:8,title:'Conservas de frutas de montaña',detail:'Conectar frutos de temporada, transformación artesanal y despensa del territorio.'},
+ 'oktoberfest-platter':{segment:6,title:'La cocina del encuentro',detail:'Interpretar la tradición culinaria alemana a través de platos y productos de la región.'},
+ 'paseo-mirador':{segment:7,title:'Senderos con sabor · Paisajes productivos',detail:'Hipótesis de caminata interpretativa que conecta paisaje, cultivos e identidad gastronómica. Acceso, recorrido y seguridad por verificar.'},
+ 'strudel-de-manzana':{segment:1,title:'Strudel · Patrimonio de la masa',detail:'Conocer una expresión de la repostería tradicional y su vínculo con el oficio artesanal.'},
+ 'mercado-tovarense':{segment:4,title:'Mercados y productores del territorio',detail:'Reconocer productos frescos, estacionalidad y oportunidades de comercialización directa.'},
+ 'bratwurst-tradicional':{segment:2,title:'Bratwurst · Identidad y degustación',detail:'Interpretar la tradición de los embutidos alemanes y posibles experiencias de degustación.'},
+};
+export const experiences: Experience[] = legacyExperiences.map(e=>{
+ const identity=identities[e.slug];
+ return {...e,title:identity.title,category:segments[identity.segment].value,
+  description:identity.detail,shortDescription:identity.detail,locationName:'Colonia Tovar · punto por definir',
+  includes:['Contenido interpretativo propuesto; condiciones por acordar'],rating:0,reviewCount:0,pricePerPerson:undefined};
+});
+function additional(slug:string,segment:number,title:string,detail:string,sourceSlug:string,minutes:number):Experience{
+ const base=experiences.find(e=>e.slug===sourceSlug)!;
+ return {...base,id:'demo-'+slug,slug,category:segments[segment].value,title,description:detail,shortDescription:detail,
+ tags:[segments[segment].value,'Identidad territorial'],durationMinutes:minutes,locationName:'Colonia Tovar · punto por definir'};
+}
+experiences.push(
+ additional('cafe-cultura-sensorial',0,'Café · Cultura sensorial','Comparar métodos y perfiles sensoriales de café; origen y participantes por confirmar.','cafe-muhstall',35),
+ additional('cacao-identidad',3,'Cacao venezolano · Identidad y oficio','Interpretar el origen del cacao y su vínculo con el producto artesanal. No presupone cultivo local.','chocolates-moritz',35),
+ additional('agricultura-estacional',4,'Cultivos de montaña · Identidad productiva','Explorar fresas, duraznos y otros cultivos de temporada con agricultores por seleccionar; cosecha únicamente si se acuerda.','fresas-con-crema',45),
+ additional('licores-de-frutas',5,'Frutas, fermentación y licores artesanales','Interpretar la transformación de frutas locales y las técnicas artesanales de bebidas. Operación y degustación por validar.','mermeladas-de-montana',35),
+ additional('sendero-productores',7,'Caminos de productores','Hipótesis de conexión rural entre paisaje, agricultores y gastronomía, con accesos y condiciones por validar.','paseo-mirador',45),
+ additional('despensa-identidad',8,'Despensa de origen','Explorar conservas, mieles y otros productos de identidad local; oferta y productores por confirmar.','mermeladas-de-montana',35),
+);
 export function getExperienceBySlug(slug: string): Experience | undefined {
     return experiences.find((e) => e.slug === slug);
 }
@@ -301,7 +340,5 @@ export function getExperiencesByCategory(category: string): Experience[] {
 }
 
 export function getTrendingExperiences(): Experience[] {
-    return [...experiences]
-        .sort((a, b) => b.reviewCount - a.reviewCount)
-        .slice(0, 6);
+    return ['embutidos-tovarenses','agricultura-estacional','cerveceria-benitz','pan-artesanal-aleman','cafe-muhstall','paseo-mirador'].flatMap(slug=>experiences.filter(e=>e.slug===slug));
 }

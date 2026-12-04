@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { experiences } from '@/lib/mock/experiences';
+import { segments } from '@/lib/segments';
 
 interface SearchOverlayProps {
     isOpen: boolean;
@@ -13,34 +14,11 @@ interface SearchOverlayProps {
 
 type Tab = 'all' | 'experiencias' | 'restaurantes';
 
-const CATEGORY_TO_TAB: Record<string, Tab> = {
-    'comida típica': 'restaurantes',
-    'alemana': 'restaurantes',
-    'cerveza artesanal': 'restaurantes',
-    'café y postres': 'experiencias',
-    'paseos cortos': 'experiencias',
-    'familiar': 'experiencias',
-};
+const CATEGORY_TO_TAB: Record<string, Tab> = Object.fromEntries(segments.map(s=>[s.value,s.value==='Cocina tradicional del territorio'?'restaurantes':'experiencias']));
 
-const CATEGORY_ICONS: Record<string, string> = {
-    'comida típica': '🍽️',
-    'café y postres': '☕',
-    'cerveza artesanal': '🍺',
-    'paseos cortos': '🚶',
-    'familiar': '👨‍👩‍👧',
-    'alemana': '🥨',
-};
+const CATEGORY_ICONS: Record<string,string> = Object.fromEntries(segments.map(s=>[s.value,s.icon]));
 
-const POPULAR_SEARCHES = [
-    'Fondue',
-    'Cerveza',
-    'Strudel',
-    'Chocolate',
-    'Fresas',
-    'Pan alemán',
-    'Mermelada',
-    'Bratwurst',
-];
+const POPULAR_SEARCHES = segments.map(s=>s.value);
 
 export default function SearchOverlay({ isOpen, onClose, initialQuery = '' }: SearchOverlayProps) {
     const [query, setQuery] = useState('');
@@ -198,7 +176,7 @@ export default function SearchOverlay({ isOpen, onClose, initialQuery = '' }: Se
                         {filteredExperiences.length > 0 ? (
                             <>
                                 <p className="text-xs font-semibold text-text-muted uppercase tracking-wide mb-3">
-                                    {query ? 'Resultados' : 'Actividades populares'}
+                                    {query ? 'Resultados' : 'Experiencias demostrativas'}
                                 </p>
                                 <div className="divide-y divide-line">
                                     {filteredExperiences.map((exp) => (
@@ -259,7 +237,7 @@ export default function SearchOverlay({ isOpen, onClose, initialQuery = '' }: Se
                     {!query && (
                         <div className="px-5 pb-6">
                             <p className="text-xs font-semibold text-text-muted uppercase tracking-wide mb-3">
-                                Búsquedas populares
+                                Segmentos de identidad
                             </p>
                             <div className="flex flex-wrap gap-2">
                                 {POPULAR_SEARCHES.map((term) => (

@@ -1,19 +1,12 @@
 'use client';
+import { segmentOptions } from '@/lib/segments';
 
 interface FiltersBarProps {
     activeCategory: string;
     onCategoryChange: (category: string) => void;
 }
 
-const categories = [
-    { value: 'all', label: 'Todos', icon: '✨' },
-    { value: 'comida típica', label: 'Comida típica', icon: '🍽️' },
-    { value: 'café y postres', label: 'Café y postres', icon: '☕' },
-    { value: 'cerveza artesanal', label: 'Cerveza', icon: '🍺' },
-    { value: 'alemana', label: 'Alemana', icon: '🥨' },
-    { value: 'paseos cortos', label: 'Paseos', icon: '🚶' },
-    { value: 'familiar', label: 'Familiar', icon: '👨‍👩‍👧' },
-];
+const categories = [{ value:'all',label:'Todos',icon:'✨' }, ...segmentOptions];
 
 export default function FiltersBar({
     activeCategory,

@@ -1,10 +1,11 @@
+import type { Segment } from './segments';
 /* ── Domain Types ── */
 
 export type PriceTier = 'económico' | 'medio' | 'premium';
 export type TimeOfDay = 'mañana' | 'mediodía' | 'tarde';
 export type Pace = 'relajado' | 'balanceado' | 'intenso';
 export type GroupType = 'pareja' | 'familia' | 'amigos' | 'solo';
-export type Category =
+export type Category = Segment
     | 'comida típica'
     | 'café y postres'
     | 'cerveza artesanal'

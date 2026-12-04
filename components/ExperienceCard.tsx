@@ -11,11 +11,6 @@ interface ExperienceCardProps {
     showAddToPlan?: boolean;
 }
 
-const priceTierLabel: Record<string, string> = {
-    económico: '$',
-    medio: '$$',
-    premium: '$$$',
-};
 
 export default function ExperienceCard({
     experience,
@@ -62,7 +57,7 @@ export default function ExperienceCard({
 
                 <div className="flex items-center justify-between mt-4 pt-3 border-t border-line/50">
                     <span className="text-sm font-semibold text-gray-900">
-                        {priceTierLabel[experience.priceTier]}
+                        Por validar
                     </span>
                     {showAddToPlan && (
                         <button
