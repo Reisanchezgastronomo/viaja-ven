@@ -1,0 +1,21 @@
+name: Preparar fotografía editorial VIAJA
+on:
+  push:
+    branches: [viaja-evolucion-2026-12-08]
+    paths: ['.github/scripts/viaja-editorial.py']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow==11.3.0
+      - run: python .github/scripts/viaja-editorial.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: viaja-editorial
+          path: /tmp/viaja-editorial/
+          compression-level: 0
+          retention-days: 7
