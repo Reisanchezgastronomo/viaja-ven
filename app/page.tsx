@@ -1,4 +1,5 @@
 'use client';
+import BusinessInquiry from "../components/BusinessInquiry";
 import CaptacionSCI from "../components/CaptacionSCI";
 
 import Image from 'next/image';
@@ -277,6 +278,7 @@ export default function HomePage() {
             <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-3">Para marcas, operadores e instituciones</p>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl mb-4">Desarrollamos destinos de valor</h2>
             <p className="max-w-3xl text-sm leading-relaxed text-text-muted mb-6">Exploremos oportunidades para estructurar experiencias, conectar productores y establecimientos y desarrollar propuestas comerciales vinculadas al territorio. La transformación operativa se articula mediante INTEGRA y la dirección ejecutiva; Sello Valor es una metodología en desarrollo.</p>
+            <BusinessInquiry />
             <Button href="https://reisanchez-direccion-ejecutiva.netlify.app/contacto">Conversar sobre una oportunidad</Button>
           </div>
         </section>

@@ -9,7 +9,7 @@ export async function POST(request: Request) {
  try { const raw=await request.text(); if(raw.length>8192) return NextResponse.json({ok:false},{status:413}); data=JSON.parse(raw); if(!data || typeof data!=="object" || Array.isArray(data)) throw new Error(); } catch {return NextResponse.json({ok:false},{status:400});}
  const payload=validateCapture(data,"viaja"); if(!payload) return NextResponse.json({ok:false},{status:400});
  try {
-  const receipt=await persistCapture({...payload,eventId:payload.eventId,source:"viaja",mode:process.env.SCI_MODE==="real"?"real":"test",consent:"yes",consentVersion:"1.0",receivedAt:new Date().toISOString()});
+  const receipt=await persistCapture({...payload,eventId:payload.eventId,source:"viaja",mode:process.env.VERCEL_ENV!=="preview" && process.env.SCI_MODE==="real"?"real":"test",consent:"yes",consentVersion:"1.0",receivedAt:new Date().toISOString()});
   if(!receipt.persisted || receipt.eventId!==payload.eventId) throw new Error("Unverified receipt");
   return NextResponse.json({ok:true});
  } catch (error) {

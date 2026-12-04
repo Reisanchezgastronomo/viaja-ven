@@ -115,9 +115,6 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                             );
                         }
                     }}
-                    onSwap={() => {
-                        // Mock: would open a swap modal
-                    }}
                 />
 
                 {/* Notes */}
@@ -130,7 +127,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
             <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-line p-4 z-30 sticky-cta">
                 <div className="max-w-2xl mx-auto">
                     <Button onClick={() => setShowModal(true)} fullWidth size="lg">
-                        Confirmar este plan
+                        Consultar disponibilidad
                     </Button>
                 </div>
             </div>

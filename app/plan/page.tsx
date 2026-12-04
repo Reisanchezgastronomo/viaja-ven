@@ -451,12 +451,12 @@ export default function PlanPage() {
                         <ItineraryTimeline items={state.itinerary.items} />
 
                         <p className="text-xs text-text-muted mt-6 mb-4">
-                            Te contactaremos para confirmar disponibilidad y resolver cualquier duda.
+                            Revisa tu itinerario y consulta la disponibilidad por WhatsApp.
                         </p>
 
                         <div className="space-y-3 pb-24">
                             <Button onClick={() => setShowModal(true)} fullWidth size="lg" className="btn-glow">
-                                Solicitar confirmación
+                                Consultar disponibilidad
                             </Button>
                             <Button
                                 onClick={() => {

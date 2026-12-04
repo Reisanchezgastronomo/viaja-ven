@@ -24,6 +24,6 @@ export async function POST(request:Request) {
  const next=previous&&tick-previous.ts<180000?{ts:previous.ts,n:previous.n+1}:{ts:tick,n:1};
  if(throttle.size>500)throttle.clear();
  throttle.set(ip,next);if(next.n>20)return NextResponse.json({ok:false},{status:429});
- const metric:WebMetric={eventId:value.eventId,product:"venezuela-en-una-taza",event:value.event as WebMetric["event"],channel:clean(value.channel)||"directo",campaign:clean(value.campaign),path:String(value.path),qa:value.qa===true};
+ const metric:WebMetric={eventId:value.eventId,product:"venezuela-en-una-taza",event:value.event as WebMetric["event"],channel:clean(value.channel)||"directo",campaign:clean(value.campaign),path:String(value.path),qa:process.env.VERCEL_ENV==="preview" || process.env.SCI_MODE!=="real" || value.qa===true};
  try{const ok=await saveWebMetric(metric);return NextResponse.json({ok},{status:ok?200:503});}catch(e){console.error("[SCI METRICS] write unavailable");return NextResponse.json({ok:false},{status:503});}
 }
