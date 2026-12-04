@@ -16,7 +16,7 @@ export default function RouteCard({ route }: RouteCardProps) {
         >
             <Image
                 src={route.imageUrl}
-                alt={route.title}
+                alt={'Imagen ilustrativa · '+route.title}
                 fill
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 sizes="(max-width: 640px) 100vw, 33vw"

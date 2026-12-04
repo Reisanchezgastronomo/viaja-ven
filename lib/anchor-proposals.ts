@@ -19,7 +19,7 @@ const proposals: AnchorProposal[] = [{
  context: 'La tradición de los embutidos de origen alemán de Charcutería Tovar y su presencia en el mercado nacional son el punto de partida de esta propuesta.',
  promise: 'Convertir la identidad de tu marca en una experiencia que conecte productos, personas y territorio, con oportunidades de venta y posicionamiento más allá de la visita.',
  routeTitle: 'Del origen a la mesa',
- artwork: '/ancla/origen.svg',
+ artwork: 'https://images.pexels.com/photos/59524/pexels-photo-59524.jpeg?auto=compress&cs=tinysrgb&w=1200',
  benefits: [
   { title: 'Más oportunidades de venta', detail: 'Degustaciones, selecciones de productos y compras vinculadas a la experiencia.' },
   { title: 'Marketing de identidad', detail: 'Una narrativa de marca que pueda llegar también a consumidores de todo el país, sin depender de que visiten la Colonia.' },

@@ -35,7 +35,7 @@ export default async function AnchorPage({params}:Props){
      <p className="mt-4 text-xs leading-relaxed text-white/65">Demostración independiente para explorar una posible colaboración; no existe una alianza ni una ruta operativa confirmada.</p>
     </div>
     <div className="relative aspect-square overflow-hidden rounded-[36px] border border-[#D9BA7C]/25 shadow-2xl">
-     <Image src={p.artwork} alt="Ilustración conceptual de identidad gastronómica; no representa instalaciones ni productos oficiales" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-cover"/>
+     <Image src={p.artwork} alt="Fotografía ilustrativa de una selección de embutidos; no representa productos oficiales de la empresa" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-cover"/>
     </div>
    </div>
   </section>
@@ -73,7 +73,7 @@ export default async function AnchorPage({params}:Props){
   </section>
   <section className="max-w-6xl mx-auto px-5 sm:px-10 py-8 text-xs leading-relaxed text-[#42564C]">
    <p>Venezuela Auténtica · VIAJA · Dirección Ejecutiva · INTEGRA · Sello Valor (metodología en desarrollo) · SCI. Referentes sectoriales: ONU Turismo, Basque Culinary Center y World Food Travel Association, sin afiliación ni aval institucional.</p>
-   <p className="mt-2">La información de identidad se basa en el sitio de la empresa: <a className="underline" href={p.source.url} target="_blank" rel="noopener noreferrer">{p.source.label}</a> · <a className="underline" href={p.website} target="_blank" rel="noopener noreferrer">Productos</a>. Imagen ilustrativa original. La marca citada pertenece a sus titulares.</p>
+   <p className="mt-2">La información de identidad se basa en el sitio de la empresa: <a className="underline" href={p.source.url} target="_blank" rel="noopener noreferrer">{p.source.label}</a> · <a className="underline" href={p.website} target="_blank" rel="noopener noreferrer">Productos</a>. Fotografía ilustrativa: Torsten Dettlaff (Pexels). No corresponde a productos ni instalaciones oficiales de la empresa. La marca citada pertenece a sus titulares.</p>
   </section>
  </article>;
 }
