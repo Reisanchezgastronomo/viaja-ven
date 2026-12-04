@@ -1,7 +1,7 @@
-// Las vistas previas deben compartir su propia imagen, no la imagen de producción.
-export function siteOrigin() {
- if (process.env.VERCEL_ENV === 'preview') {
-  return 'https://' + (process.env.VERCEL_BRANCH_URL || 'viaja-ven-git-viaja-evolucion-2026-12-08-rei-sanchez.vercel.app');
- }
- return (process.env.NEXT_PUBLIC_SITE_URL || 'https://viaja-ven-rei-sanchez.vercel.app').replace(/\/$/,'');
+// Un único origen canónico para la página y todos sus metadatos de compartición.
+export function siteOrigin(){
+ const explicit=process.env.NEXT_PUBLIC_SITE_URL;
+ const netlify=process.env.NETLIFY==='true' ? (process.env.CONTEXT==='production'?process.env.URL:process.env.DEPLOY_PRIME_URL||process.env.URL) : undefined;
+ const vercel=process.env.VERCEL_ENV==='preview' ? 'https://viaja-venezuela-autentica.vercel.app' : undefined;
+ return (netlify || vercel || explicit || 'https://viaja-ven-rei-sanchez.vercel.app').replace(/\/$/,'');
 }

@@ -13,9 +13,9 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  const url=siteOrigin()+anchorPath(p);
  const title='VIAJA con '+p.company+' | Propuesta de empresa ancla';
  const description=p.headline+' '+p.promise;
- const image=siteOrigin()+'/api/og/ancla/'+p.slug+'?v=1';
+ const image=siteOrigin()+'/api/og/ancla/'+p.slug+'?v=2';
  return {title,description,robots:{index:false,follow:false},alternates:{canonical:url},
-  openGraph:{title,description,url,siteName:'Venezuela Auténtica',locale:'es_VE',type:'website',images:[{url:image,width:1200,height:630,alt:title}]},
+  openGraph:{title,description,url,siteName:'Venezuela Auténtica',locale:'es_VE',type:'website',images:[{url:image,width:1200,height:630,type:'image/png',alt:title}]},
   twitter:{card:'summary_large_image',title,description,images:[image]}};
 }
 export default async function AnchorPage({params}:Props){

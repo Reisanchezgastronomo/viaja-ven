@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/venezuela-en-una-taza", destination: "/cuadernos/taza/index.html" }];
   },
+  outputFileTracingIncludes: { '/api/og': ['./public/images/identidad/*.webp'], '/api/og/ancla/[slug]': ['./public/images/identidad/*.webp'] },
   images: {
     remotePatterns: [
       {
