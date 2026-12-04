@@ -49,6 +49,7 @@ export interface ItineraryItem {
 
 export interface Itinerary {
     id: string;
+    proposalSlug?: string;
     date: string;
     groupSize: number;
     pace: Pace;

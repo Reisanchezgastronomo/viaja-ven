@@ -4,7 +4,7 @@ import { accessToken } from "./sci-persistence";
 const METRICS_TAB_ID = 1977100201; // Existing private Base Maestra tab: SCI · Eventos web
 export type WebMetric = {
  eventId: string;
- product: "una-buena-taza" | "venezuela-en-una-taza";
+ product: "una-buena-taza" | "venezuela-en-una-taza" | "viaja";
  event: "page_view" | "pdf_click" | "quiz_complete" | "cta_click";
  channel: string;
  campaign: string;

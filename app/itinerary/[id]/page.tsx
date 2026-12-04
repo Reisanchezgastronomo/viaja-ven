@@ -6,6 +6,7 @@ import Button from '@/components/ui/Button';
 import ConfirmationModal from '@/components/ConfirmationModal';
 import ItineraryTimeline from '@/components/ItineraryTimeline';
 import { usePlan } from '@/lib/plan-context';
+import { getAnchorProposal } from '@/lib/anchor-proposals';
 
 interface ItineraryPageProps {
     params: Promise<{ id: string }>;
@@ -40,6 +41,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
         );
     }
 
+    const anchor = getAnchorProposal(itinerary.proposalSlug);
     const paceLabel: Record<string, string> = {
         relajado: 'Relajado',
         balanceado: 'Balanceado',
@@ -52,7 +54,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 {/* Header */}
                 <div className="flex items-center gap-3 mb-6">
                     <Link
-                        href="/plan"
+                        href={anchor ? "/plan?ancla="+anchor.slug : "/plan"}
                         className="p-2 rounded-lg text-text-main hover:bg-surface transition"
                         aria-label="Volver al planificador"
                     >
@@ -68,12 +70,12 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                             className="px-3 py-1.5 text-xs font-medium rounded-lg border border-line text-text-main hover:bg-surface transition cursor-pointer"
                             onClick={async () => {
                                 const text = [
-                                    'Venezuela Auténtica · VIAJA | Mi itinerario orientativo',
+                                    anchor ? 'VIAJA con '+anchor.company+' | Ruta demostrativa' : 'Venezuela Auténtica · VIAJA | Mi itinerario orientativo',
                                     'Referencia: ' + itinerary.id,
                                     'Fecha: ' + itinerary.date + ' · Personas: ' + itinerary.groupSize,
                                     'Ritmo: ' + itinerary.pace + ' · Presupuesto: ' + itinerary.budget,
                                     ...itinerary.items.map(({time,experience}) => time + ' · ' + experience.title + ' · ' + experience.locationName),
-                                    'Consulta sujeta a disponibilidad. No es una reserva confirmada.',
+                                    anchor ? 'Demostración para una conversación empresarial. No es una ruta operativa.' : 'Consulta sujeta a disponibilidad. No es una reserva confirmada.',
                                 ].join('\n');
                                 if (navigator.share) {
                                     try { await navigator.share({title: 'Mi itinerario en VIAJA', text}); } catch { /* Usuario canceló o recurso no disponible */ }
@@ -89,6 +91,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 </div>
 
                 {shareStatus && <p role="status" className="text-sm mb-3">{shareStatus}</p>}
+                {anchor && <p className="mb-4 rounded-xl bg-[#F6F1E7] p-4 text-sm text-[#16352F]">VIAJA con {anchor.company} · Ruta demostrativa. Sin reserva ni disponibilidad confirmada.</p>}
                 {/* Summary */}
                 <div className="bg-surface rounded-2xl p-5 mb-8">
                     <h2 className="font-heading font-bold text-xl text-[#1D2939] mb-3">
@@ -113,7 +116,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 {/* Timeline */}
                 <ItineraryTimeline
                     items={itinerary.items}
-                    onViewLocation={(itemId) => {
+                    onViewLocation={anchor ? undefined : (itemId) => {
                         // Mock: open map
                         const item = itinerary.items.find((i) => i.id === itemId);
                         if (item) {
@@ -135,7 +138,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
             <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-line p-4 z-30 sticky-cta">
                 <div className="max-w-2xl mx-auto">
                     <Button onClick={() => setShowModal(true)} fullWidth size="lg">
-                        Consultar disponibilidad
+                        {anchor ? 'Conversar sobre esta propuesta' : 'Consultar disponibilidad'}
                     </Button>
                 </div>
             </div>

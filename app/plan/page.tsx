@@ -1,7 +1,9 @@
 'use client';
 
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useState, useCallback, useEffect, useRef } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { getAnchorProposal, generateAnchorItinerary } from '@/lib/anchor-proposals';
 import Button from '@/components/ui/Button';
 import Stepper from '@/components/ui/Stepper';
 import Toast from '@/components/ui/Toast';
@@ -83,7 +85,11 @@ function Confetti() {
 }
 
 export default function PlanPage() {
+    return <Suspense fallback={<p className="p-8">Cargando planificador…</p>}><Planner /></Suspense>;
+}
+function Planner() {
     const router = useRouter();
+    const anchor = getAnchorProposal(useSearchParams().get('ancla'));
     const { state, dispatch } = usePlan();
     const [step, setStep] = useState(1);
     const [showModal, setShowModal] = useState(false);
@@ -121,16 +127,16 @@ export default function PlanPage() {
     };
 
     const handleGenerateItinerary = useCallback(() => {
-        const itinerary = generateItinerary(selections, state.selectedExperiences);
+        const itinerary = anchor ? generateAnchorItinerary(anchor,selections) : generateItinerary(selections, state.selectedExperiences);
         dispatch({ type: 'SET_ITINERARY', payload: itinerary });
         setShowResult(true);
         setShowConfetti(true);
         setShowToast(true);
         setTimeout(() => setShowConfetti(false), 2500);
-    }, [selections, state.selectedExperiences, dispatch]);
+    }, [anchor, selections, state.selectedExperiences, dispatch]);
 
     const canProceedStep1 = selections.date && selections.date >= localDateISO() && selections.timeOfDay;
-    const canProceedStep2 = selections.groupSize > 0 && selections.interests.length > 0;
+    const canProceedStep2 = selections.groupSize > 0 && (Boolean(anchor) || selections.interests.length > 0);
     const canProceedStep3 = selections.budget && selections.pace;
 
     const now = new Date();
@@ -150,7 +156,8 @@ export default function PlanPage() {
         <div className="page-enter">
             {showConfetti && <Confetti />}
 
-            <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
+            <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-20 pb-8">
+                {anchor && <div className="mb-5 rounded-2xl bg-[#16352F] p-5 text-white"><Link className="text-xs underline text-[#E0C38A]" href={"/con/"+anchor.slug}>← Volver a la propuesta</Link><p className="mt-2 font-semibold text-lg">VIAJA con {anchor.company}</p><p className="mt-1 text-sm text-white/80">{anchor.routeTitle} · Ruta demostrativa. No es una reserva ni tiene precio confirmado.</p></div>}
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6">
                     {step > 1 && !showResult && (
@@ -171,7 +178,7 @@ export default function PlanPage() {
                 </div>
 
                 {!showResult && (
-                    <Stepper currentStep={step} totalSteps={3} labels={stepLabels} />
+                    <Stepper currentStep={step} totalSteps={3} labels={anchor ? ["Fecha y horario", "Personas", "Presupuesto y ritmo"] : stepLabels} />
                 )}
 
                 {/* ── Step 1: Date & Time ── */}
@@ -304,7 +311,7 @@ export default function PlanPage() {
                         </div>
 
                         {/* Interests */}
-                        <div>
+                        {anchor ? <div className="rounded-xl bg-surface p-4 text-sm"><strong>Ruta seleccionada:</strong> {anchor.routeTitle}. La empresa ancla abre y cierra el recorrido.</div> : <div>
                             <p className="font-medium text-sm text-[#1D2939] mb-2">Intereses</p>
                             <p className="text-xs text-text-muted mb-4">Selecciona al menos uno para personalizar tu ruta.</p>
                             <div className="grid grid-cols-2 gap-3">
@@ -334,7 +341,7 @@ export default function PlanPage() {
                                     );
                                 })}
                             </div>
-                        </div>
+                        </div>}
 
                         <div className="mt-8 flex gap-3">
                             <Button onClick={() => goToStep(1)} variant="secondary" className="flex-1">
@@ -389,7 +396,7 @@ export default function PlanPage() {
                                 })}
                             </div>
                             <p className="text-xs text-text-muted mt-2">
-                                Incluye comidas, entradas y transporte local.
+                                {anchor ? 'Preferencia orientativa; no representa una tarifa ni servicios incluidos.' : 'Incluye comidas, entradas y transporte local.'}
                             </p>
                         </div>
 
@@ -448,7 +455,7 @@ export default function PlanPage() {
                 {showResult && state.itinerary && (
                     <div className="mt-6 animate-[pageIn_500ms_cubic-bezier(0.22,1,0.36,1)]">
                         <p className="text-sm text-text-muted mb-6">
-                            Este es un itinerario recomendado según tus preferencias. Puedes ajustarlo libremente.
+                            {anchor ? 'Este recorrido ilustrativo conserva tu empresa como punto de inicio y cierre. Los tiempos son hipotéticos.' : 'Este es un itinerario recomendado según tus preferencias. Puedes ajustarlo libremente.'}
                         </p>
 
                         {/* Summary bar */}
@@ -467,12 +474,12 @@ export default function PlanPage() {
                         <ItineraryTimeline items={state.itinerary.items} />
 
                         <p className="text-xs text-text-muted mt-6 mb-4">
-                            Revisa tu itinerario y consulta la disponibilidad por WhatsApp.
+                            {anchor ? 'Explora el modelo y conversa sobre la implantación por WhatsApp.' : 'Revisa tu itinerario y consulta la disponibilidad por WhatsApp.'}
                         </p>
 
                         <div className="space-y-3 pb-24">
                             <Button onClick={() => setShowModal(true)} fullWidth size="lg" className="btn-glow">
-                                Consultar disponibilidad
+                                {anchor ? 'Conversar sobre esta propuesta' : 'Consultar disponibilidad'}
                             </Button>
                             <Button
                                 onClick={() => {

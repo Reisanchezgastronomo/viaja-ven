@@ -133,7 +133,7 @@ export default function HomePage() {
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-text-muted">
               VIAJA forma parte de Venezuela Auténtica, un ecosistema impulsado por Rei Sánchez | Dirección Ejecutiva. Convertimos la identidad gastronómica de un destino en experiencias turísticas de valor. INTEGRA mejora cómo funcionan
               los negocios; Sello Valor prepara la evaluación de estándares; VIAJA articula rutas, marcas y experiencias; SCI registra preferencias para generar inteligencia comercial.
-              Este es el demostrador de Colonia Tovar, con información ilustrativa y sin compras ni sellos otorgados.
+              Colonia Tovar es nuestro nodo turístico de validación, con experiencias ilustrativas. La Costa Aragüeña es un nodo potencial. No hay compras ni sellos otorgados.
             </p>
             <div className="mt-3 flex flex-wrap gap-5 text-sm font-semibold">
               <a href="/venezuela-en-una-taza" className="text-primary underline underline-offset-4">Venezuela en una taza · Cuaderno interactivo</a>
@@ -306,7 +306,7 @@ export default function HomePage() {
               ¿Listo para tu aventura gastronómica?
             </h2>
             <p className="text-white/70 mb-10 max-w-md mx-auto text-base sm:text-lg">
-              Crea tu plan personalizado en minutos y disfruta lo mejor de Colonia Tovar.
+              Crea tu plan personalizado en minutos y descubre las experiencias de nuestro nodo demostrativo.
             </p>
             <Button href="/plan" size="lg" className="btn-glow !bg-white !text-primary-dark font-bold hover:!bg-white/90">
               Crear mi plan →
