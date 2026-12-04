@@ -26,7 +26,7 @@ const VALUE_CHAIN = [
 ];
 
 export default function HomePage() {
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState<string | null>(null);
 
   const trendingRef = useScrollReveal<HTMLElement>({ staggerChildren: true, staggerDelay: 100 });
   const routesRef = useScrollReveal<HTMLDivElement>({ staggerChildren: true, staggerDelay: 120 });
@@ -83,7 +83,7 @@ export default function HomePage() {
             <p className="text-white font-semibold text-sm sm:text-base mb-6">Experiencias · Rutas · Identidad · Negocio</p>
             {/* Search bar CTA */}
             <button
-              onClick={() => setSearchOpen(true)}
+              onClick={() => setSearchTerm('')}
               className="hero-word bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-2xl p-1.5 flex items-center gap-2 max-w-xl mx-auto w-full text-left cursor-pointer hover:bg-white/15 hover:shadow-[0_20px_60px_rgba(0,0,0,0.2)] transition-all duration-300"
               style={{ animationDelay: '1.15s' }}
             >
@@ -110,7 +110,7 @@ export default function HomePage() {
               {POPULAR_TAGS.map((tag) => (
                 <button
                   key={tag}
-                  onClick={() => setSearchOpen(true)}
+                  onClick={() => setSearchTerm(tag.split(' ')[0])}
                   className="px-3 py-1.5 rounded-full text-xs font-medium text-white/90 bg-white/15 backdrop-blur-sm border border-white/20 hover:bg-white/25 transition-all cursor-pointer"
                 >
                   {tag}
@@ -316,7 +316,7 @@ export default function HomePage() {
       </div>
 
       {/* Search Overlay */}
-      <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      <SearchOverlay isOpen={searchTerm !== null} initialQuery={searchTerm || ''} onClose={() => setSearchTerm(null)} />
     </>
   );
 }

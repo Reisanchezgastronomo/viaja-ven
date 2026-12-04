@@ -5,7 +5,7 @@ import type { PlanSelections, Itinerary, ItineraryItem, Experience, Category } f
  * Deterministic recommendation engine.
  * Composes an itinerary based on planner selections.
  */
-export function generateItinerary(selections: PlanSelections): Itinerary {
+export function generateItinerary(selections: PlanSelections, chosen: Experience[] = []): Itinerary {
     const {
         date,
         timeOfDay,
@@ -50,20 +50,20 @@ export function generateItinerary(selections: PlanSelections): Itinerary {
     if (pace === 'intenso') maxItems = 6;
 
     // 4. Select top experiences, avoiding duplicates in category
-    const selected: Experience[] = [];
+    const selected = experiences.filter(item => chosen.some(choice => choice.id === item.id));
 
     for (const { experience } of scored) {
         if (selected.length >= maxItems) break;
         // Allow max 2 per category for variety
         const catCount = selected.filter((s) => s.category === experience.category).length;
-        if (catCount < 2) {
+        if (catCount < 2 && !selected.some(item => item.id === experience.id)) {
             selected.push(experience);
         }
     }
 
     // Fallback: if not enough, add remaining
     if (selected.length < 3) {
-        for (const exp of experiences) {
+        for (const exp of pool) {
             if (selected.length >= maxItems) break;
             if (!selected.find((s) => s.id === exp.id)) {
                 selected.push(exp);
@@ -94,7 +94,7 @@ export function generateItinerary(selections: PlanSelections): Itinerary {
         };
     });
 
-    const totalDuration = selected.reduce((sum, e) => sum + e.durationMinutes, 0);
+    const totalDuration = selected.reduce((sum, e) => sum + e.durationMinutes, 0) + Math.max(0, items.length - 1) * 30;
 
     return {
         id: `itin-${Date.now()}`,

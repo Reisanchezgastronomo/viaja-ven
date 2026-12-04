@@ -116,13 +116,13 @@ export default function PlanPage() {
     };
 
     const handleGenerateItinerary = useCallback(() => {
-        const itinerary = generateItinerary(selections);
+        const itinerary = generateItinerary(selections, state.selectedExperiences);
         dispatch({ type: 'SET_ITINERARY', payload: itinerary });
         setShowResult(true);
         setShowConfetti(true);
         setShowToast(true);
         setTimeout(() => setShowConfetti(false), 2500);
-    }, [selections, dispatch]);
+    }, [selections, state.selectedExperiences, dispatch]);
 
     const canProceedStep1 = selections.date && selections.timeOfDay;
     const canProceedStep2 = selections.groupSize > 0 && selections.interests.length > 0;

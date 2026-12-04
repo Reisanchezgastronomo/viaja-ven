@@ -7,6 +7,7 @@ import { experiences } from '@/lib/mock/experiences';
 
 interface SearchOverlayProps {
     isOpen: boolean;
+    initialQuery?: string;
     onClose: () => void;
 }
 
@@ -41,7 +42,7 @@ const POPULAR_SEARCHES = [
     'Bratwurst',
 ];
 
-export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
+export default function SearchOverlay({ isOpen, onClose, initialQuery = '' }: SearchOverlayProps) {
     const [query, setQuery] = useState('');
     const [activeTab, setActiveTab] = useState<Tab>('all');
     const inputRef = useRef<HTMLInputElement>(null);
@@ -50,11 +51,11 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     useEffect(() => {
         if (isOpen) {
             // Reiniciar el estado en una devolución asíncrona para evitar actualizaciones sincrónicas dentro del efecto.
-            const resetTimer = setTimeout(() => { setQuery(''); setActiveTab('all'); }, 0);
+            const resetTimer = setTimeout(() => { setQuery(initialQuery); setActiveTab('all'); }, 0);
             const focusTimer = setTimeout(() => inputRef.current?.focus(), 150);
             return () => { clearTimeout(resetTimer); clearTimeout(focusTimer); };
         }
-    }, [isOpen]);
+    }, [isOpen, initialQuery]);
 
     // Close on Escape
     useEffect(() => {

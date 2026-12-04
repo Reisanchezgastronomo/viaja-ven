@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
 import type { Experience } from '@/lib/types';
 import { usePlan } from '@/lib/plan-context';
@@ -53,7 +54,7 @@ export default function ExperienceCard({
             {/* Content */}
             <div className="p-4">
                 <h3 className="font-heading font-semibold text-base text-gray-900 leading-snug line-clamp-1 group-hover:text-primary transition-colors">
-                    {experience.title}
+                    <Link href={`/x/${experience.slug}`}>{experience.title}</Link>
                 </h3>
                 <p className="text-xs text-text-muted mt-1.5 line-clamp-2 leading-relaxed">
                     {experience.shortDescription}
