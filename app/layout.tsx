@@ -22,7 +22,7 @@ const playfair = Playfair_Display({
 });
 
 // Dominio público de la plataforma. Debe coincidir con la URL que se comparte.
-const siteUrl = "https://viaja-ven-rei-sanchez.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://viaja-ven-rei-sanchez.vercel.app";
 const shareImage = siteUrl + "/api/og?v=4";
 const pageTitle = "VIAJA | Plataforma de turismo gastronómico";
 const shareDescription = "Conectamos rutas, marcas y experiencias gastronómicas para transformar territorios en destinos de valor y generar nuevas oportunidades de negocio.";

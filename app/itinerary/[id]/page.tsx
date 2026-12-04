@@ -1,6 +1,7 @@
 'use client';
 
 import { use, useState } from 'react';
+import { whatsappUrl } from '@/lib/contact';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import ConfirmationModal from '@/components/ConfirmationModal';
@@ -15,6 +16,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
     const { id } = use(params);
     const { state } = usePlan();
     const [showModal, setShowModal] = useState(false);
+    const [shareStatus, setShareStatus] = useState('');
 
     const itinerary = state.itinerary;
 
@@ -65,22 +67,29 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                     <div className="flex gap-2">
                         <button
                             className="px-3 py-1.5 text-xs font-medium rounded-lg border border-line text-text-main hover:bg-surface transition cursor-pointer"
-                            onClick={() => {
-                                // Mock: share
+                            onClick={async () => {
+                                const text = [
+                                    'Venezuela Auténtica · VIAJA | Mi itinerario orientativo',
+                                    'Referencia: ' + itinerary.id,
+                                    'Fecha: ' + itinerary.date + ' · Personas: ' + itinerary.groupSize,
+                                    'Ritmo: ' + itinerary.pace + ' · Presupuesto: ' + itinerary.budget,
+                                    ...itinerary.items.map(({time,experience}) => time + ' · ' + experience.title + ' · ' + experience.locationName),
+                                    'Consulta sujeta a disponibilidad. No es una reserva confirmada.',
+                                ].join('\n');
                                 if (navigator.share) {
-                                    navigator.share({
-                                        title: 'Mi itinerario en Viaja',
-                                        text: 'Mira mi plan gastronómico en VenezueLautentica',
-                                        url: window.location.href,
-                                    }).catch(() => { });
+                                    try { await navigator.share({title: 'Mi itinerario en VIAJA', text}); } catch { /* Usuario canceló o recurso no disponible */ }
+                                } else {
+                                    try { await navigator.clipboard.writeText(text); setShareStatus('Itinerario copiado.'); }
+                                    catch { window.open(whatsappUrl(text), '_blank', 'noopener,noreferrer'); }
                                 }
-                            }}
+                            }
                         >
                             Compartir
                         </button>
                     </div>
                 </div>
 
+                {shareStatus && <p role="status" className="text-sm mb-3">{shareStatus}</p>}
                 {/* Summary */}
                 <div className="bg-surface rounded-2xl p-5 mb-8">
                     <h2 className="font-heading font-bold text-xl text-[#1D2939] mb-3">

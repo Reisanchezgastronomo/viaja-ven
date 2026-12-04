@@ -11,6 +11,11 @@ import { usePlan } from '@/lib/plan-context';
 import { generateItinerary } from '@/lib/mock/recommend';
 import type { Category, TimeOfDay, PriceTier, Pace } from '@/lib/types';
 
+function localDateISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
 const stepLabels = ['Fecha y horario', 'Personas e intereses', 'Presupuesto y ritmo'];
 
 const timeChips: { value: TimeOfDay; label: string; subLabel: string; icon: string }[] = [
@@ -91,7 +96,7 @@ export default function PlanPage() {
     const { selections } = state;
 
     // Date picker
-    const [selectedMonth] = useState(() => {
+    const [selectedMonth, setSelectedMonth] = useState(() => {
         const d = new Date();
         return { year: d.getFullYear(), month: d.getMonth() };
     });
@@ -124,11 +129,18 @@ export default function PlanPage() {
         setTimeout(() => setShowConfetti(false), 2500);
     }, [selections, state.selectedExperiences, dispatch]);
 
-    const canProceedStep1 = selections.date && selections.timeOfDay;
+    const canProceedStep1 = selections.date && selections.date >= localDateISO() && selections.timeOfDay;
     const canProceedStep2 = selections.groupSize > 0 && selections.interests.length > 0;
     const canProceedStep3 = selections.budget && selections.pace;
 
-    const today = new Date().getDate();
+    const now = new Date();
+    const todayISO = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    const isCurrentMonth = selectedMonth.year === now.getFullYear() && selectedMonth.month === now.getMonth();
+    const moveMonth = (delta: number) => {
+        const next = new Date(selectedMonth.year, selectedMonth.month + delta, 1);
+        if (next < new Date(now.getFullYear(), now.getMonth(), 1)) return;
+        setSelectedMonth({ year: next.getFullYear(), month: next.getMonth() });
+    };
 
     const slideClass = slideDirection === 'right'
         ? 'animate-[slideRight_350ms_cubic-bezier(0.22,1,0.36,1)]'
@@ -174,7 +186,11 @@ export default function PlanPage() {
 
                         {/* Calendar */}
                         <div className="bg-white border border-line rounded-2xl p-5 mb-6">
-                            <p className="font-medium text-sm text-[#1D2939] mb-4 capitalize">{monthName}</p>
+                            <div className="flex items-center justify-between gap-2 mb-4">
+                                <button type="button" aria-label="Mes anterior" disabled={isCurrentMonth} onClick={() => moveMonth(-1)} className="px-3 py-2 rounded-lg border border-line disabled:opacity-40">‹</button>
+                                <p className="font-medium text-sm text-[#1D2939] capitalize" aria-live="polite">{monthName}</p>
+                                <button type="button" aria-label="Mes siguiente" onClick={() => moveMonth(1)} className="px-3 py-2 rounded-lg border border-line">›</button>
+                            </div>
                             <div className="grid grid-cols-7 gap-1 text-center text-xs text-text-muted mb-2">
                                 {['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'].map((d) => (
                                     <span key={d} className="py-1 font-medium">{d}</span>
@@ -188,8 +204,8 @@ export default function PlanPage() {
                                     const day = i + 1;
                                     const dateStr = `${selectedMonth.year}-${String(selectedMonth.month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                                     const isSelected = selections.date === dateStr;
-                                    const isPast = day < today;
-                                    const isToday = day === today;
+                                    const isPast = dateStr < todayISO;
+                                    const isToday = dateStr === todayISO;
                                     return (
                                         <button
                                             key={day}
