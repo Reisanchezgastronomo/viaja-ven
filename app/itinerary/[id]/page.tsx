@@ -1,7 +1,6 @@
 'use client';
 
 import { use, useState } from 'react';
-import { whatsappUrl } from '@/lib/contact';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import ConfirmationModal from '@/components/ConfirmationModal';
@@ -80,9 +79,9 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                                     try { await navigator.share({title: 'Mi itinerario en VIAJA', text}); } catch { /* Usuario canceló o recurso no disponible */ }
                                 } else {
                                     try { await navigator.clipboard.writeText(text); setShareStatus('Itinerario copiado.'); }
-                                    catch { window.open(whatsappUrl(text), '_blank', 'noopener,noreferrer'); }
+                                    catch { setShareStatus('No se pudo copiar. Puedes abrir tu solicitud desde Consultar disponibilidad.'); }
                                 }
-                            }
+                            }}
                         >
                             Compartir
                         </button>
