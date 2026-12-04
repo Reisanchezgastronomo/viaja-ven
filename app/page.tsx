@@ -186,7 +186,7 @@ export default function HomePage() {
               Descubre las rutas del territorio
             </h2>
             <p className="text-sm text-text-muted mb-10 max-w-lg">
-              Colonia Tovar · nueve hipótesis de experiencias vinculadas a la identidad del nodo. Curaduría y acuerdos pendientes.
+              Colonia Tovar · nueve hipótesis de experiencias vinculadas a la identidad del nodo. Curaduría y acuerdos pendientes. Imágenes editoriales generadas, no fotografías documentales.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">

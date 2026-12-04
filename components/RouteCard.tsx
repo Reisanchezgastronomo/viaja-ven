@@ -12,11 +12,11 @@ export default function RouteCard({ route }: RouteCardProps) {
     return (
         <Link
             href={`/explore?route=${route.slug}`}
-            className="group relative block rounded-2xl overflow-hidden aspect-[4/5] card-hover"
+            className="group relative block rounded-2xl overflow-hidden aspect-[4/3] card-hover"
         >
             <Image
                 src={route.imageUrl}
-                alt={'Imagen ilustrativa · '+route.title}
+                alt={'Ilustración editorial generada · '+route.title}
                 fill
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 sizes="(max-width: 640px) 100vw, 33vw"

@@ -18,6 +18,21 @@ fs.mkdirSync(out,{recursive:true});
   await page.getByRole('heading',{level:1}).waitFor();
   assert.match(await page.getByRole('heading',{level:1}).innerText(),/VIAJA/);
   assert.match(await page.locator('body').innerText(),/Venezuela Auténtica/);
+  const assetNames=['charcuteria','agricultura','fermentacion','cafe','bakery','cacao','cocina','senderos','despensa'];
+  for(const asset of assetNames){
+   const res=await page.request.get('http://127.0.0.1:3000/images/identidad/'+asset+'.webp');
+   assert.equal(res.status(),200);
+   assert.match(res.headers()['content-type'],/image\/webp/);
+   assert.equal((await res.body()).subarray(8,12).toString(),'WEBP');
+  }
+  const routeImages=page.locator('#rutas img');
+  assert.equal(await routeImages.count(),9);
+  for(const img of await routeImages.all()){
+   await img.scrollIntoViewIfNeeded();
+   await img.evaluate(el=>el.decode());
+   assert.ok(await img.evaluate(el=>el.naturalWidth>0));
+  }
+  console.log('PASS '+name+': nueve imágenes locales WebP y carga real en tarjetas.');
   for(const label of ['Evaluar una implantación','Conocer el modelo de inversión','Evaluar una colaboración comercial']){
    await page.getByRole('button',{name:label,exact:true}).click();
    await page.getByRole('heading',{name:/Tu consulta/}).waitFor();

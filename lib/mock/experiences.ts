@@ -311,15 +311,18 @@ const identities: Record<string,{segment:number;title:string;detail:string}> = {
  'mercado-tovarense':{segment:4,title:'Mercados y productores del territorio',detail:'Reconocer productos frescos, estacionalidad y oportunidades de comercialización directa.'},
  'bratwurst-tradicional':{segment:2,title:'Bratwurst · Identidad y degustación',detail:'Interpretar la tradición de los embutidos alemanes y posibles experiencias de degustación.'},
 };
+// Colección editorial conceptual, no fotografías documentales de los productores.
+const identityArt=['cafe','bakery','charcuteria','cacao','agricultura','fermentacion','cocina','senderos','despensa'];
+function art(segment:number){return '/images/identidad/'+identityArt[segment]+'.webp'}
 export const experiences: Experience[] = legacyExperiences.map(e=>{
  const identity=identities[e.slug];
- return {...e,title:identity.title,category:segments[identity.segment].value,
+ return {...e,title:identity.title,category:segments[identity.segment].value,imageUrl:art(identity.segment),
   description:identity.detail,shortDescription:identity.detail,locationName:'Colonia Tovar · punto por definir',
   includes:['Contenido interpretativo propuesto; condiciones por acordar'],rating:0,reviewCount:0,pricePerPerson:undefined};
 });
 function additional(slug:string,segment:number,title:string,detail:string,sourceSlug:string,minutes:number):Experience{
  const base=experiences.find(e=>e.slug===sourceSlug)!;
- return {...base,id:'demo-'+slug,slug,category:segments[segment].value,title,description:detail,shortDescription:detail,
+ return {...base,id:'demo-'+slug,slug,category:segments[segment].value,imageUrl:art(segment),title,description:detail,shortDescription:detail,
  tags:[segments[segment].value,'Identidad territorial'],durationMinutes:minutes,locationName:'Colonia Tovar · punto por definir'};
 }
 experiences.push(
