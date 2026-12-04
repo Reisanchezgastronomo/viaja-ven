@@ -13,14 +13,15 @@ import { routes } from '@/lib/mock/routes';
 
 const trending = getTrendingExperiences();
 
-const HERO_WORDS_L1 = ['Sabores', 'que', 'inspiran,'];
-const HERO_WORDS_L2 = ['memorias', 'que', 'perduran'];
+const HERO_WORDS_L1 = ['VIAJA'];
+const HERO_WORDS_L2 = ['Plataforma', 'de', 'turismo', 'gastronómico'];
 const POPULAR_TAGS = ['Café ☕', 'Strudel 🥮', 'Cerveza 🍺', 'Fresas 🍓', 'Chocolate 🍫', 'Fondue 🧀'];
 
 const VALUE_CHAIN = [
-  { title: 'Identidad', detail: 'Patrimonio gastronómico y singularidad de cada destino.' },
-  { title: 'Operación', detail: 'Mejoras empresariales y estándares compartidos mediante INTEGRA.' },
-  { title: 'Experiencia', detail: 'Rutas preparadas y evaluación privada Sello Valor en desarrollo.' },
+  { title: 'Experiencias', detail: 'Descubrir y conectar con la gastronomía de cada territorio.' },
+  { title: 'Rutas', detail: 'Articular establecimientos, productos y recorridos.' },
+  { title: 'Identidad', detail: 'Poner en valor el origen y la cultura gastronómica.' },
+  { title: 'Negocio', detail: 'Conectar marcas, operadores y oportunidades comerciales.' },
 ];
 
 export default function HomePage() {
@@ -38,7 +39,7 @@ export default function HomePage() {
         <section className="relative h-[90vh] min-h-[560px] max-h-[800px] flex items-center justify-center overflow-hidden">
           <Image
             src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&h=800&fit=crop"
-            alt="Vista panorámica de montañas verdes en Colonia Tovar"
+            alt="Paisaje montañoso ilustrativo"
             fill
             className="object-cover scale-105"
             priority
@@ -48,7 +49,7 @@ export default function HomePage() {
 
           <div className="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 text-center">
             {/* Animated headline — word by word */}
-            <h1 className="font-[family-name:var(--font-display)] italic font-bold !text-white text-4xl sm:text-6xl lg:text-7xl leading-tight mb-3 drop-shadow-xl">
+            <h1 className="font-[family-name:var(--font-display)] italic font-bold !text-white text-3xl sm:text-5xl lg:text-6xl leading-tight mb-3 drop-shadow-xl">
               {HERO_WORDS_L1.map((word, i) => (
                 <span
                   key={`l1-${i}`}
@@ -74,9 +75,10 @@ export default function HomePage() {
               className="hero-word text-white/80 text-base sm:text-lg max-w-lg mx-auto mb-8 leading-relaxed"
               style={{ animationDelay: '1s' }}
             >
-              Experiencias gastronómicas en Colonia Tovar, organizadas en un solo plan.
+              Conectamos rutas, marcas y experiencias gastronómicas para transformar territorios en destinos de valor y generar nuevas oportunidades de negocio.
             </p>
 
+            <p className="text-white font-semibold text-sm sm:text-base mb-6">Experiencias · Rutas · Identidad · Negocio</p>
             {/* Search bar CTA */}
             <button
               onClick={() => setSearchOpen(true)}
@@ -90,7 +92,7 @@ export default function HomePage() {
                 </svg>
                 <div>
                   <p className="text-sm font-semibold text-white">Experiencias, restaurantes, destinos</p>
-                  <p className="text-xs text-white/70">Descubre lo mejor de la montaña</p>
+                  <p className="text-xs text-white/70">Explora el demostrador de Colonia Tovar</p>
                 </div>
               </div>
               <span className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold shrink-0 shadow-lg">
@@ -123,12 +125,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section aria-label="Sobre el ecosistema" className="border-y border-line bg-white px-4 py-7 sm:px-6">
+        <section id="identidad" aria-label="Sobre el ecosistema" className="border-y border-line bg-white px-4 py-7 sm:px-6">
           <div className="mx-auto max-w-7xl">
             <p className="text-sm font-semibold text-gray-900">Venezuela Auténtica · una iniciativa de Rei Sánchez | Dirección Ejecutiva</p>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-text-muted">
               Convertimos la identidad gastronómica de un destino en experiencias turísticas de valor. INTEGRA mejora cómo funcionan
-              los negocios; Sello Valor prepara la evaluación de estándares; VIAJA muestra rutas al visitante.
+              los negocios; Sello Valor prepara la evaluación de estándares; VIAJA articula rutas, marcas y experiencias; SCI registra preferencias para generar inteligencia comercial.
               Este es el demostrador de Colonia Tovar, con información ilustrativa y sin compras ni sellos otorgados.
             </p>
             <div className="mt-3 flex flex-wrap gap-5 text-sm font-semibold">
@@ -140,7 +142,7 @@ export default function HomePage() {
         </section>
 
         {/* ── Trending this weekend ── */}
-        <section ref={trendingRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <section id="experiencias" ref={trendingRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <div className="flex items-end justify-between mb-10">
             <div>
               <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Tendencia</p>
@@ -204,14 +206,14 @@ export default function HomePage() {
         {/* ── Social proof / stats ── */}
         <section ref={whyRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <div className="text-center mb-12">
-            <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">¿Por qué VenezueLautentica?</p>
+            <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Destinos de Valor</p>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-gray-900">
-              Todo en un solo lugar
+              De la identidad al negocio
             </h2>
           </div>
 
           {/* Tres pilares del proyecto; no cifras ficticias de negocio */}
-          <div className="grid gap-4 mb-14 md:grid-cols-3">
+          <div className="grid gap-4 mb-14 sm:grid-cols-2 lg:grid-cols-4">
             {VALUE_CHAIN.map((item) => (
               <div key={item.title} className="reveal-child rounded-2xl border border-line p-5 text-center">
                 <p className="font-heading font-bold text-lg text-gray-900">{item.title}</p>
@@ -269,6 +271,19 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section id="negocio" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 py-12">
+          <div className="rounded-2xl border border-line p-6 sm:p-10">
+            <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-3">Para marcas, operadores e instituciones</p>
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl mb-4">Desarrollamos destinos de valor</h2>
+            <p className="max-w-3xl text-sm leading-relaxed text-text-muted mb-6">Exploremos oportunidades para estructurar experiencias, conectar productores y establecimientos y desarrollar propuestas comerciales vinculadas al territorio. La transformación operativa se articula mediante INTEGRA y la dirección ejecutiva; Sello Valor es una metodología en desarrollo.</p>
+            <Button href="https://reisanchez-direccion-ejecutiva.netlify.app/contacto">Conversar sobre una oportunidad</Button>
+          </div>
+        </section>
+        <section aria-label="Venezuela en una taza" className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <h2 className="font-heading font-bold text-2xl mb-3">Venezuela en una taza</h2>
+          <p className="text-sm text-text-muted mb-5">Cuaderno interactivo de turismo gastronómico: descubre el café, su origen y las posibilidades de una experiencia territorial.</p>
+          <Button href="/venezuela-en-una-taza" variant="secondary">Explorar el cuaderno</Button>
+        </section>
         <div className="mx-auto max-w-3xl px-5 text-white"><CaptacionSCI /></div>
         {/* ── Bottom CTA ── */}
         <section
