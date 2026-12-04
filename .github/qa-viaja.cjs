@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- El runner QA CommonJS resuelve Playwright aislado mediante NODE_PATH. */
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
