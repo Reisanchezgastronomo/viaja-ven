@@ -3,7 +3,7 @@ import { getAnchorProposal } from '@/lib/anchor-proposals';
 import { ogArtwork } from '@/lib/og-art';
 export const runtime='nodejs';
 export const dynamic='force-static';
-export function generateStaticParams(){return [{slug:'charcuteria-tovar'}]}
+export function generateStaticParams(){return [{slug:'charcuteria-tovar'},{slug:'latino-aleman'}]}
 export async function GET(_req:Request,{params}:{params:Promise<{slug:string}>}){
  const p=getAnchorProposal((await params).slug);
  if(!p)return new Response('Not found',{status:404});
