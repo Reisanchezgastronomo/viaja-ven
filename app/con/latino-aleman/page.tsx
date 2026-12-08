@@ -1,139 +1,152 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getAnchorProposal } from '@/lib/anchor-proposals';
 import { siteOrigin } from '@/lib/site-origin';
 import { whatsappUrl } from '@/lib/contact';
 
-const slug = 'latino-aleman';
-const p = getAnchorProposal(slug)!;
-const pagePath = '/con/latino-aleman';
-
+const path='/con/latino-aleman';
 export async function generateMetadata(): Promise<Metadata> {
- const url = siteOrigin() + pagePath;
- const title = 'VIAJA con Latino Alemán | Propuesta de operación delegada y empresa ancla';
- const description = 'Una operación propia de Café + Bakery, dirigida profesionalmente y con autonomía. Después, una posible empresa ancla para experiencias de turismo gastronómico en Colonia Tovar. Propuesta exploratoria.';
- const image = siteOrigin() + '/api/og/ancla/latino-aleman?v=1';
+ const url=siteOrigin()+path;
+ const title='VIAJA con Latino Alemán | De un espacio disponible a una operación que genere valor';
+ const description='Propuesta exploratoria de negocio: operación Café + Bakery simplificada, dirección profesional y autonomía económica. El inmueble conserva sus opciones de venta, hotel o negocio ancla.';
+ const image=siteOrigin()+'/api/og/ancla/latino-aleman?v=2';
  return {title,description,robots:{index:false,follow:false},alternates:{canonical:url},
   openGraph:{title,description,url,siteName:'Venezuela Auténtica · VIAJA',type:'website',locale:'es_VE',images:[{url:image,width:1200,height:630,alt:title,type:'image/png'}]},
   twitter:{card:'summary_large_image',title,description,images:[image]}};
 }
 
-const phases = [
- {n:'01',title:'Definir un acuerdo viable',body:'Verificar uso legítimo del inmueble, disponibilidad, titulares con autoridad, condiciones de salida, instalaciones, servicios, permisos y presupuesto. Sin inmovilizar capital antes de esa decisión.'},
- {n:'02',title:'Activar una unidad controlada',body:'Café de especialidad y panificación de carta reducida, con una zona inicial delimitada, equipamiento comprobado, personal y capital de trabajo financiados por la operación.'},
- {n:'03',title:'Dirigir para lograr autonomía',body:'Gestión delegada por mandato remunerado, equipo local responsable, procesos, fichas, indicadores de ventas, costes, caja, calidad y productividad. Menos dependencia de la presencia cotidiana del propietario o del director.'},
- {n:'04',title:'Convertirla en ancla si funciona',body:'Una vez demostrada la viabilidad del negocio, evaluar degustaciones, experiencias, proveedores y relaciones comerciales mediante VIAJA, INTEGRA y SCI, con acuerdos y economía separados.'},
+const paths=[
+ {n:'01',title:'Operación delegada',lead:'La propiedad habilita. Nosotros construimos y operamos.',body:'Una parte del espacio se dedica a Café + Bakery, con menú corto, equipo local, procedimientos y resultados medibles. Los recursos se definen en un acuerdo; nuestra dirección se remunera mediante honorarios pactados.',condition:'Si la propiedad puede aportar recursos y desea delegar.'},
+ {n:'02',title:'Operación con financiador',lead:'Un tercero aporta el capital. Nuestra empresa aporta capacidad operadora.',body:'La propiedad conserva el inmueble y habilita el uso, un socio financiero cubre inversión y capital de trabajo, y nuestra empresa desarrolla y dirige el negocio por mandato. Participaciones y derechos se negocian por separado.',condition:'Si existe financiación externa confirmada y condiciones compatibles.'},
+ {n:'03',title:'Activación progresiva',lead:'No inmovilizar recursos antes de verificar demanda.',body:'Se valora empezar con un área reducida o una actividad previamente vendida y financiada. Si abrir todavía no es viable, puede prepararse un proyecto de negocio financiable mediante un encargo remunerado y acotado.',condition:'Sólo con gastos, personal, permisos y honorarios cubiertos.'},
 ];
-const cards = [
- {title:'Un Café + Bakery que pueda sostenerse',text:'El primer resultado no es turismo ni eventos: es un negocio gastronómico de tamaño adecuado que venda producto, atienda bien y genere contribución y caja medibles.'},
- {title:'Dirección ejecutiva sin operar personalmente cada turno',text:'Nuestra empresa diseña y dirige la operación, implanta métodos y supervisa resultados. Un responsable local y un equipo autorizado ejecutan la rutina.'},
- {title:'Un nodo comercial que nace de una operación real',text:'Después de demostrar el negocio, el establecimiento podría recibir experiencias gastronómicas, impulsar productores y funcionar como punto de relaciones empresariales de Venezuela Auténtica.'},
+const phases=[
+ {n:'01',title:'Acordar para qué se quiere el activo',text:'¿Conservarlo, producir ingresos mientras se evalúa una venta, avanzar hacia un hotel o combinar alternativas? La prioridad la define la propiedad.'},
+ {n:'02',title:'Identificar recursos y derechos',text:'Quién puede firmar, qué zonas se habilitan, condición de equipos, inversión, capital de trabajo, permisos, contratación y salida ordenada si se vende.'},
+ {n:'03',title:'Validar una operación pequeña',text:'Acceso al sector Carrillo, clientes posibles, competencia, oferta diferenciada, ticket, costos, jornadas, equilibrio y responsable local. Sin extrapolar visitas turísticas a ventas.'},
+ {n:'04',title:'Ejecutar, medir y ampliar sólo si funciona',text:'Contrato de operación, caja y resultados; después experiencias, acuerdos con productores y un posible ancla VIAJA, sin asumir nuevos compromisos por defecto.'},
 ];
-const contact = whatsappUrl('Hola, Rei. Revisé la propuesta exploratoria VIAJA con Latino Alemán. Me gustaría conversar sobre un mandato de operación delegada, recursos y condiciones para evaluar su viabilidad.');
+const modules=[
+ ['DIRECCIÓN EJECUTIVA · OPERAMOS','Estructura la operación, dirige responsables, gobierna resultados y desarrolla autonomía sin ocupar personalmente cada turno.'],
+ ['INTEGRA','Producto Café + Bakery, fichas, procesos, costos, compras, calidad, formación y productividad.'],
+ ['SCI','Recupera evidencia, contrasta demanda, mide indicadores, interpreta resultados y corrige decisiones.'],
+ ['VIAJA','Si hay viabilidad y autorización, integra al establecimiento como posible empresa ancla y conecta experiencias gastronómicas.'],
+ ['SELLO VALOR','Criterios propios de identidad, consistencia y curaduría en desarrollo; no es una certificación oficial.'],
+];
+const question=whatsappUrl('Hola, Rei. Vi la propuesta exploratoria VIAJA con Latino Alemán. Quisiera conversar sobre las opciones de activar una operación gastronómica y sus condiciones.');
 
 export default function LatinoAlemanPage() {
- return <article className="bg-[#F7F1E7] text-[#26372F] pt-14">
-  <header className="px-5 sm:px-10 py-14 lg:py-20 border-b border-[#D5C9B7]">
-   <div className="mx-auto max-w-6xl grid md:grid-cols-[1.13fr_.87fr] gap-10 items-center">
+ return <article className="pt-14 bg-[#F7F1E7] text-[#26372F]">
+  <header className="border-b border-[#D5C9B7] px-5 sm:px-10 py-12 lg:py-20">
+   <div className="max-w-6xl mx-auto grid md:grid-cols-[1.14fr_.86fr] gap-8 items-center">
     <div>
-     <p className="text-xs uppercase tracking-[.22em] font-semibold text-[#A5472F]">Venezuela Auténtica · VIAJA con Latino Alemán</p>
-     <p className="text-xs uppercase tracking-[.15em] mt-5 text-[#85642F] font-semibold">Propuesta exploratoria de operación delegada</p>
-     <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-6xl font-bold leading-[1.08] mt-5">Primero, un negocio que <span className="text-[#A5472F]">funcione por sí mismo.</span></h1>
-     <p className="mt-6 text-lg sm:text-xl leading-relaxed">Después, una empresa ancla para crear nuevas oportunidades desde la gastronomía y la identidad de Colonia Tovar.</p>
-     <p className="mt-4 text-sm sm:text-base text-[#625D54] leading-relaxed">Nuestra propuesta es evaluar la gestión profesional de una unidad Café + Bakery en Latino Alemán: un formato delimitado, personal capacitado, indicadores de desempeño y autonomía operativa. La articulación con VIAJA se construye sobre esa base, no la sustituye.</p>
-     <div className="mt-8 flex flex-wrap gap-3">
-      <a href="#modelo" className="rounded-full bg-[#A5472F] px-6 py-3.5 text-white font-semibold text-sm hover:bg-[#873A26]">Conocer el modelo</a>
-      <a href="#condiciones" className="rounded-full border border-[#A5472F] text-[#A5472F] px-6 py-3.5 font-semibold text-sm">Condiciones de viabilidad</a>
+     <p className="text-xs uppercase tracking-[.20em] font-semibold text-[#A5472F]">Venezuela Auténtica · VIAJA con Latino Alemán</p>
+     <p className="mt-5 text-xs uppercase tracking-[.13em] font-semibold text-[#85642F]">Propuesta de exploración empresarial · No vinculante</p>
+     <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl sm:text-6xl leading-[1.08] font-bold">Un espacio que puede <span className="text-[#A5472F]">volver a producir valor.</span></h1>
+     <p className="mt-5 text-lg leading-relaxed">Construir una operación gastronómica simplificada, profesional y capaz de sostenerse económicamente; sin que la propiedad tenga que dirigirla todos los días.</p>
+     <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#625D54]">No buscamos arrendar ni comprar el inmueble. Nuestra especialidad es desarrollar y operar negocios. La forma de financiar cada etapa se acuerda según los objetivos y recursos disponibles.</p>
+     <div className="mt-7 flex flex-wrap gap-3">
+      <a href="#opciones" className="rounded-full bg-[#A5472F] text-white px-6 py-3.5 text-sm font-bold hover:bg-[#873A26]">Ver formas de colaborar</a>
+      <a href="#decisiones" className="rounded-full border border-[#A5472F] text-[#A5472F] px-6 py-3.5 text-sm font-semibold">Qué necesitamos definir</a>
      </div>
-     <p className="mt-5 text-xs text-[#625D54]">Esta es una demostración conceptual. No representa acuerdo, reapertura autorizada, arrendamiento, hotel ni ruta comercial activa.</p>
+     <p className="mt-5 text-xs text-[#625D54]">Es una hipótesis de colaboración. No existe contrato, reapertura autorizada, financiación, alianza turística ni rentabilidad asegurada.</p>
     </div>
-    <div className="relative aspect-[4/5] sm:aspect-[4/3] overflow-hidden rounded-3xl shadow-sm border border-[#D5C9B7]">
-     <Image src={p.artwork} alt="Fotografía editorial ilustrativa de panificación; no corresponde a las instalaciones ni a productos de Latino Alemán" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-cover"/>
-     <div className="absolute bottom-0 inset-x-0 bg-[#16352F]/90 text-[#F7F1E7] px-5 py-4 text-sm font-semibold">Café · Bakery · Autonomía · Identidad territorial</div>
+    <div className="relative aspect-[4/5] sm:aspect-[4/3] overflow-hidden rounded-3xl border border-[#D5C9B7] shadow-sm">
+     <Image src="/images/identidad/bakery.webp" alt="Referencia editorial de panificación; no corresponde al inmueble ni a los productos de Latino Alemán" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-cover"/>
+     <div className="absolute inset-x-0 bottom-0 bg-[#16352F]/90 text-[#F7F1E7] p-4 text-sm font-semibold">Café · Bakery · Gestión · Autonomía</div>
     </div>
    </div>
   </header>
 
-  <section id="modelo" className="max-w-6xl mx-auto px-5 sm:px-10 py-14 lg:py-20">
-   <p className="text-xs tracking-widest uppercase text-[#85642F] font-bold">La lógica empresarial</p>
-   <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mt-2">Operar primero. Convertir en ancla después.</h2>
-   <p className="mt-5 max-w-3xl text-sm sm:text-base leading-relaxed">Latino Alemán tiene un antecedente gastronómico documentado en el sector Carrillo. La oportunidad no consiste en repetir el restaurante histórico ni en ocupar todo el inmueble: consiste en comprobar si un formato compacto puede producir resultados, con una dirección independiente y responsabilidades definidas.</p>
-   <div className="grid md:grid-cols-3 gap-4 mt-9">
-    {cards.map((c,i)=><div key={c.title} className="bg-white/80 border border-[#D9CBAE] rounded-2xl p-6">
-     <p className="text-[#A5472F] text-xl font-[family-name:var(--font-display)] font-bold">0{i+1}</p>
-     <h3 className="font-bold text-lg mt-4">{c.title}</h3>
-     <p className="mt-3 text-sm text-[#42564C] leading-relaxed">{c.text}</p>
+  <section className="mx-auto max-w-6xl px-5 sm:px-10 py-12 lg:py-16">
+   <p className="uppercase tracking-widest text-xs font-bold text-[#85642F]">El modelo empresarial</p>
+   <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold">Primero una operación. Luego nuevas posibilidades.</h2>
+   <p className="mt-4 max-w-3xl leading-relaxed text-sm sm:text-base">Un punto Café + Bakery, inicialmente pequeño y enfocado en ventas, debe demostrar contribución y capacidad para pagar sus obligaciones. El equipo trabaja la operación cotidiana; nuestra empresa la dirige mediante un mandato con autoridad, recursos e indicadores. Autónomo significa que el negocio puede sostener su funcionamiento, no que pueda abrir sin financiación inicial.</p>
+   <div className="grid md:grid-cols-3 gap-4 mt-8">
+    {[
+     ['Ingresos presentes','La actividad económica puede sustituir un activo inactivo por un establecimiento con ventas y resultados verificables.'],
+     ['Opciones de propiedad','Operar no obliga a desistir de vender ni del proyecto hotelero; cada alternativa exige derechos de uso y salida compatibles.'],
+     ['Posible ancla de VIAJA','Después de validar el negocio, puede explorarse su rol dentro del turismo gastronómico, con acuerdos e ingresos independientes.'],
+    ].map((v,i)=><div key={v[0]} className="p-6 rounded-2xl bg-white/80 border border-[#D9CBAE]">
+     <p className="text-[#A5472F] text-xl font-bold">0{i+1}</p>
+     <h3 className="mt-4 text-lg font-bold">{v[0]}</h3><p className="mt-3 leading-relaxed text-sm text-[#42564C]">{v[1]}</p>
     </div>)}
    </div>
   </section>
 
-  <section className="px-5 sm:px-10 py-14 lg:py-20 bg-white border-y border-[#E6DCC8]">
+  <section id="opciones" className="bg-white border-y border-[#E6DCC8] px-5 sm:px-10 py-12 lg:py-16">
    <div className="max-w-6xl mx-auto">
-    <p className="text-xs tracking-widest uppercase text-[#85642F] font-bold">Desarrollo por decisiones, no por promesas</p>
-    <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mt-2">Cuatro etapas. Una puerta de decisión en cada una.</h2>
-    <div className="grid sm:grid-cols-2 gap-4 mt-9">
-     {phases.map(x=><div key={x.n} className="rounded-2xl bg-[#F7F1E7] border border-[#D9CBAE] p-6">
-      <p className="text-[#A5472F] text-2xl font-bold">{x.n}</p><h3 className="font-bold text-lg mt-3">{x.title}</h3><p className="mt-3 text-sm leading-relaxed text-[#42564C]">{x.body}</p>
+    <p className="uppercase tracking-widest text-xs font-bold text-[#85642F]">Flexibilidad sin perder responsabilidad</p>
+    <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold">Tres caminos para un mismo objetivo.</h2>
+    <p className="mt-4 text-sm sm:text-base max-w-3xl">La decisión depende de qué quiere la propiedad y qué recursos están disponibles. Ninguna opción supone que nuestros honorarios, el inventario o la nómina se pagarán solos.</p>
+    <div className="grid md:grid-cols-3 gap-4 mt-8">
+     {paths.map(x=><div key={x.n} className="rounded-2xl bg-[#F7F1E7] border border-[#D9CBAE] p-6">
+      <span className="text-[#A5472F] text-2xl font-bold">{x.n}</span><h3 className="mt-4 text-xl font-bold">{x.title}</h3>
+      <p className="mt-3 text-sm font-bold text-[#A5472F]">{x.lead}</p>
+      <p className="mt-3 text-sm leading-relaxed">{x.body}</p>
+      <p className="mt-5 border-t border-[#D9CBAE] pt-4 text-xs text-[#625D54]">{x.condition}</p>
      </div>)}
     </div>
-    <p className="mt-5 text-xs text-[#625D54]">Un horizonte inicial de aproximadamente 90 días puede servir para estructurar una prueba remunerada, sujeto a viabilidad, calendario y contrato. No es una fecha de apertura comprometida.</p>
    </div>
   </section>
 
-  <section className="max-w-6xl mx-auto px-5 sm:px-10 py-14 lg:py-20">
-   <p className="text-xs tracking-widest uppercase text-[#85642F] font-bold">High Touch + High Tech</p>
-   <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mt-2">Una plataforma empresarial, funciones diferentes.</h2>
+  <section className="mx-auto max-w-6xl px-5 sm:px-10 py-12 lg:py-16">
+   <p className="uppercase tracking-widest text-xs font-bold text-[#85642F]">La decisión del propietario</p>
+   <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold">Más opciones no significa prometer mayor precio.</h2>
+   <div className="grid md:grid-cols-3 gap-4 mt-8">
+    {[
+     ['Conservar y generar ingresos','Si se sostiene con resultados, una operación puede proporcionar ingreso periódico sin necesidad de que los dueños estén presentes en la gestión diaria.'],
+     ['Mantener una alternativa de venta','Una operación documentada puede aportar información a un comprador, pero también generar obligaciones. El efecto sobre el valor depende de cifras, contratos y evaluación independiente.'],
+     ['Preparar un futuro hotel','La experiencia comercial, los procesos y la información financiera pueden aportar antecedentes útiles al proyecto. La financiación hotelera exige evaluación propia, no se aprueba por tener ventas en una cafetería.'],
+    ].map(v=><div key={v[0]} className="rounded-2xl border border-[#D9CBAE] bg-white/75 p-6">
+     <h3 className="text-lg font-bold">{v[0]}</h3><p className="mt-3 text-sm leading-relaxed text-[#42564C]">{v[1]}</p>
+    </div>)}
+   </div>
+  </section>
+
+  <section id="decisiones" className="bg-[#16352F] px-5 sm:px-10 py-12 lg:py-16 text-[#F7F1E7]">
+   <div className="max-w-6xl mx-auto">
+    <p className="uppercase tracking-widest text-xs text-[#E4C493] font-bold">Decisiones antes de la ejecución</p>
+    <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl text-[#F7F1E7] font-bold">Elegir rápido. Comprometer sólo lo viable.</h2>
+    <div className="grid md:grid-cols-2 gap-4 mt-8">
+     {[
+      ['01 · Prioridad de propiedad','¿Usar una parte, conservar el inmueble, venderlo o desarrollar un hotel? Deben acordarlo quienes tengan facultades de decisión.'],
+      ['02 · Recursos y derechos','Qué instalaciones están utilizables, quién cubre adecuaciones, inventario, personal y capital de trabajo, y qué ocurre si la propiedad se vende.'],
+      ['03 · Mercado y caja','Acceso real al sector Carrillo, demanda, horarios, competencia, menú, precio, costos, punto de equilibrio y capacidad local.'],
+      ['04 · Dirección y gobierno','Mandato, atribuciones, rendición de cuentas, honorarios anticipados, duración, protección de la identidad y salida ordenada.'],
+     ].map(v=><div key={v[0]} className="border border-[#F7F1E7]/30 bg-white/10 p-6 rounded-2xl">
+      <h3 className="font-bold text-lg text-[#F7F1E7]">{v[0]}</h3><p className="mt-3 text-sm text-[#E4DFD6] leading-relaxed">{v[1]}</p>
+     </div>)}
+    </div>
+    <p className="mt-8 text-sm text-[#E4DFD6]">Si no existe un pagador, capital o autorización de uso, no se abre. Puede prepararse un proyecto financiable únicamente si el trabajo de estructuración también cuenta con una contratación legítima.</p>
+   </div>
+  </section>
+
+  <section className="mx-auto max-w-6xl px-5 sm:px-10 py-12 lg:py-16">
+   <p className="uppercase tracking-widest text-xs font-bold text-[#85642F]">Capacidad compartida · High Touch + High Tech</p>
+   <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold">Una empresa operadora, varias capacidades coordinadas.</h2>
    <div className="grid md:grid-cols-2 gap-4 mt-8">
     {[
-     ['Dirección Ejecutiva · OPERAMOS','Asume por contrato la dirección y coordinación profesional, con autoridad, presupuesto, equipo local, rendición de cuentas y remuneración.'],
-     ['INTEGRA','Diseña la oferta Café + Bakery, estandariza producto, costos, compras, calidad, servicio, productividad y formación.'],
-     ['SCI','Recupera el conocimiento empresarial, analiza ventas, costos, señales de mercado, decisiones y resultados para corregir y aprender.'],
-     ['VIAJA · Venezuela Auténtica','Explora después del negocio viable el papel de Latino Alemán como empresa ancla y punto de partida para experiencias gastronómicas acordadas.'],
-     ['Sello Valor','Aplica criterios privados en desarrollo para identidad, consistencia y curaduría; no representa certificación oficial ni aval otorgado.'],
-    ].map((v)=><div key={v[0]} className="border-l-4 border-[#A5472F] bg-white/70 rounded-r-xl p-5"><h3 className="font-bold">{v[0]}</h3><p className="mt-2 text-sm leading-relaxed text-[#42564C]">{v[1]}</p></div>)}
+     ['Dirección Ejecutiva · OPERAMOS','Diseño de negocio, dirección, supervisión y rendición de cuentas por mandato remunerado.'],
+     ['INTEGRA','Producto, procesos, costos, compras, servicio, productividad, equipo y autonomía.'],
+     ['SCI','Inteligencia comercial y territorial, indicadores, decisiones y aprendizaje reutilizado.'],
+     ['VIAJA','Articulación futura del establecimiento como posible empresa ancla, experiencia y acceso a mercado, sin presuponer ventas ni convenios.'],
+     ['Sello Valor','Criterios privados de identidad y curaduría en desarrollo; no certificación ni aval oficial.'],
+    ].map(v=><div key={v[0]} className="border-l-4 border-[#A5472F] rounded-r-xl bg-white/75 p-5"><h3 className="font-bold">{v[0]}</h3><p className="mt-2 text-sm leading-relaxed text-[#42564C]">{v[1]}</p></div>)}
    </div>
-  </section>
-
-  <section id="condiciones" className="bg-[#16352F] text-[#F7F1E7] px-5 sm:px-10 py-14 lg:py-20">
-   <div className="max-w-6xl mx-auto">
-    <p className="text-xs tracking-widest uppercase text-[#E4C493] font-bold">La economía y el gobierno del acuerdo</p>
-    <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold mt-2 text-[#F7F1E7]">Cada parte aporta lo suyo. Cada resultado se mide por separado.</h2>
-    <div className="grid md:grid-cols-2 gap-5 mt-9">
-     <div className="rounded-2xl border border-[#F7F1E7]/30 bg-white/10 p-6">
-      <h3 className="font-bold text-xl text-[#F7F1E7]">La propiedad</h3>
-      <p className="mt-3 text-sm leading-relaxed">Conserva la titularidad e identidad del inmueble. Debe validar la disponibilidad y autorización de uso, acordar inversiones, recursos operativos, capital de trabajo, obligaciones legales y un mecanismo de supervisión y terminación.</p>
-     </div>
-     <div className="rounded-2xl border border-[#F7F1E7]/30 bg-white/10 p-6">
-      <h3 className="font-bold text-xl text-[#F7F1E7]">Nuestra empresa operadora</h3>
-      <p className="mt-3 text-sm leading-relaxed">Aporta dirección, método, supervisión, diseño de producto, control económico y desarrollo de equipo bajo un mandato definido. Honorarios de gestión anticipados y, si conviene, incentivos sujetos a resultados verificables y acuerdo escrito.</p>
-     </div>
-    </div>
-    <p className="mt-7 text-sm leading-relaxed text-[#E4DFD6]">No proponemos asumir un alquiler de largo plazo, comprar el inmueble ni financiar su reapertura. Una eventual participación societaria requeriría valoración, gobierno y negociación independientes; nunca sustituye automáticamente la remuneración de la dirección.</p>
-    <div className="mt-8 border-t border-[#F7F1E7]/30 pt-6 grid md:grid-cols-2 gap-5 text-sm">
-      <div><p className="font-bold text-[#E4C493]">Economía del punto de venta</p><p className="mt-2">Ventas netas − costos variables − costos fijos − gestión − reposiciones = resultado del establecimiento, con hipótesis y datos reales por contrastar.</p></div>
-      <div><p className="font-bold text-[#E4C493]">Economía de la plataforma</p><p className="mt-2">Honorarios e incentivos efectivamente cobrados − equipo, tiempo y soporte = contribución de nuestra empresa. VIAJA sólo genera ingresos propios si se acuerdan y cobran servicios diferenciados.</p></div>
-    </div>
-   </div>
-  </section>
-
-  <section className="max-w-6xl mx-auto px-5 sm:px-10 py-14 lg:py-20">
-   <p className="text-xs uppercase tracking-widest text-[#85642F] font-bold">Condiciones antes de activar</p>
-   <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl mt-2 font-bold">El próximo paso no es una obra. Es una decisión empresarial.</h2>
-   <p className="mt-5 max-w-3xl leading-relaxed">La conversación inicial debe determinar qué está disponible realmente, quién tiene capacidad para autorizar el acuerdo, qué inversión y capital de trabajo puede financiarse, cuál es el formato mínimo y qué garantías existen para una operación que pueda cerrarse o devolverse ordenadamente si cambia el destino del inmueble.</p>
-   <div className="mt-7 rounded-2xl border border-[#D9CBAE] bg-white p-6">
-    <h3 className="font-bold text-lg">Criterio de continuidad</h3>
-    <p className="mt-3 text-sm leading-relaxed text-[#42564C]">Avanzamos únicamente si existen condiciones de uso claras, recursos para operar, autoridad suficiente, capacidad de equipo y una ruta razonable a la contribución económica. Si no existen, la opción responsable es no reabrir todavía. El posible desarrollo hotelero futuro es independiente de esta propuesta.</p>
+   <div className="mt-10 rounded-2xl bg-white border border-[#D9CBAE] p-7">
+    <h3 className="text-2xl font-[family-name:var(--font-display)] font-bold">La siguiente conversación decide qué estudiar.</h3>
+    <p className="mt-3 text-sm sm:text-base leading-relaxed">Primero necesitamos comprender la prioridad de Latino Alemán, la disponibilidad del inmueble y la posibilidad de financiar una operación. Con esa información elegimos la modalidad; no pedimos compromisos antes de conocer las condiciones.</p>
     <div className="mt-6 flex flex-wrap gap-3">
-      <a href={contact} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#A5472F] px-6 py-3.5 text-white text-sm font-bold hover:bg-[#873A26]">Conversar sobre las condiciones</a>
-      <Link href="/" className="rounded-full border border-[#A5472F]/40 px-6 py-3.5 text-sm text-[#A5472F] font-semibold">Conocer VIAJA</Link>
+     <a href={whatsappUrl('Hola, Rei. He revisado la propuesta exploratoria para Latino Alemán. Me gustaría conversar sobre las opciones para generar ingresos y las condiciones de colaboración.')} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#A5472F] text-white px-6 py-3.5 text-sm font-bold hover:bg-[#873A26]">Conversar sobre las opciones</a>
+     <Link href="/" className="rounded-full border border-[#A5472F]/40 text-[#A5472F] px-6 py-3.5 text-sm font-semibold">Conocer VIAJA</Link>
     </div>
    </div>
   </section>
 
-  <footer className="border-t border-[#D5C9B7] max-w-6xl mx-auto px-5 sm:px-10 py-8 text-xs leading-relaxed text-[#625D54]">
-   <p><strong>Propuesta de exploración empresarial.</strong> No constituye oferta vinculante, acuerdo de explotación, alianza turística, promesa de rentabilidad ni autorización de uso. La propiedad y la plataforma conservan sus derechos respectivos.</p>
-   <p className="mt-3">Antecedente público: <a className="underline" href={p.source.url} target="_blank" rel="noopener noreferrer">{p.source.label}</a>. La información histórica no demuestra operación actual. Imagen ilustrativa de panificación, no fotografía de Latino Alemán. <a className="underline" href="/images/identidad/creditos.html">Créditos</a>.</p>
+  <footer className="mx-auto max-w-6xl px-5 sm:px-10 py-8 border-t border-[#D5C9B7] text-xs leading-relaxed text-[#625D54]">
+   <p>Propuesta conceptual independiente. No existe alianza, contrato, autorización de uso, financiación ni operación comercial acreditada. El posible rol de empresa ancla y los derechos de VIAJA se negociarían por separado. Sin venta, arriendo, equity ni rentabilidad comprometidos.</p>
+   <p className="mt-3">Imagen de panadería ilustrativa con créditos de <a href="/images/identidad/creditos.html" className="underline">VIAJA</a>; no muestra instalaciones ni productos de Latino Alemán.</p>
   </footer>
  </article>;
 }
