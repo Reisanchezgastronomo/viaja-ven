@@ -38,9 +38,9 @@ const proposals: AnchorProposal[] = [{
  company: 'Latino Alemán',
  node: 'Colonia Tovar',
  segment: 'Café + bakery · operación delegada y ancla potencial',
- headline: 'Un negocio que funcione por sí mismo. Un ancla que construimos después.',
- context: 'Latino Alemán cuenta con antecedente público como restaurante del sector Carrillo. La oportunidad exploratoria es evaluar una nueva operación gastronómica de tamaño controlado, sin confundir el uso del inmueble con la propiedad de la empresa o con un acuerdo de VIAJA.',
- promise: 'Desarrollar y gestionar una unidad café + bakery con equipo, estándares, indicadores y autonomía operativa. Una vez demostrada su viabilidad, explorar su articulación como empresa ancla para experiencias de turismo gastronómico.',
+ headline: 'De un espacio disponible a una operación que genere valor.',
+ context: 'Latino Alemán tiene antecedente público como restaurante del sector Carrillo. Se evalúa generar ingresos y autonomía económica con una operación simplificada, conservando las alternativas de la propiedad: actividad propia, venta o futuro proyecto hotelero; sin prometer valoración ni financiación.',
+ promise: 'Explorar una operación café + bakery simple y rentable, dirigida profesionalmente sin arrendar el inmueble. Puede financiarse mediante acuerdos según los recursos disponibles; el negocio ancla VIAJA es una posibilidad posterior, no una obligación.',
  routeTitle: 'Del café al nodo gastronómico',
  artwork: '/images/identidad/bakery.webp',
  benefits: [
