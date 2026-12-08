@@ -7,8 +7,8 @@ import { whatsappUrl } from '@/lib/contact';
 const path='/con/latino-aleman';
 export async function generateMetadata(): Promise<Metadata> {
  const url=siteOrigin()+path;
- const title='VIAJA con Latino Alemán | De un espacio disponible a una operación que genere valor';
- const description='Propuesta exploratoria de negocio: operación Café + Bakery simplificada, dirección profesional y autonomía económica. El inmueble conserva sus opciones de venta, hotel o negocio ancla.';
+ const title='VIAJA con Latino Alemán | Propuesta de empresa ancla';
+ const description='Tu marca, protagonista de un destino de valor. Una propuesta para construir y operar un Café + Bakery simplificado, generar actividad económica y conservar opciones de desarrollo para Latino Alemán.';
  const image=siteOrigin()+'/api/og/ancla/latino-aleman?v=2';
  return {title,description,robots:{index:false,follow:false},alternates:{canonical:url},
   openGraph:{title,description,url,siteName:'Venezuela Auténtica · VIAJA',type:'website',locale:'es_VE',images:[{url:image,width:1200,height:630,alt:title,type:'image/png'}]},
