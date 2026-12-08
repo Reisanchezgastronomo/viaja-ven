@@ -40,10 +40,11 @@ export default function LatinoAlemanPage() {
   <header className="border-b border-[#D5C9B7] px-5 sm:px-10 py-12 lg:py-20">
    <div className="max-w-6xl mx-auto grid md:grid-cols-[1.14fr_.86fr] gap-8 items-center">
     <div>
-     <p className="text-xs uppercase tracking-[.20em] font-semibold text-[#A5472F]">Venezuela Auténtica · VIAJA con Latino Alemán</p>
-     <p className="mt-5 text-xs uppercase tracking-[.13em] font-semibold text-[#85642F]">Propuesta de exploración empresarial · No vinculante</p>
-     <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl sm:text-6xl leading-[1.08] font-bold">Un espacio que puede <span className="text-[#A5472F]">volver a producir valor.</span></h1>
-     <p className="mt-5 text-lg leading-relaxed">Construir una operación gastronómica simplificada, profesional y capaz de sostenerse económicamente; sin que la propiedad tenga que dirigirla todos los días.</p>
+     <p className="text-[11px] sm:text-xs font-semibold tracking-[.22em] text-[#A5472F] uppercase">VENEZUELA AUTÉNTICA · NODO TURÍSTICO COLONIA TOVAR</p>
+     <p className="mt-6 text-sm font-semibold text-[#A5472F]">Propuesta de empresa ancla · MVP 0.0</p>
+     <h1 className="mt-2 !text-[#26372F] font-[family-name:var(--font-display)] text-4xl sm:text-6xl font-bold leading-[1.07]">VIAJA con <span className="block text-[#A5472F]">Latino Alemán</span></h1>
+     <p className="mt-6 text-xl sm:text-2xl font-semibold leading-snug">Tu marca, protagonista de un destino de valor.</p>
+     <p className="mt-3 max-w-xl leading-relaxed text-[#625D54] text-sm sm:text-base">Un espacio que puede volver a producir valor. Construir una operación gastronómica simplificada, profesional y capaz de sostenerse económicamente, sin que la propiedad tenga que dirigirla todos los días.</p>
      <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#625D54]">No buscamos arrendar ni comprar el inmueble. Nuestra especialidad es desarrollar y operar negocios. La forma de financiar cada etapa se acuerda según los objetivos y recursos disponibles.</p>
      <div className="mt-7 flex flex-wrap gap-3">
       <a href="#opciones" className="rounded-full bg-[#A5472F] text-white px-6 py-3.5 text-sm font-bold hover:bg-[#873A26]">Ver formas de colaborar</a>
