@@ -33,6 +33,29 @@ const proposals: AnchorProposal[] = [{
  ],
  source: { label: 'Historia de la empresa', url: 'https://charcuteriatovar.com.ve/comp/' },
  website: 'https://charcuteriatovar.com.ve/productos/',
+}, {
+ slug: 'latino-aleman',
+ company: 'Latino Alemán',
+ node: 'Colonia Tovar',
+ segment: 'Café + bakery · operación delegada y ancla potencial',
+ headline: 'Un negocio que funcione por sí mismo. Un ancla que construimos después.',
+ context: 'Latino Alemán cuenta con antecedente público como restaurante del sector Carrillo. La oportunidad exploratoria es evaluar una nueva operación gastronómica de tamaño controlado, sin confundir el uso del inmueble con la propiedad de la empresa o con un acuerdo de VIAJA.',
+ promise: 'Desarrollar y gestionar una unidad café + bakery con equipo, estándares, indicadores y autonomía operativa. Una vez demostrada su viabilidad, explorar su articulación como empresa ancla para experiencias de turismo gastronómico.',
+ routeTitle: 'Del café al nodo gastronómico',
+ artwork: '/images/identidad/bakery.webp',
+ benefits: [
+  { title: 'Un modelo operativo medible', detail: 'Menú reducido, fichas, productividad, servicio, ventas netas, contribución y caja, con responsables definidos.' },
+  { title: 'Propiedad sin gestión cotidiana', detail: 'La propiedad conserva sus activos e identidad; la dirección profesional se negocia por contrato, recursos y autoridad.' },
+  { title: 'Ancla sólo después de validar', detail: 'El punto físico puede apoyar experiencias, relaciones y comercialización VIAJA cuando exista una operación viable y acuerdos legítimos.' },
+ ],
+ stops: [
+  { title: 'Café y panadería · primer contacto', detail: 'Posible degustación y venta propia en un formato inicial que requiere validación operativa.', minutes: 25, category: 'Café' },
+  { title: 'Producto y territorio', detail: 'Interpretación de café y panificación junto a productores autorizados, por confirmar.', minutes: 30, category: 'Bakery' },
+  { title: 'Experiencia de autor', detail: 'Actividad demostrativa con cupo y operación por definir, sin reservas disponibles.', minutes: 35, category: 'Café' },
+  { title: 'Regreso al punto ancla', detail: 'Selección de productos y continuidad comercial voluntaria, sólo tras acuerdo.', minutes: 20, category: 'Bakery' },
+ ],
+ source: { label: 'Antecedente público del restaurante', url: 'https://infoguia.com/is.asp?ciud=97&clte=99648261&emp=latino-aleman-colonia-tovar' },
+ website: 'https://infoguia.com/is.asp?ciud=97&clte=99648261&emp=latino-aleman-colonia-tovar',
 }];
 export function getAnchorProposal(slug: string | null | undefined) {
  return proposals.find(p => p.slug === slug);
