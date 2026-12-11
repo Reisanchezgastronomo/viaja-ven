@@ -15,7 +15,7 @@ import { routes } from '@/lib/mock/routes';
 // Nuevo esquema: no heredar itinerarios y fichas antiguas de las primeras pruebas.
 const STORAGE_KEY = 'viaja-plan-v2';
 
-const initialState: PlanState = {
+export const initialState: PlanState = {
     selections: {
         date: null,
         timeOfDay: null,
@@ -30,7 +30,7 @@ const initialState: PlanState = {
     savedAt: null,
 };
 
-function planReducer(state: PlanState, action: PlanAction): PlanState {
+export function planReducer(state: PlanState, action: PlanAction): PlanState {
     switch (action.type) {
         case 'SET_DATE':
             return {
