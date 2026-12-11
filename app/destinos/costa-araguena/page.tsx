@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -15,22 +16,35 @@ const visiones = [
 export default function CostaAraguenaPage() {
   return (
     <div className="page-enter bg-[#FFFCF8]">
-      <section className="relative isolate flex min-h-[550px] h-[75vh] max-h-[800px] items-center overflow-hidden">
-        <div role="img" aria-label="Costa de Chuao en Aragua, Venezuela" className="absolute inset-0 bg-cover bg-center" style={{backgroundImage:"url('https://commons.wikimedia.org/wiki/Special:FilePath/Chuao.jpg')"}} />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#24140F]/90 via-[#24140F]/60 to-[#24140F]/10" />
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-20 sm:px-10">
-          <p className="mb-7 text-xs font-semibold uppercase tracking-[0.25em] text-[#F5E2D7]">VIAJA · Aragua · Destinos de valor</p>
-          <h1 className="max-w-4xl font-[family-name:var(--font-editorial)] text-[clamp(3.3rem,6.4vw,6.4rem)] font-normal leading-[1.02] tracking-[-0.025em] text-white">
-            VIAJA con<br/>la Costa Aragüeña
-          </h1>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-white/90 sm:text-xl">
-            Del cacao al mar. Una identidad gastronómica que merece ser descubierta, compartida y conectada.
-          </p>
-          <a href="#explorar" className="mt-10 inline-flex min-h-12 items-center bg-[#F3F0E9] px-7 text-sm font-semibold text-[#30231E] transition hover:bg-white">
-            Descubrir el territorio <span className="ml-3" aria-hidden="true">↗</span>
-          </a>
+      <section className="bg-[#F3F0E9]">
+        <div className="mx-auto grid min-h-[610px] max-w-[1720px] grid-cols-1 lg:grid-cols-[45%_55%]">
+          <div className="flex items-center px-6 pb-16 pt-32 sm:px-12 lg:py-32 lg:pl-[max(3rem,calc((100vw-1280px)/2))] lg:pr-10">
+            <div className="max-w-xl">
+              <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-dark">VIAJA · Venezuela Auténtica</p>
+              <h1 className="font-[family-name:var(--font-editorial)] text-[clamp(3.2rem,5.3vw,6rem)] font-normal leading-[1.04] tracking-[-0.035em] text-[#30231E]">
+                VIAJA con<br />la Costa Aragüeña
+              </h1>
+              <p className="mt-8 max-w-lg text-base leading-[1.9] text-[#51443C] sm:text-lg">
+                Entre cacao, tradición y mar. Otra manera de descubrir el territorio a través de su identidad gastronómica.
+              </p>
+              <a href="#explorar" className="mt-10 inline-flex min-h-12 items-center bg-[#720F22] px-7 text-sm font-semibold text-white hover:bg-[#8A1528]">
+                Descubrir el territorio <span className="ml-3" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div className="relative min-h-[360px] overflow-hidden bg-[#B2C4C2] sm:min-h-[480px] lg:min-h-[660px]">
+            <Image
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Bah%C3%ADa_de_Cata%2C_Costas_de_Aragua.jpg/1920px-Bah%C3%ADa_de_Cata%2C_Costas_de_Aragua.jpg"
+              alt="Vista panorámica de Bahía de Cata en la costa de Aragua"
+              fill
+              unoptimized
+              priority
+              sizes="(max-width: 1023px) 100vw, 55vw"
+              className="object-cover"
+            />
+            <div className="absolute bottom-0 inset-x-0 bg-[#251A13]/55 px-5 py-3 text-xs text-white">Bahía de Cata · Aragua</div>
+          </div>
         </div>
-        <p className="absolute bottom-5 right-6 max-w-[65%] text-right text-[10px] text-white/85">Fotografía: Isamarvda · Wikimedia Commons, CC BY-SA · Chuao, Aragua</p>
       </section>
       <section className="border-b border-line bg-[#F3F0E9]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-6 py-6">
@@ -46,9 +60,7 @@ export default function CostaAraguenaPage() {
           Cacao, cocina y cultura del mar.
         </h2>
         <p className="mt-7 max-w-3xl text-base leading-relaxed text-text-main sm:text-lg">
-          Costa Aragüeña es la segunda aplicación territorial que estamos preparando para VIAJA.
-          Esta muestra presenta los ejes de exploración que podrán organizarse como rutas usando
-          el mismo sistema de experiencias y planificación que ya existe en La Colonia Tovar.
+          Descubre cómo el cacao, los productos del mar y las tradiciones locales pueden inspirar experiencias gastronómicas con identidad propia. VIAJA reúne esta mirada territorial con sus herramientas de exploración y planificación.
         </p>
         <div className="mt-14 grid gap-9 border-t border-line pt-10 md:grid-cols-3">
           {visiones.map((v) => (
@@ -64,7 +76,7 @@ export default function CostaAraguenaPage() {
             Explorar el demostrador de rutas ↗
           </Link>
           <span className="max-w-sm text-xs leading-relaxed text-text-muted">
-            La estructura interactiva de VIAJA se mantiene. Los recorridos de esta costa se incorporarán tras su curaduría territorial.
+            Aplicación conceptual de Costa Aragüeña · La Colonia Tovar es el demostrador interactivo.
           </span>
         </div>
       </section>
