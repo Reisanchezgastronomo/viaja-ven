@@ -15,6 +15,16 @@ export default function Header() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
+    const isCostaConcept = pathname === '/destinos/costa-araguena';
+    const currentNavItems = isCostaConcept
+        ? [
+            { label: 'VIAJA', href: '/' },
+            { label: 'La Colonia Tovar', href: '/#rutas' },
+            { label: 'Costa Aragüeña', href: '/destinos/costa-araguena' },
+          ]
+        : navItems;
+    const headerCtaHref = isCostaConcept ? '/#rutas' : '/plan';
+    const headerCtaLabel = isCostaConcept ? 'Rutas de La Colonia' : 'Crear mi plan';
 
     useEffect(() => {
         const handleScroll = () => {
@@ -44,7 +54,7 @@ export default function Header() {
 
                 {/* Desktop nav */}
                 <nav className="hidden md:flex items-center gap-8" aria-label="Navegación principal">
-                    {navItems.map((item) => {
+                    {currentNavItems.map((item) => {
                         const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href.split('#')[0]));
                         return (
                             <Link
@@ -64,14 +74,14 @@ export default function Header() {
                 {/* Desktop CTA */}
                 <div className="hidden md:block">
                     <Button
-                        href="/plan"
+                        href={headerCtaHref}
                         size="sm"
                         className={`transition-all duration-300 ${isTransparent
                             ? '!bg-white/20 !backdrop-blur-md !border-white/30 !text-white hover:!bg-white hover:!text-primary-dark shadow-lg'
                             : ''
                             }`}
                     >
-                        Crear mi plan
+                        {headerCtaLabel}
                     </Button>
                 </div>
 
@@ -104,7 +114,7 @@ export default function Header() {
                     className="bg-white/95 backdrop-blur-xl border-t border-gray-100 px-4 py-6 space-y-2 shadow-xl"
                     aria-label="Menú móvil"
                 >
-                    {navItems.map((item) => {
+                    {currentNavItems.map((item) => {
                         const isActive = pathname === item.href;
                         return (
                             <Link
@@ -121,8 +131,8 @@ export default function Header() {
                         );
                     })}
                     <div className="pt-4 px-2">
-                        <Button href="/plan" fullWidth size="md" onClick={() => setMobileOpen(false)}>
-                            Crear mi plan
+                        <Button href={headerCtaHref} fullWidth size="md" onClick={() => setMobileOpen(false)}>
+                            {headerCtaLabel}
                         </Button>
                     </div>
                 </nav>
