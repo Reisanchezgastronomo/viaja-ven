@@ -6,13 +6,13 @@ interface FiltersBarProps {
 }
 
 const categories = [
-    { value: 'all', label: 'Todos', icon: '✨' },
-    { value: 'comida típica', label: 'Comida típica', icon: '🍽️' },
-    { value: 'café y postres', label: 'Café y postres', icon: '☕' },
-    { value: 'cerveza artesanal', label: 'Cerveza', icon: '🍺' },
-    { value: 'alemana', label: 'Alemana', icon: '🥨' },
-    { value: 'paseos cortos', label: 'Paseos', icon: '🚶' },
-    { value: 'familiar', label: 'Familiar', icon: '👨‍👩‍👧' },
+    { value: 'all', label: 'Todos' },
+    { value: 'comida típica', label: 'Comida típica' },
+    { value: 'café y postres', label: 'Café y postres' },
+    { value: 'cerveza artesanal', label: 'Cerveza' },
+    { value: 'alemana', label: 'Alemana' },
+    { value: 'paseos cortos', label: 'Paseos' },
+    { value: 'familiar', label: 'Familiar' },
 ];
 
 export default function FiltersBar({
@@ -29,12 +29,11 @@ export default function FiltersBar({
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => onCategoryChange(cat.value)}
-                        className={`whitespace-nowrap px-4 py-2.5 text-sm rounded-full font-medium transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${isActive
-                            ? 'bg-primary text-white shadow-md shadow-primary/20 scale-[1.02]'
-                            : 'bg-white border border-line text-text-main hover:border-primary-soft hover:text-primary'
+                        className={`whitespace-nowrap px-4 py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer flex items-center gap-1.5 ${isActive
+                            ? 'border-b-2 border-primary-dark text-primary-dark'
+                            : 'border-b-2 border-transparent text-text-main hover:border-primary-dark hover:text-primary-dark'
                             }`}
                     >
-                        <span className="text-xs">{cat.icon}</span>
                         {cat.label}
                     </button>
                 );
