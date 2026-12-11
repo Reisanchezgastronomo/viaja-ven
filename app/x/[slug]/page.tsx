@@ -33,7 +33,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
     if (!experience) {
         return (
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 text-center page-enter">
-                <h1 className="font-heading font-bold text-2xl text-[#1D2939] mb-4">
+                <h1 className="font-heading font-bold text-2xl text-[#30231E] mb-4">
                     Experiencia no encontrada
                 </h1>
                 <p className="text-text-muted mb-8">
@@ -84,7 +84,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
 
                 {/* Featured badge */}
                 <div className="absolute bottom-6 left-4 sm:left-6 z-10">
-                    <Badge variant="category" className="mb-2">Experiencia destacada</Badge>
+                    <Badge variant="category" className="mb-2">Una experiencia en La Colonia</Badge>
                 </div>
             </section>
 
@@ -100,13 +100,13 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
                             ))}
                         </div>
 
-                        <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#1D2939] mb-2">
+                        <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#30231E] mb-2">
                             {experience.title}
                         </h1>
                         <p className="text-text-muted mb-6">{experience.shortDescription}</p>
 
                         {/* Quick facts */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 p-5 bg-surface rounded-2xl">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 p-5 bg-surface rounded-sm">
                             <div>
                                 <p className="text-xs text-text-muted mb-1">Duración estimada</p>
                                 <p className="text-sm font-medium text-text-main">
@@ -135,7 +135,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
 
                         {/* Description */}
                         <div className="mb-8">
-                            <h2 className="font-heading font-semibold text-lg text-[#1D2939] mb-3">
+                            <h2 className="font-heading font-semibold text-lg text-[#30231E] mb-3">
                                 Sobre la experiencia
                             </h2>
                             <p className="text-text-main leading-relaxed">{experience.description}</p>
@@ -143,7 +143,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
 
                         {/* What's included */}
                         <div className="mb-8">
-                            <h2 className="font-heading font-semibold text-lg text-[#1D2939] mb-3">
+                            <h2 className="font-heading font-semibold text-lg text-[#30231E] mb-3">
                                 Qué incluye
                             </h2>
                             <ul className="space-y-2">
@@ -160,10 +160,10 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
 
                         {/* Location */}
                         <div className="mb-8">
-                            <h2 className="font-heading font-semibold text-lg text-[#1D2939] mb-3">
+                            <h2 className="font-heading font-semibold text-lg text-[#30231E] mb-3">
                                 Ubicación
                             </h2>
-                            <div className="rounded-2xl bg-surface border border-line p-5 flex items-center gap-3">
+                            <div className="rounded-sm bg-surface border border-line p-5 flex items-center gap-3">
                                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-primary shrink-0">
                                     <path d="M10 10.833a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" stroke="currentColor" strokeWidth="1.5" />
                                     <path d="M10 17.5s-5.833-4.375-5.833-9.167a5.833 5.833 0 1111.666 0c0 4.792-5.833 9.167-5.833 9.167z" stroke="currentColor" strokeWidth="1.5" />
@@ -175,7 +175,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
                         {/* Similar */}
                         {similar.length > 0 && (
                             <div>
-                                <h2 className="font-heading font-semibold text-lg text-[#1D2939] mb-4">
+                                <h2 className="font-heading font-semibold text-lg text-[#30231E] mb-4">
                                     Experiencias similares
                                 </h2>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -189,11 +189,11 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
 
                     {/* Sticky side card (desktop) */}
                     <div className="hidden lg:block">
-                        <div className="sticky top-24 bg-white border border-line rounded-2xl p-6 shadow-sm">
+                        <div className="sticky top-24 bg-white border border-line rounded-sm p-6 shadow-sm">
                             <div className="flex items-center justify-between mb-4">
                                 <div>
                                     <p className="text-xs text-text-muted">Precio por persona</p>
-                                    <p className="font-heading font-bold text-2xl text-[#1D2939]">
+                                    <p className="font-heading font-bold text-2xl text-[#30231E]">
                                         {experience.pricePerPerson
                                             ? `$${experience.pricePerPerson}`
                                             : 'Gratis'}
