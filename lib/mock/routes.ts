@@ -5,7 +5,7 @@ export const routes: RoutePreset[] = [
         id: 'r1',
         slug: 'cafe-strudel',
         title: 'Café + Bakery',
-        description: 'Café, strudel de manzana y repostería de tradición coloniera.',
+        description: 'Strudel de manzana, café y tradición panadera: sabores que cuentan la historia de La Colonia.',
         imageUrl: '/images/experiences/strudel-manzana.png',
         experienceSlugs: [
             'cafe-muhstall',
@@ -18,8 +18,8 @@ export const routes: RoutePreset[] = [
         id: 'r2',
         slug: 'comida-tipica',
         title: 'Cocina tradicional coloniera',
-        description: 'Sabores, memoria culinaria e identidad de La Colonia.',
-        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20Tovar%2C%20estado%20Aragua%2C%20Venezuela.jpg',
+        description: 'Charcutería, cocina de herencia alemana y sabores locales: una identidad que también se descubre en la mesa.',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gegrillter%20Schweinehaxen%20Becherbr%C3%A4u%20Bayreuth.jpg',
         experienceSlugs: [
             'restaurante-bergland',
             'embutidos-tovarenses',
@@ -31,7 +31,7 @@ export const routes: RoutePreset[] = [
         id: 'r3',
         slug: 'en-familia',
         title: 'La Colonia en familia',
-        description: 'Paisajes, tradiciones y momentos para descubrir juntos.',
+        description: 'Una mirada compartida a los sabores, paisajes y tradiciones que dan carácter a La Colonia.',
         imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Entrada%20Colonia%20Tovar.jpg',
         experienceSlugs: [
             'fresas-con-crema',
