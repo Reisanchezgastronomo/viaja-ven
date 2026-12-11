@@ -55,6 +55,14 @@ export default function Footer() {
                             <a href="https://integra-operacion-mvp.vercel.app" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">INTEGRA</a>
                         </div>
 
+                        <p className="mt-6 max-w-xl text-[11px] leading-relaxed text-text-muted">
+                            Fotografías territoriales: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Colonia_tovar.JPG" target="_blank" rel="noopener noreferrer">Dal89, dominio público</a>;
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Colonia_Tovar,_estado_Aragua,_Venezuela.jpg" target="_blank" rel="noopener noreferrer">Aldo Sánchez</a>;
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Entrada_Colonia_Tovar.jpg" target="_blank" rel="noopener noreferrer">Rjcastillo</a>;
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Chuao.jpg" target="_blank" rel="noopener noreferrer">Isamarvda</a>.
+                            Estas tres últimas fotografías: <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>; encuadre adaptado a la interfaz.
+                        </p>
+
                         {/* Social icons */}
                         <div className="flex items-center gap-3">
                             {socialLinks.map((s) => (
