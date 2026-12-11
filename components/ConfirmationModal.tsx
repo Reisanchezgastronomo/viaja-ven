@@ -102,7 +102,7 @@ export default function ConfirmationModal({
                             </div>
                             <div>
                                 <p className="font-medium text-sm text-[#1D2939]">Correo electrónico</p>
-                                <p className="text-xs text-text-muted">Te responderemos en pocas horas</p>
+                                <p className="text-xs text-text-muted">Vista previa del envío por correo</p>
                             </div>
                         </button>
 
@@ -119,7 +119,7 @@ export default function ConfirmationModal({
                             </div>
                             <div>
                                 <p className="font-medium text-sm text-[#1D2939]">Formulario web</p>
-                                <p className="text-xs text-text-muted">Completa tu solicitud aquí</p>
+                                <p className="text-xs text-text-muted">Vista previa del formulario de solicitud</p>
                             </div>
                         </button>
                     </div>
