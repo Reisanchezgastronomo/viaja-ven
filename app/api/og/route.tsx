@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { routes } from "@/lib/mock/routes";
 
 // Tarjeta Open Graph · VIAJA / G064, sin nuevos activos ni fuentes inventadas.
 // Se usan fotografías ya incorporadas y acreditadas en el propio demostrador.
@@ -44,13 +45,39 @@ async function loadPhoto(url: URL, isCosta: boolean): Promise<string | null> {
   }
 }
 
+async function loadRoutePhoto(src: string): Promise<string | null> {
+  try {
+    let bytes: Buffer;
+    if (src.startsWith("/")) {
+      bytes = await readFile(join(process.cwd(), "public", src.slice(1)));
+    } else {
+      const response = await fetch(src, { signal: AbortSignal.timeout(5500) });
+      if (!response.ok) return null;
+      bytes = Buffer.from(await response.arrayBuffer());
+    }
+    const mime = bytes[0] === 0xff && bytes[1] === 0xd8 ? "image/jpeg"
+      : bytes[0] === 0x89 && bytes[1] === 0x50 ? "image/png" : "image/webp";
+    return `data:${mime};base64,${bytes.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const isCosta = url.searchParams.get("destino") === "costa";
-  const photo = await loadPhoto(url, isCosta);
-  const subject = isCosta ? "Costa Aragüeña" : "La Colonia Tovar";
-  const headlineLines = isCosta ? ["Cacao, cocina y", "cultura del mar."] : ["Sabores que cuentan", "un territorio."];
-  const kicker = isCosta ? "CACAO · LITORAL · IDENTIDAD" : "CAFÉ + BAKERY · COCINA · IDENTIDAD";
+  const route = isCosta ? undefined : routes.find((item) => item.slug === url.searchParams.get("ruta"));
+  const photo = (route && await loadRoutePhoto(route.imageUrl)) || await loadPhoto(url, isCosta);
+  const subject = isCosta ? "Costa Aragüeña" : route ? route.title : "VIAJA · Turismo gastronómico";
+  const headlineLines = isCosta
+    ? ["Cacao, cocina y", "cultura del mar."]
+    : route?.slug === "cafe-strudel" ? ["Café + Bakery", "con identidad."]
+    : route?.slug === "comida-tipica" ? ["La cocina de", "La Colonia."]
+    : route?.slug === "en-familia" ? ["Sabores para", "descubrir juntos."]
+    : ["Rutas, sabores y", "destinos de valor."];
+  const kicker = isCosta ? "CACAO · LITORAL · IDENTIDAD"
+    : route ? "LA COLONIA TOVAR · RUTA GASTRONÓMICA"
+    : "EXPERIENCIAS · RUTAS · IDENTIDAD · NEGOCIO";
 
   return new ImageResponse(
     (
@@ -73,7 +100,7 @@ export async function GET(request: Request) {
         </div>
         <div style={{ display: "flex", position: "relative", width: 580, height: "100%", overflow: "hidden", background: isCosta ? "#D8C5AB" : "#BAA58A" }}>
           {photo ? (
-            <img src={photo} alt={isCosta ? "Cacao en Chuao, Aragua" : "Strudel de manzana artesanal"} width={580} height={630}
+            <img src={photo} alt={isCosta ? "Cacao en Chuao, Aragua" : route ? route.title : "Strudel de manzana artesanal"} width={580} height={630}
               style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           ) : (
             <div style={{ display: "flex", width: "100%", height: "100%", flexDirection: "column", justifyContent: "center", alignItems: "center", color: "#30231E", padding: 65 }}>
