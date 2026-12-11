@@ -124,13 +124,13 @@ export default function PlanPage() {
     };
 
     const handleGenerateItinerary = useCallback(() => {
-        const itinerary = generateItinerary(selections, state.selectedExperiences);
+        const itinerary = generateItinerary(selections, state.selectedExperiences, state.selectedRouteSlug);
         dispatch({ type: 'SET_ITINERARY', payload: itinerary });
         setShowResult(true);
         setShowConfetti(true);
         setShowToast(true);
         setTimeout(() => setShowConfetti(false), 2500);
-    }, [selections, state.selectedExperiences, dispatch]);
+    }, [selections, state.selectedExperiences, state.selectedRouteSlug, dispatch]);
 
     const canProceedStep1 = selections.date && selections.timeOfDay;
     const canProceedStep2 = selections.groupSize > 0 && (selectedRoute
@@ -483,7 +483,7 @@ export default function PlanPage() {
                 {showResult && state.itinerary && (
                     <div className="mt-6 animate-[pageIn_500ms_cubic-bezier(0.22,1,0.36,1)]">
                         <p className="text-sm text-text-muted mb-6">
-                            Este es un itinerario recomendado según tus preferencias. Puedes ajustarlo libremente.
+                            {selectedRoute ? `Estas son las experiencias elegidas para ${selectedRoute.title}.` : 'Este recorrido reúne experiencias según tus intereses.'}
                         </p>
 
                         {/* Summary bar */}
