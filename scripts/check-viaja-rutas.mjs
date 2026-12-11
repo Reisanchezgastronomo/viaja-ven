@@ -56,6 +56,7 @@ function loadTypeScript(file, moduleDeps = {}) {
       module: ts.ModuleKind.CommonJS,
       target: ts.ScriptTarget.ES2022,
       esModuleInterop: true,
+      jsx: ts.JsxEmit.ReactJSX,
     },
     fileName: file,
   }).outputText;
@@ -139,3 +140,39 @@ assert.match(read('lib/types.ts'), /START_FREE_PLAN/, 'La acción existe en el c
 assert.match(plannerSource, /generateItinerary\(selections, state\.selectedExperiences, state\.selectedRouteSlug\)/);
 
 process.stdout.write('VIAJA · 3 rutas aisladas y selección libre mixta; persistencia, horario y CTA: OK\n');
+
+
+// Reproducir el recorrido de selección usando el reducer REAL del componente.
+// No basta con una captura o comprobar la presencia de un botón en el código.
+const stateMachine = loadTypeScript('lib/plan-context.tsx', {
+  react: { createContext: () => ({}) },
+  'react/jsx-runtime': { jsx: () => null, jsxs: () => null },
+  '@/lib/mock/experiences': exModule,
+  '@/lib/mock/routes': routesModule,
+});
+const { planReducer, initialState } = stateMachine;
+assert.equal(typeof planReducer, 'function', 'Debe poder probarse el reducer real.');
+const dispatch = (state, type, payload) => planReducer(state, payload === undefined ? { type } : { type, payload });
+
+let freeState = dispatch(initialState, 'ADD_EXPERIENCE', byId('4'));
+freeState = dispatch(freeState, 'ADD_EXPERIENCE', byId('3'));
+assert.equal(freeState.selectedExperiences.length, 2, 'Dos clics + Mi plan añaden dos experiencias.');
+freeState = dispatch(freeState, 'START_FREE_PLAN');
+assert.equal(freeState.selectedRouteSlug, null, 'Continuar desde catálogo libre elimina el contexto de ruta anterior.');
+assert.deepEqual(freeState.selectedExperiences.map(e => e.id), ['4','3'], 'Continuar no borra la selección libre.');
+freeState = dispatch(freeState, 'REMOVE_EXPERIENCE', '3');
+assert.deepEqual(freeState.selectedExperiences.map(e => e.id), ['4'], 'Quitar elimina únicamente esa experiencia.');
+const freeResult = generateItinerary(selections, freeState.selectedExperiences, freeState.selectedRouteSlug);
+assert.deepEqual(freeResult.items.map(i => i.experience.title), ['Café de origen'], 'Generar incluye exactamente lo escogido.');
+
+let routeState = dispatch(initialState, 'ADD_EXPERIENCE', byId('3'));
+routeState = dispatch(routeState, 'ADD_EXPERIENCE', byId('4'));
+routeState = dispatch(routeState, 'START_ROUTE', { slug: cafeRoute.slug, experienceSlugs: cafeRoute.experienceSlugs });
+assert.equal(routeState.selectedRouteSlug, cafeRoute.slug, 'La ruta queda fijada.');
+assert.deepEqual(routeState.selectedExperiences.map(e => e.id), ['4'], 'Cambiar a ruta temática excluye selección ajena.');
+routeState = dispatch(routeState, 'ADD_EXPERIENCE', byId('10'));
+const routeResult = generateItinerary(selections, routeState.selectedExperiences, routeState.selectedRouteSlug);
+assert.deepEqual(routeResult.items.map(i => i.experience.id), ['4','10'], 'Ruta Café + Bakery incluye solo café y panadería.');
+assert.equal(routeResult.items[0].time, '08:00', 'Se mantiene el horario seleccionado.');
+
+process.stdout.write('VIAJA · Flujo real del estado + Mi plan → Continuar → Quitar → Generar, libre y ruta: OK\n');
