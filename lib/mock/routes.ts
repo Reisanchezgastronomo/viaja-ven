@@ -10,8 +10,8 @@ export const routes: RoutePreset[] = [
         experienceSlugs: [
             'cafe-muhstall',
             'strudel-de-manzana',
-            'chocolates-moritz',
-            'mermeladas-de-montana',
+            'pan-artesanal-aleman',
+            'selva-negra-cake',
         ],
     },
     {
@@ -37,7 +37,7 @@ export const routes: RoutePreset[] = [
             'fresas-con-crema',
             'mercado-tovarense',
             'paseo-mirador',
-            'selva-negra-cake',
+            'la-casita-del-fondue',
         ],
     },
 ];
