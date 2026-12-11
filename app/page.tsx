@@ -29,8 +29,11 @@ export default function HomePage() {
                 <h1 className="font-[family-name:var(--font-editorial)] text-[#30231E] text-[clamp(3.3rem,5.4vw,6rem)] font-normal leading-[1.04] tracking-[-0.035em]">
                   VIAJA con<br />La Colonia Tovar
                 </h1>
-                <p className="mt-8 max-w-[475px] text-base leading-[1.85] text-[#51443C] sm:text-lg">
-                  Descubre La Colonia Tovar a través de su identidad gastronómica: Café + Bakery, cocina tradicional coloniera y rutas que conectan sabores, oficios y experiencias con criterio propio.
+                <p className="mt-8 max-w-[485px] font-[family-name:var(--font-editorial)] text-[clamp(1.45rem,2vw,1.9rem)] leading-[1.32] text-[#392C26]">
+                  Un territorio que se descubre a través de sus sabores.
+                </p>
+                <p className="mt-5 max-w-[490px] text-[15px] leading-[1.85] text-[#51443C] sm:text-base">
+                  Explora una propuesta de rutas gastronómicas que reúne Café + Bakery, cocina tradicional coloniera y experiencias conectadas con los oficios y la identidad local.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
                   <a href="#rutas" className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-7 text-sm font-semibold text-white transition hover:bg-[#8A1528]">Descubrir las rutas <span className="ml-3" aria-hidden="true">↗</span></a>
@@ -41,8 +44,8 @@ export default function HomePage() {
             </div>
             <div className="relative min-h-[360px] overflow-hidden bg-[#B5A69A] sm:min-h-[500px] lg:min-h-[780px]">
               <Image
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Calles_de_la_Colonia_Tovar.jpg/1920px-Calles_de_la_Colonia_Tovar.jpg"
-                alt="Calle y arquitectura tradicional de La Colonia Tovar, estado Aragua, Venezuela"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20Tovar%2C%20estado%20Aragua%2C%20Venezuela.jpg"
+                alt="Paisaje de montaña y chalets tradicionales de La Colonia Tovar, Aragua, Venezuela"
                 fill
                 unoptimized
                 priority
