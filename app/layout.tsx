@@ -15,7 +15,7 @@ const inter = Inter({
 });
 
 const playfair = Playfair_Display({
-  variable: "--font-display",
+  variable: "--font-editorial",
   subsets: ["latin"],
   weight: ["400", "700", "800"],
   style: ["normal", "italic"],
