@@ -24,14 +24,15 @@ export default function Footer() {
                         </div>
 
                         <p className="mt-6 max-w-xl text-[11px] leading-relaxed text-text-muted">
-                            Fotografías: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Calles_de_la_Colonia_Tovar.jpg" target="_blank" rel="noopener noreferrer">La Colonia Tovar · Rjcastillo</a>
+                            Créditos de fotografía: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Colonia_Tovar,_estado_Aragua,_Venezuela.jpg" target="_blank" rel="noopener noreferrer">Aldo Sánchez · paisaje de La Colonia Tovar</a>
                             {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>);
-                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Bah%C3%ADa_de_Cata,_Costas_de_Aragua.jpg" target="_blank" rel="noopener noreferrer">Bahía de Cata · Carlos E. Pérez S.L.</a>
-                            {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>);
-                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Colonia_Tovar,_estado_Aragua,_Venezuela.jpg" target="_blank" rel="noopener noreferrer">Aldo Sánchez</a>
-                            {' '}y <a className="underline" href="https://commons.wikimedia.org/wiki/File:Entrada_Colonia_Tovar.jpg" target="_blank" rel="noopener noreferrer">Rjcastillo</a>
-                            {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>).
-                            Ajustes de encuadre para la interfaz.
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Gegrillter_Schweinehaxen_Becherbr%C3%A4u_Bayreuth.jpg" target="_blank" rel="noopener noreferrer">Benreis · plato de tradición alemana</a>
+                            {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>; fotografía culinaria referencial tomada en Alemania);
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Entrada_Colonia_Tovar.jpg" target="_blank" rel="noopener noreferrer">Rjcastillo · entrada de La Colonia</a>
+                            {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>);
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Bah%C3%ADa_de_Cata,_Costas_de_Aragua.jpg" target="_blank" rel="noopener noreferrer">Carlos E. Pérez S. L. · Costa Aragüeña</a>
+                            {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).
+                            Se han adaptado encuadres para la interfaz.
                         </p>
 
                         <a className="mt-6 inline-flex border-b border-primary-dark pb-1 text-sm font-medium text-primary-dark" href="https://wa.me/573019900983?text=Hola%20Rei%2C%20conoc%C3%AD%20VIAJA%20y%20quisiera%20conversar." target="_blank" rel="noopener noreferrer">Conversar sobre VIAJA</a>
