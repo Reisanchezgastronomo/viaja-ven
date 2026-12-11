@@ -7,6 +7,7 @@ import Button from '@/components/ui/Button';
 import Toast from '@/components/ui/Toast';
 import ExperienceCard from '@/components/ExperienceCard';
 import { getExperienceBySlug, experiences } from '@/lib/mock/experiences';
+import { categoryLabel } from '@/lib/category-labels';
 import { usePlan } from '@/lib/plan-context';
 
 interface ExperienceDetailPageProps {
@@ -68,7 +69,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
         </div>
         <div className="flex flex-col justify-center py-5 lg:pr-10">
           <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark">
-            {experience.category} · La Colonia Tovar
+            {categoryLabel(experience.category)} · La Colonia Tovar
           </p>
           <h1 className="font-[family-name:var(--font-editorial)] text-[clamp(2.75rem,5vw,5.8rem)] font-normal leading-[1.04] tracking-[-0.03em] text-[#30231E]">
             {experience.title}
