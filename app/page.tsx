@@ -25,12 +25,12 @@ export default function HomePage() {
           <div className="mx-auto grid min-h-[630px] max-w-[1720px] grid-cols-1 lg:min-h-[780px] lg:grid-cols-[45%_55%]">
             <div className="relative z-10 flex items-center px-6 pb-16 pt-32 sm:px-12 lg:py-36 lg:pl-[max(3rem,calc((100vw-1280px)/2))] lg:pr-10">
               <div className="max-w-[650px]">
-                <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-dark">VIAJA · Venezuela Auténtica</p>
+                <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-dark">Turismo gastronómico · Venezuela Auténtica</p>
                 <h1 className="font-[family-name:var(--font-editorial)] text-[#30231E] text-[clamp(3.3rem,5.4vw,6rem)] font-normal leading-[1.04] tracking-[-0.035em]">
                   VIAJA con<br />La Colonia Tovar
                 </h1>
                 <p className="mt-8 max-w-[475px] text-base leading-[1.85] text-[#51443C] sm:text-lg">
-                  Un lugar para descubrir con los sentidos. Tradiciones de montaña, café, repostería y rutas para vivir a tu ritmo.
+                  Descubre La Colonia Tovar a través de su identidad gastronómica: Café + Bakery, cocina tradicional coloniera y rutas que conectan sabores, oficios y experiencias con criterio propio.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
                   <a href="#rutas" className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-7 text-sm font-semibold text-white transition hover:bg-[#8A1528]">Descubrir las rutas <span className="ml-3" aria-hidden="true">↗</span></a>
