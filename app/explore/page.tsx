@@ -32,8 +32,12 @@ export default function ExplorePage() {
     const planificarRuta = () => {
         if (!selectedRoute) return;
         // La elección del visitante inicia un plan nuevo; no mezcla nodos ni rutas anteriores.
-        dispatch({ type: 'CLEAR_PLAN' });
-        filtered.forEach((exp) => dispatch({ type: 'ADD_EXPERIENCE', payload: exp }));
+        // La misma estructura de tres pasos recibe el tema de la ruta.
+        // Las etapas son alternativas, no una selección forzada de las cuatro.
+        dispatch({
+            type: 'START_ROUTE',
+            payload: { slug: selectedRoute.slug, experienceSlugs: selectedRoute.experienceSlugs },
+        });
         router.push('/plan');
     };
 
@@ -49,7 +53,7 @@ export default function ExplorePage() {
                         {selectedRoute ? selectedRoute.title : 'Explora experiencias'}
                     </h1>
                     <p className="text-base text-text-main max-w-2xl leading-relaxed">
-                        {selectedRoute ? selectedRoute.description : 'Elige restaurantes, cafés y actividades según tu plan, no al revés.'}
+                        {selectedRoute ? selectedRoute.description : 'Explora propuestas de gastronomía y territorio para incluirlas en tu recorrido.'}
                     </p>
                 </div>
 
