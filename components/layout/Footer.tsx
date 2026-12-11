@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 
 const socialLinks = [
     {
@@ -44,20 +43,11 @@ export default function Footer() {
                     {/* Brand */}
                     <div className="sm:col-span-2">
                         <Link href="/" className="flex items-center gap-2 mb-4 group">
-                            <Image
-                                src="/logo.svg"
-                                alt="VenezueLautentica logo"
-                                width={28}
-                                height={28}
-                                className="w-7 h-7 transition-transform group-hover:rotate-90 duration-500"
-                            />
-                            <span className="font-[family-name:var(--font-display)] font-bold text-xl tracking-tight text-primary-dark italic">
-                                VenezueLautentica
-                            </span>
+                            <span className="font-[family-name:var(--font-editorial)] text-2xl text-primary-dark">VIAJA</span>
+                            <span className="ml-3 border-l border-line pl-3 text-xs uppercase tracking-[0.12em] text-text-muted">Venezuela Auténtica</span>
                         </Link>
                         <p className="text-sm text-text-muted leading-relaxed max-w-xs mb-6">
-                            Demostrador de turismo gastronómico en Colonia Tovar.
-                            Las experiencias son ilustrativas; Sello Valor está en desarrollo.
+                            Explora la identidad gastronómica de La Colonia Tovar. Una plataforma de Venezuela Auténtica para conectar destinos, experiencias y visitantes.
                         </p>
 
                         <div className="mb-5 flex flex-wrap gap-3 text-xs font-semibold">
