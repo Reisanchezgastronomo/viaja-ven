@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { experiences } from '@/lib/mock/experiences';
+import { categoryLabel } from '@/lib/category-labels';
 
 interface SearchOverlayProps {
     isOpen: boolean;
@@ -31,14 +32,12 @@ const CATEGORY_ICONS: Record<string, string> = {
 };
 
 const POPULAR_SEARCHES = [
-    'Fondue',
-    'Cerveza',
     'Strudel',
-    'Chocolate',
-    'Fresas',
     'Pan alemán',
-    'Mermelada',
-    'Bratwurst',
+    'Sauerteig',
+    'Charcutería',
+    'Cerveza artesanal',
+    'Selva Negra',
 ];
 
 export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
@@ -225,7 +224,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                                                 </p>
                                                 <p className="text-xs text-text-muted mt-0.5 flex items-center gap-1.5">
                                                     <span>{CATEGORY_ICONS[exp.category] || '📍'}</span>
-                                                    <span className="capitalize">{exp.category}</span>
+                                                    <span>{categoryLabel(exp.category)}</span>
                                                     <span className="text-line">·</span>
                                                     <span>Colonia Tovar</span>
                                                 </p>
