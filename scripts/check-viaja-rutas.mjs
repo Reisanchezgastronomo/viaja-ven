@@ -113,14 +113,29 @@ for (const route of currentRoutes) {
   assert.ok(output.items.every(i => allowed.has(i.experience.slug)), 'El itinerario no mezcla rutas.');
 }
 
+// Selección libre de categorías mixtas: la elección explícita prevalece.
 const generic = generateItinerary(selections, staleSelected, null);
-assert.ok(generic.items.length > 0, 'La exploración libre con interés Café + Bakery tiene opciones.');
-assert.ok(generic.items.every(i => i.experience.category === 'café y postres'), 'La exploración libre no incorpora cocina tradicional.');
-assert.ok(generic.items.every(i => !['Restaurante Bergland', 'Oktoberfest Platter'].includes(i.experience.title)), 'No debe reutilizar fichas antiguas.');
+assert.deepEqual(generic.items.map(i => i.experience.id), ['3', '4', '12'],
+  'El plan libre conserva las experiencias elegidas en sus categorías.');
+assert.deepEqual(generic.items.map(i => i.experience.title),
+  ['Cocina de herencia alemana', 'Café de origen', 'Mesa de sabores tradicionales'],
+  'Las selecciones se reconcilian con el catálogo vigente, no nombres antiguos.');
+
+// Sin selección explícita, la recomendación respeta los intereses del grupo.
+const recommended = generateItinerary(selections, [], null);
+assert.ok(recommended.items.length > 0, 'Recomendación por interés disponible.');
+assert.ok(recommended.items.every(i => i.experience.category === 'café y postres'),
+  'Sin selección explícita no se mezclan intereses ajenos.');
 
 const planCode = read('lib/plan-context.tsx');
 assert.match(planCode, /STORAGE_KEY = 'viaja-plan-v2'/, 'El caché anterior debe quedar aislado.');
 assert.match(planCode, /const validItinerary =/, 'Revalidar itinerarios guardados.');
+assert.match(planCode, /case 'START_FREE_PLAN':/, 'Continuar desde selección libre sin borrar experiencias.');
+assert.match(exploreSource, /Continuar al planificador/, 'El explorador debe mostrar el siguiente paso.');
+assert.match(exploreSource, /selectedInView\.length > 0/, 'El CTA aparece tras la primera elección.');
+assert.match(plannerSource, /state\.selectedExperiences\.length > 0/, 'El segundo paso muestra las experiencias ya elegidas.');
+assert.match(plannerSource, /Sólo aparecerán estas experiencias/, 'Confirmar qué incluye el itinerario.');
+assert.match(read('lib/types.ts'), /START_FREE_PLAN/, 'La acción existe en el contrato del plan.');
 assert.match(plannerSource, /generateItinerary\(selections, state\.selectedExperiences, state\.selectedRouteSlug\)/);
 
-process.stdout.write('VIAJA · Motor real probado: Café + Bakery sin mezcla, perfiles vigentes, horario y 3 rutas: OK\n');
+process.stdout.write('VIAJA · 3 rutas aisladas y selección libre mixta; persistencia, horario y CTA: OK\n');
