@@ -23,7 +23,7 @@ function ExploreContent() {
     // La ruta de la URL cambia también al usar atrás/adelante o elegir otra tarjeta.
     const routeSlug = useSearchParams().get('route');
     const router = useRouter();
-    const { dispatch } = usePlan();
+    const { state, dispatch } = usePlan();
     const gridRef = useScrollReveal<HTMLDivElement>({ staggerChildren: true, staggerDelay: 60 });
 
     const selectedRoute = routes.find((r) => r.slug === routeSlug);
@@ -32,6 +32,20 @@ function ExploreContent() {
         : activeCategory === 'all'
             ? experiences
             : experiences.filter((e) => e.category === activeCategory);
+
+    const selectedInView = selectedRoute
+        ? state.selectedExperiences.filter(e => selectedRoute.experienceSlugs.includes(e.slug))
+        : state.selectedExperiences;
+
+    const continuarConSeleccion = () => {
+        if (selectedInView.length === 0) return;
+        if (selectedRoute) {
+            planificarRuta();
+            return;
+        }
+        dispatch({ type: 'START_FREE_PLAN' });
+        router.push('/plan');
+    };
 
     const planificarRuta = () => {
         if (!selectedRoute) return;
@@ -46,7 +60,7 @@ function ExploreContent() {
     };
 
     return (
-        <div className="page-enter">
+        <div className={`page-enter ${selectedInView.length > 0 ? 'pb-28' : ''}`}>
             {/* Header */}
             <div className="bg-[#F3F0E9] border-b border-line">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
@@ -108,6 +122,25 @@ function ExploreContent() {
                     </div>
                 )}
             </div>
+
+            {/* Una única acción de salida, visible después de añadir cualquier experiencia. */}
+            {selectedInView.length > 0 && (
+                <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DCD2C8] bg-[#FFFCF8]/95 px-4 py-3 shadow-[0_-8px_24px_rgba(48,35,30,0.08)] backdrop-blur-sm sm:px-6" role="region" aria-label="Selección para mi recorrido">
+                    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+                        <p className="text-sm font-medium text-[#30231E]">
+                            <strong className="text-[#720F22]">{selectedInView.length}</strong>
+                            {' '}{selectedInView.length === 1 ? 'experiencia elegida' : 'experiencias elegidas'}
+                        </p>
+                        <button
+                            type="button"
+                            onClick={continuarConSeleccion}
+                            className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#8A1528] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#720F22]"
+                        >
+                            Continuar al planificador <span aria-hidden="true" className="ml-3">↗</span>
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
