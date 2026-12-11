@@ -578,12 +578,12 @@ export default function PlanPage() {
                         <ItineraryTimeline items={state.itinerary.items} />
 
                         <p className="text-xs text-text-muted mt-6 mb-4">
-                            Te contactaremos para confirmar disponibilidad y resolver cualquier duda.
+                            Este itinerario es una demostración; la disponibilidad y las reservas no están habilitadas.
                         </p>
 
                         <div className="space-y-3 pb-24">
                             <Button onClick={() => setShowModal(true)} fullWidth size="lg" className="">
-                                Solicitar confirmación
+                                Ver solicitud de ejemplo
                             </Button>
                             <Button
                                 onClick={() => {
