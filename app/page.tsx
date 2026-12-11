@@ -3,26 +3,15 @@ import CaptacionSCI from "../components/CaptacionSCI";
 
 import { useState } from 'react';
 import Button from '@/components/ui/Button';
-import ExperienceCard from '@/components/ExperienceCard';
 import RouteCard from '@/components/RouteCard';
 import SearchOverlay from '@/components/SearchOverlay';
 import { useScrollReveal } from '@/lib/useScrollReveal';
-import { getTrendingExperiences } from '@/lib/mock/experiences';
 import { routes } from '@/lib/mock/routes';
 
-const trending = getTrendingExperiences();
-
-
-const VALUE_CHAIN = [
-  { title: 'Identidad', detail: 'Patrimonio gastronómico y singularidad de cada destino.' },
-  { title: 'Operación', detail: 'Mejoras empresariales y estándares compartidos mediante INTEGRA.' },
-  { title: 'Experiencia', detail: 'Rutas preparadas y evaluación privada Sello Valor en desarrollo.' },
-];
 
 export default function HomePage() {
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const trendingRef = useScrollReveal<HTMLElement>({ staggerChildren: true, staggerDelay: 100 });
   const routesRef = useScrollReveal<HTMLDivElement>({ staggerChildren: true, staggerDelay: 120 });
   const whyRef = useScrollReveal<HTMLElement>({ staggerChildren: true, staggerDelay: 100 });
   const ctaRef = useScrollReveal<HTMLElement>();
@@ -62,68 +51,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section aria-label="Sobre el ecosistema" className="border-y border-line bg-white px-4 py-7 sm:px-6">
-          <div className="mx-auto max-w-7xl">
-            <p className="text-sm font-semibold text-gray-900">VIAJA es parte de Venezuela Auténtica</p>
-            <p className="mt-2 max-w-4xl text-sm leading-relaxed text-text-muted">
-              Explora rutas, conoce experiencias y organiza tu visita. La Colonia Tovar es nuestro primer escenario territorial;
-              la Costa Aragüeña amplía la mirada a otra identidad gastronómica, dentro de la misma plataforma.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-5 text-sm font-semibold">
-              <a href="/venezuela-en-una-taza" className="text-primary underline underline-offset-4">Venezuela en una taza · Cuaderno interactivo</a>
-              <a href="https://reisanchez-direccion-ejecutiva.netlify.app" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Dirección responsable</a>
-              <a href="https://integra-operacion-mvp.vercel.app" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">INTEGRA · Transformación operativa</a>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Trending this weekend ── */}
-        <section ref={trendingRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Tendencia</p>
-              <h2 className="font-heading font-bold text-2xl sm:text-3xl text-gray-900">
-                Experiencias de muestra
-              </h2>
-              <p className="text-sm text-text-muted mt-2 max-w-md">
-                Una selección editorial para inspirar tu próxima visita.
-              </p>
-            </div>
-            <Button href="/explore" variant="ghost" size="sm" className="hidden sm:inline-flex group">
-              Ver todo
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="ml-1 transition-transform group-hover:translate-x-1">
-                <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Button>
-          </div>
-
-          <div className="flex gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:overflow-visible scrollbar-hide">
-            {trending.map((exp) => (
-              <div key={exp.id} className="reveal-child min-w-[220px] sm:min-w-0">
-                <ExperienceCard experience={exp} />
-              </div>
-            ))}
-          </div>
-
-          <div className="sm:hidden text-center mt-4">
-            <Button href="/explore" variant="ghost" size="sm">
-              Ver todo →
-            </Button>
-          </div>
-        </section>
-
         {/* ── Curated Routes ── */}
-        <section id="rutas" className="bg-surface py-16 sm:py-24">
+        <section id="rutas" className="scroll-mt-20 bg-[#F3F0E9] py-20 sm:py-28">
           <div ref={routesRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6">
-            <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Rutas curadas</p>
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-white mb-3">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary-dark">La Colonia Tovar · Tres recorridos</p>
+            <h2 className="max-w-4xl font-[family-name:var(--font-editorial)] font-normal text-[clamp(2.7rem,4.7vw,4.8rem)] leading-[1.05] text-[#30231E] mb-5">
               La Colonia Tovar, a través de sus sabores
             </h2>
-            <p className="text-sm text-text-muted mb-10 max-w-lg">
+            <p className="text-base text-text-main mb-12 max-w-xl leading-relaxed">
               Tres maneras de acercarse a la identidad y gastronomía de La Colonia. Selecciona una ruta y comienza a explorar.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
               {routes.map((route) => (
                 <div key={route.id} className="reveal-child">
                   <RouteCard route={route} />
@@ -131,83 +70,31 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="text-center mt-10">
-              <Button href="/explore" variant="secondary">
-                Ver todas las rutas
-              </Button>
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7">
+              <p className="text-sm text-text-muted">Tres rutas de muestra · Cuatro etapas por recorrido</p>
+              <Button href="/explore" variant="secondary">Explorar experiencias</Button>
             </div>
           </div>
         </section>
 
-        {/* ── Social proof / stats ── */}
-        <section ref={whyRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div className="text-center mb-12">
-            <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Venezuela Auténtica · Destinos de Valor</p>
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-gray-900">
-              Todo en un solo lugar
-            </h2>
-          </div>
-
-          {/* Tres pilares del proyecto; no cifras ficticias de negocio */}
-          <div className="grid gap-4 mb-14 md:grid-cols-3">
-            {VALUE_CHAIN.map((item) => (
-              <div key={item.title} className="reveal-child rounded-2xl border border-line p-5 text-center">
-                <p className="font-heading font-bold text-lg text-gray-900">{item.title}</p>
-                <p className="mt-2 text-xs text-text-muted">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Feature cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[
-              {
-                icon: (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 6v6l4 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
-                  </svg>
-                ),
-                title: 'Planifica rápido',
-                text: 'Crea tu itinerario en minutos, sin llamadas ni mensajes interminables.',
-              },
-              {
-                icon: (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                    <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M12 3a9 9 0 110 18 9 9 0 010-18z" stroke="currentColor" strokeWidth="1.5" />
-                  </svg>
-                ),
-                title: '100% local',
-                text: 'Mostramos cómo podrían organizarse experiencias elegibles tras su verificación operativa.',
-              },
-              {
-                icon: (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                    <path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
-                ),
-                title: 'Tu plan, tu ritmo',
-                text: 'Tu itinerario se adapta a tu tiempo, presupuesto y estilo.',
-              },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="reveal-child flex flex-col items-center text-center p-8 rounded-2xl bg-surface border border-line/50 hover:border-primary-soft/30 hover:shadow-lg transition-all duration-300"
-              >
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/10 to-accent-hot/10 flex items-center justify-center mb-5 text-primary">
-                  {item.icon}
-                </div>
-                <h3 className="font-heading font-semibold text-base text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  {item.text}
-                </p>
-              </div>
-            ))}
+        {/* Explicación de producto en una sola sección; sin segundo catálogo ni iconos decorativos */}
+        <section ref={whyRef} className="reveal border-t border-line bg-[#FFFCF8] py-20 sm:py-28">
+          <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+            <div>
+              <p className="text-xs uppercase font-semibold tracking-[0.22em] text-primary-dark">Descubrir · Elegir · Planificar</p>
+              <h2 className="mt-5 font-[family-name:var(--font-editorial)] text-[clamp(2.6rem,4.5vw,4.6rem)] font-normal leading-[1.08] text-[#30231E]">
+                Cada ruta, una manera de acercarse al territorio.
+              </h2>
+            </div>
+            <div className="max-w-lg space-y-6 pt-2 text-[15px] leading-[1.9] text-text-main sm:pt-12">
+              <p>Elige la experiencia que despierta tu curiosidad, explora sus etapas y prepara un recorrido a tu ritmo.</p>
+              <p>VIAJA reúne las rutas y herramientas de planificación en un mismo lugar, respetando la identidad gastronómica de cada destino.</p>
+              <a href="/plan" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">Organizar mi recorrido <span className="ml-3" aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </section>
 
-        <div className="mx-auto max-w-3xl px-5 text-white"><CaptacionSCI /></div>
+        <div className="mx-auto max-w-4xl px-6 py-12"><CaptacionSCI /></div>
         {/* ── Bottom CTA ── */}
         <section
           ref={ctaRef}
@@ -215,13 +102,13 @@ export default function HomePage() {
         >
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 text-center">
-            <h2 className="font-[family-name:var(--font-display)] italic font-bold text-2xl sm:text-4xl lg:text-5xl text-white mb-4">
+            <h2 className="font-[family-name:var(--font-editorial)] font-normal text-3xl sm:text-5xl text-white mb-5">
               Una experiencia a tu manera
             </h2>
             <p className="text-white/70 mb-10 max-w-md mx-auto text-base sm:text-lg">
               Elige tus intereses, selecciona una fecha y organiza tu recorrido por La Colonia Tovar.
             </p>
-            <Button href="/plan" size="lg" className="btn-glow !bg-white !text-primary-dark font-bold hover:!bg-white/90">
+            <Button href="/plan" size="lg" className="!bg-[#F3F0E9] !text-[#30231E] hover:!bg-white">
               Crear mi plan →
             </Button>
           </div>
