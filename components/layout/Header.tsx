@@ -15,7 +15,6 @@ export default function Header() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
-    const isHome = pathname === '/';
 
     useEffect(() => {
         const handleScroll = () => {
@@ -27,13 +26,13 @@ export default function Header() {
     }, []);
 
     // Determine header appearance states
-    const isTransparent = isHome && !isScrolled && !mobileOpen;
+    const isTransparent = false; // La nueva portada editorial utiliza papel claro: legibilidad permanente.
 
     return (
         <header
             className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-in-out ${isTransparent
                 ? 'bg-transparent border-transparent'
-                : 'bg-white/70 backdrop-blur-xl border-b border-white/20 shadow-sm supports-[backdrop-filter]:bg-white/60'
+                : 'bg-[#FFFCF8]/95 border-b border-[#DCD2C8]'
                 } ${isScrolled ? 'h-14' : 'h-16'}`}
         >
             <div className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-full`}>
@@ -53,7 +52,7 @@ export default function Header() {
                                 href={item.href}
                                 className={`relative text-sm font-medium transition-colors hover-underline ${isTransparent
                                     ? 'text-white/90 hover:text-white'
-                                    : isActive ? 'text-primary' : 'text-gray-600 hover:text-primary'
+                                    : isActive ? 'text-primary' : 'text-[#51443C] hover:text-primary-dark'
                                     }`}
                             >
                                 {item.label}
@@ -80,7 +79,7 @@ export default function Header() {
                 <button
                     className={`md:hidden p-2 rounded-lg transition-colors cursor-pointer ${isTransparent
                         ? 'text-white hover:bg-white/10'
-                        : 'text-gray-900 hover:bg-black/5'
+                        : 'text-[#30231E] hover:bg-[#E8D5CC]/40'
                         }`}
                     onClick={() => setMobileOpen(!mobileOpen)}
                     aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
