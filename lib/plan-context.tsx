@@ -100,6 +100,15 @@ function planReducer(state: PlanState, action: PlanAction): PlanState {
                 selectedExperiences: preserved,
             };
         }
+        case 'START_FREE_PLAN':
+            // La selección explícita del explorador es un plan válido por sí misma.
+            // Salir de la ruta anterior sin borrar las experiencias escogidas.
+            return {
+                ...state,
+                selectedRouteSlug: null,
+                itinerary: null,
+                savedAt: null,
+            };
         case 'CLEAR_PLAN':
             return initialState;
         default:
