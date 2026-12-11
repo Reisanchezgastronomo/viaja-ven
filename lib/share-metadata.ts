@@ -6,5 +6,7 @@ export const activeSiteUrl =
         ? 'https://viaja-gastro.vercel.app'
         : publicSiteUrl;
 
-export const shareImageUrl = (destination: 'colonia' | 'costa' = 'colonia') =>
-    `${activeSiteUrl}/api/og?destino=${destination}&v=5`;
+export const shareImageUrl = (destination: 'colonia' | 'costa' = 'colonia', routeSlug?: string) => {
+    const extra = routeSlug ? `&ruta=${encodeURIComponent(routeSlug)}` : '';
+    return `${activeSiteUrl}/api/og?destino=${destination}${extra}&v=6`;
+};
