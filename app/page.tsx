@@ -3,6 +3,7 @@ import CaptacionSCI from "../components/CaptacionSCI";
 
 import { useState } from 'react';
 import Button from '@/components/ui/Button';
+import Image from 'next/image';
 import RouteCard from '@/components/RouteCard';
 import SearchOverlay from '@/components/SearchOverlay';
 import { useScrollReveal } from '@/lib/useScrollReveal';
@@ -19,37 +20,51 @@ export default function HomePage() {
   return (
     <>
       <div className="page-enter">
-        {/* Hero editorial | un solo núcleo VIAJA, nodo activo La Colonia Tovar */}
-        <section className="relative isolate flex min-h-[610px] h-[82vh] max-h-[850px] items-center overflow-hidden">
-          <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: "url('https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20tovar.JPG')"}} role="img" aria-label="Arquitectura tradicional de La Colonia Tovar y sus montañas" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#20140F]/90 via-[#20140F]/65 to-[#20140F]/10" />
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-20 sm:px-10">
-            <div className="max-w-[690px]">
-              <p className="mb-7 text-xs font-semibold tracking-[0.25em] uppercase text-[#F5E2D7]">VIAJA · Venezuela Auténtica</p>
-              <h1 className="font-[family-name:var(--font-editorial)] text-[#FFFAF1] text-[clamp(3.3rem,6.3vw,6.5rem)] leading-[1.03] font-normal tracking-[-0.025em]">
-                VIAJA con<br/>La Colonia Tovar
-              </h1>
-              <p className="mt-8 max-w-[500px] text-base sm:text-xl leading-relaxed text-white/90">
-                Sabores de montaña, tradiciones y experiencias para descubrir un territorio a tu propio ritmo.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <a href="#rutas" className="inline-flex min-h-12 items-center justify-center bg-[#F3F0E9] px-7 text-sm font-semibold text-[#30231E] transition hover:bg-white">Explorar las rutas <span className="ml-3" aria-hidden="true">↗</span></a>
-                <button onClick={() => setSearchOpen(true)} className="inline-flex min-h-12 items-center justify-center border border-white/70 px-7 text-sm font-semibold text-white transition hover:bg-white/10">Buscar experiencias</button>
+        {/* Hero editorial | conserva el explorador, cambia la presencia gráfica */}
+        <section className="bg-[#F3F0E9]">
+          <div className="mx-auto grid min-h-[630px] max-w-[1720px] grid-cols-1 lg:min-h-[780px] lg:grid-cols-[45%_55%]">
+            <div className="relative z-10 flex items-center px-6 pb-16 pt-32 sm:px-12 lg:py-36 lg:pl-[max(3rem,calc((100vw-1280px)/2))] lg:pr-10">
+              <div className="max-w-[650px]">
+                <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-dark">VIAJA · Venezuela Auténtica</p>
+                <h1 className="font-[family-name:var(--font-editorial)] text-[#30231E] text-[clamp(3.3rem,5.4vw,6rem)] font-normal leading-[1.04] tracking-[-0.035em]">
+                  VIAJA con<br />La Colonia Tovar
+                </h1>
+                <p className="mt-8 max-w-[475px] text-base leading-[1.85] text-[#51443C] sm:text-lg">
+                  Un lugar para descubrir con los sentidos. Tradiciones de montaña, café, repostería y rutas para vivir a tu ritmo.
+                </p>
+                <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+                  <a href="#rutas" className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-7 text-sm font-semibold text-white transition hover:bg-[#8A1528]">Descubrir las rutas <span className="ml-3" aria-hidden="true">↗</span></a>
+                  <button onClick={() => setSearchOpen(true)} className="inline-flex min-h-12 items-center border-b border-[#720F22] text-sm font-semibold text-[#720F22] hover:text-[#A52E25]">Buscar experiencias</button>
+                </div>
+                <p className="mt-14 text-[11px] uppercase tracking-[0.18em] text-[#6D6058]">Experiencias · Rutas · Identidad · Negocio</p>
+              </div>
+            </div>
+            <div className="relative min-h-[360px] overflow-hidden bg-[#B5A69A] sm:min-h-[500px] lg:min-h-[780px]">
+              <Image
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Calles_de_la_Colonia_Tovar.jpg/1920px-Calles_de_la_Colonia_Tovar.jpg"
+                alt="Calle y arquitectura tradicional de La Colonia Tovar, estado Aragua, Venezuela"
+                fill
+                unoptimized
+                priority
+                sizes="(max-width: 1023px) 100vw, 55vw"
+                className="object-cover object-center"
+              />
+              <div className="absolute bottom-0 inset-x-0 bg-[#251A13]/55 px-5 py-3 text-xs text-white sm:px-8">
+                La Colonia Tovar · Aragua
               </div>
             </div>
           </div>
-          <p className="absolute bottom-5 right-6 max-w-[65%] text-right text-[10px] text-white/85">Fotografía: Dal89 · Wikimedia Commons, dominio público · La Colonia Tovar</p>
         </section>
 
-        {/* Selección de nodo sin duplicar plataforma, menú ni planificador */}
-        <section aria-label="Destinos VIAJA" className="border-b border-line bg-[#F3F0E9]">
-          <div className="mx-auto max-w-7xl px-5 py-6 sm:px-6 sm:py-7 flex flex-wrap items-center gap-x-8 gap-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-dark">Descubre Aragua</span>
+        {/* Navegación interna: no son plataformas distintas ni catálogos repetidos */}
+        <nav aria-label="Destinos VIAJA" className="border-b border-line bg-[#FFFCF8]">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-9 gap-y-4 px-6 py-6">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.20em] text-primary-dark">Descubre Aragua</span>
             <a href="#rutas" className="border-b border-primary-dark pb-1 text-sm font-semibold text-[#30231E]">La Colonia Tovar</a>
-            <a href="/destinos/costa-araguena" className="pb-1 text-sm text-[#30231E] hover:text-primary">Costa Aragüeña <span aria-hidden="true">↗</span></a>
-            <span className="ml-auto text-xs text-text-muted">Una plataforma · Destinos con identidad</span>
+            <a href="#costa" className="pb-1 text-sm font-semibold text-[#30231E] hover:text-primary-dark">Costa Aragüeña ↗</a>
+            <span className="ml-auto text-xs text-text-muted">Un VIAJA · Diferentes territorios</span>
           </div>
-        </section>
+        </nav>
 
         {/* ── Curated Routes ── */}
         <section id="rutas" className="scroll-mt-20 bg-[#F3F0E9] py-20 sm:py-28">
@@ -77,8 +92,39 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Costa Aragüeña visible en la portada del MISMO demostrador; concepto, no catálogo paralelo */}
+        <section id="costa" className="scroll-mt-20 bg-[#FFFCF8] py-20 sm:py-28">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[52%_48%] lg:gap-16">
+            <div className="relative min-h-[385px] overflow-hidden bg-[#C5C5B4] sm:min-h-[530px]">
+              <Image
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Bah%C3%ADa_de_Cata%2C_Costas_de_Aragua.jpg/1920px-Bah%C3%ADa_de_Cata%2C_Costas_de_Aragua.jpg"
+                alt="Vista panorámica de Bahía de Cata, en la Costa Aragüeña, Venezuela"
+                fill
+                unoptimized
+                sizes="(max-width: 1023px) 100vw, 52vw"
+                className="object-cover"
+              />
+              <div className="absolute bottom-0 inset-x-0 bg-[#251A13]/55 px-5 py-3 text-xs text-white">
+                Bahía de Cata · Costa Aragüeña
+              </div>
+            </div>
+            <div className="max-w-[490px] lg:py-10">
+              <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark">Próxima mirada · Costa Aragüeña</p>
+              <h2 className="font-[family-name:var(--font-editorial)] text-[clamp(2.9rem,4.6vw,5.2rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#30231E]">
+                Del paisaje de montaña al sabor del mar.
+              </h2>
+              <p className="mt-7 text-base leading-[1.9] text-[#51443C]">
+                Cacao, cocina costera, oficios y tradiciones. Una segunda identidad territorial que VIAJA comienza a explorar con las mismas herramientas, sin perder lo propio de cada destino.
+              </p>
+              <a href="/destinos/costa-araguena" className="mt-9 inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">
+                Descubrir Costa Aragüeña <span className="ml-4" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* Explicación de producto en una sola sección; sin segundo catálogo ni iconos decorativos */}
-        <section ref={whyRef} className="reveal border-t border-line bg-[#FFFCF8] py-20 sm:py-28">
+        <section ref={whyRef} className="reveal border-t border-line bg-[#F3F0E9] py-20 sm:py-28">
           <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
             <div>
               <p className="text-xs uppercase font-semibold tracking-[0.22em] text-primary-dark">Descubrir · Elegir · Planificar</p>
