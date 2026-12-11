@@ -1,7 +1,6 @@
 'use client';
 import CaptacionSCI from "../components/CaptacionSCI";
 
-import Image from 'next/image';
 import { useState } from 'react';
 import Button from '@/components/ui/Button';
 import ExperienceCard from '@/components/ExperienceCard';
@@ -13,9 +12,6 @@ import { routes } from '@/lib/mock/routes';
 
 const trending = getTrendingExperiences();
 
-const HERO_WORDS_L1 = ['Sabores', 'que', 'inspiran,'];
-const HERO_WORDS_L2 = ['memorias', 'que', 'perduran'];
-const POPULAR_TAGS = ['Café ☕', 'Strudel 🥮', 'Cerveza 🍺', 'Fresas 🍓', 'Chocolate 🍫', 'Fondue 🧀'];
 
 const VALUE_CHAIN = [
   { title: 'Identidad', detail: 'Patrimonio gastronómico y singularidad de cada destino.' },
@@ -34,102 +30,44 @@ export default function HomePage() {
   return (
     <>
       <div className="page-enter">
-        {/* ── Hero ── */}
-        <section className="relative h-[90vh] min-h-[560px] max-h-[800px] flex items-center justify-center overflow-hidden">
-          <Image
-            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&h=800&fit=crop"
-            alt="Vista panorámica de montañas verdes en Colonia Tovar"
-            fill
-            className="object-cover scale-105"
-            priority
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/70" />
-
-          <div className="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            {/* Animated headline — word by word */}
-            <h1 className="font-[family-name:var(--font-display)] italic font-bold !text-white text-4xl sm:text-6xl lg:text-7xl leading-tight mb-3 drop-shadow-xl">
-              {HERO_WORDS_L1.map((word, i) => (
-                <span
-                  key={`l1-${i}`}
-                  className="hero-word inline-block mr-[0.25em] last:mr-0"
-                  style={{ animationDelay: `${i * 120 + 200}ms` }}
-                >
-                  {word}
-                </span>
-              ))}
-              <br />
-              {HERO_WORDS_L2.map((word, i) => (
-                <span
-                  key={`l2-${i}`}
-                  className="hero-word inline-block mr-[0.25em] last:mr-0"
-                  style={{ animationDelay: `${(i + HERO_WORDS_L1.length) * 120 + 200}ms` }}
-                >
-                  {word}
-                </span>
-              ))}
-            </h1>
-
-            <p
-              className="hero-word text-white/80 text-base sm:text-lg max-w-lg mx-auto mb-8 leading-relaxed"
-              style={{ animationDelay: '1s' }}
-            >
-              Experiencias gastronómicas en Colonia Tovar, organizadas en un solo plan.
-            </p>
-
-            {/* Search bar CTA */}
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="hero-word bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-2xl p-1.5 flex items-center gap-2 max-w-xl mx-auto w-full text-left cursor-pointer hover:bg-white/15 hover:shadow-[0_20px_60px_rgba(0,0,0,0.2)] transition-all duration-300"
-              style={{ animationDelay: '1.15s' }}
-            >
-              <div className="flex items-center gap-3 px-4 flex-1">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-white/70 shrink-0">
-                  <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M16 16l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-                <div>
-                  <p className="text-sm font-semibold text-white">Experiencias, restaurantes, destinos</p>
-                  <p className="text-xs text-white/70">Descubre lo mejor de la montaña</p>
-                </div>
+        {/* Hero editorial | un solo núcleo VIAJA, nodo activo La Colonia Tovar */}
+        <section className="relative isolate flex min-h-[610px] h-[82vh] max-h-[850px] items-center overflow-hidden">
+          <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: "url('https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20tovar.JPG')"}} role="img" aria-label="Arquitectura tradicional de La Colonia Tovar y sus montañas" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#20140F]/90 via-[#20140F]/65 to-[#20140F]/10" />
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-20 sm:px-10">
+            <div className="max-w-[690px]">
+              <p className="mb-7 text-xs font-semibold tracking-[0.25em] uppercase text-[#F5E2D7]">VIAJA · Venezuela Auténtica</p>
+              <h1 className="font-[family-name:var(--font-editorial)] text-[#FFFAF1] text-[clamp(3.3rem,6.3vw,6.5rem)] leading-[1.03] font-normal tracking-[-0.025em]">
+                VIAJA con<br/>La Colonia Tovar
+              </h1>
+              <p className="mt-8 max-w-[500px] text-base sm:text-xl leading-relaxed text-white/90">
+                Sabores de montaña, tradiciones y experiencias para descubrir un territorio a tu propio ritmo.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <a href="#rutas" className="inline-flex min-h-12 items-center justify-center bg-[#F3F0E9] px-7 text-sm font-semibold text-[#30231E] transition hover:bg-white">Explorar las rutas <span className="ml-3" aria-hidden="true">↗</span></a>
+                <button onClick={() => setSearchOpen(true)} className="inline-flex min-h-12 items-center justify-center border border-white/70 px-7 text-sm font-semibold text-white transition hover:bg-white/10">Buscar experiencias</button>
               </div>
-              <span className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold shrink-0 shadow-lg">
-                Buscar
-              </span>
-            </button>
-
-            {/* Floating popular tags */}
-            <div
-              className="hero-word flex flex-wrap justify-center gap-2 mt-6"
-              style={{ animationDelay: '1.4s' }}
-            >
-              {POPULAR_TAGS.map((tag) => (
-                <button
-                  key={tag}
-                  onClick={() => setSearchOpen(true)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium text-white/90 bg-white/15 backdrop-blur-sm border border-white/20 hover:bg-white/25 transition-all cursor-pointer"
-                >
-                  {tag}
-                </button>
-              ))}
             </div>
           </div>
+          <p className="absolute bottom-5 right-6 max-w-[65%] text-right text-[10px] text-white/85">Fotografía: Dal89 · Wikimedia Commons, CC BY-SA · La Colonia Tovar</p>
+        </section>
 
-          {/* Scroll indicator */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 scroll-indicator">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-white/60">
-              <path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+        {/* Selección de nodo sin duplicar plataforma, menú ni planificador */}
+        <section aria-label="Destinos VIAJA" className="border-b border-line bg-[#F3F0E9]">
+          <div className="mx-auto max-w-7xl px-5 py-6 sm:px-6 sm:py-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-dark">Descubre Aragua</span>
+            <a href="#rutas" className="border-b border-primary-dark pb-1 text-sm font-semibold text-[#30231E]">La Colonia Tovar</a>
+            <a href="/destinos/costa-araguena" className="pb-1 text-sm text-[#30231E] hover:text-primary">Costa Aragüeña <span aria-hidden="true">↗</span></a>
+            <span className="ml-auto text-xs text-text-muted">Una plataforma · Destinos con identidad</span>
           </div>
         </section>
 
         <section aria-label="Sobre el ecosistema" className="border-y border-line bg-white px-4 py-7 sm:px-6">
           <div className="mx-auto max-w-7xl">
-            <p className="text-sm font-semibold text-gray-900">Venezuela Auténtica · una iniciativa de Rei Sánchez | Dirección Ejecutiva</p>
+            <p className="text-sm font-semibold text-gray-900">VIAJA es parte de Venezuela Auténtica</p>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-text-muted">
-              Convertimos la identidad gastronómica de un destino en experiencias turísticas de valor. INTEGRA mejora cómo funcionan
-              los negocios; Sello Valor prepara la evaluación de estándares; VIAJA muestra rutas al visitante.
-              Este es el demostrador de Colonia Tovar, con información ilustrativa y sin compras ni sellos otorgados.
+              Explora rutas, conoce experiencias y organiza tu visita. La Colonia Tovar es nuestro primer escenario territorial;
+              la Costa Aragüeña amplía la mirada a otra identidad gastronómica, dentro de la misma plataforma.
             </p>
             <div className="mt-3 flex flex-wrap gap-5 text-sm font-semibold">
               <a href="/venezuela-en-una-taza" className="text-primary underline underline-offset-4">Venezuela en una taza · Cuaderno interactivo</a>
@@ -148,7 +86,7 @@ export default function HomePage() {
                 Experiencias de muestra
               </h2>
               <p className="text-sm text-text-muted mt-2 max-w-md">
-                Explora el potencial de las rutas gastronómicas de Colonia Tovar. Los datos de esta demo son ilustrativos.
+                Una selección editorial para inspirar tu próxima visita.
               </p>
             </div>
             <Button href="/explore" variant="ghost" size="sm" className="hidden sm:inline-flex group">
@@ -179,10 +117,10 @@ export default function HomePage() {
           <div ref={routesRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6">
             <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Rutas curadas</p>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-white mb-3">
-              Rutas para disfrutar
+              La Colonia Tovar, a través de sus sabores
             </h2>
             <p className="text-sm text-text-muted mb-10 max-w-lg">
-              Recorridos curados para diferentes gustos y estilos de viaje.
+              Tres maneras de acercarse a la identidad y gastronomía de La Colonia. Selecciona una ruta y comienza a explorar.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -204,7 +142,7 @@ export default function HomePage() {
         {/* ── Social proof / stats ── */}
         <section ref={whyRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <div className="text-center mb-12">
-            <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">¿Por qué VenezueLautentica?</p>
+            <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">Venezuela Auténtica · Destinos de Valor</p>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-gray-900">
               Todo en un solo lugar
             </h2>
@@ -273,22 +211,15 @@ export default function HomePage() {
         {/* ── Bottom CTA ── */}
         <section
           ref={ctaRef}
-          className="reveal relative overflow-hidden py-20 sm:py-28"
+          className="reveal relative overflow-hidden py-20 sm:py-28 bg-[#720F22]"
         >
-          {/* Animated gradient BG */}
-          <div className="absolute inset-0 gradient-shift bg-gradient-to-br from-primary-dark via-primary to-accent-hot" />
-
-          {/* Floating shapes */}
-          <div className="absolute top-8 left-[10%] w-32 h-32 rounded-full bg-white/5 float" style={{ animationDelay: '0s' }} />
-          <div className="absolute bottom-12 right-[15%] w-20 h-20 rounded-full bg-white/5 float" style={{ animationDelay: '1.5s' }} />
-          <div className="absolute top-1/2 right-[8%] w-10 h-10 rounded-full bg-white/8 float" style={{ animationDelay: '3s' }} />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 text-center">
             <h2 className="font-[family-name:var(--font-display)] italic font-bold text-2xl sm:text-4xl lg:text-5xl text-white mb-4">
-              ¿Listo para tu aventura gastronómica?
+              Una experiencia a tu manera
             </h2>
             <p className="text-white/70 mb-10 max-w-md mx-auto text-base sm:text-lg">
-              Crea tu plan personalizado en minutos y disfruta lo mejor de Colonia Tovar.
+              Elige tus intereses, selecciona una fecha y organiza tu recorrido por La Colonia Tovar.
             </p>
             <Button href="/plan" size="lg" className="btn-glow !bg-white !text-primary-dark font-bold hover:!bg-white/90">
               Crear mi plan →
