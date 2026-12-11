@@ -3,7 +3,6 @@
 import { use, useState, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import Toast from '@/components/ui/Toast';
 import ExperienceCard from '@/components/ExperienceCard';
@@ -11,234 +10,137 @@ import { getExperienceBySlug, experiences } from '@/lib/mock/experiences';
 import { usePlan } from '@/lib/plan-context';
 
 interface ExperienceDetailPageProps {
-    params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>;
 }
 
 export default function ExperienceDetailPage({ params }: ExperienceDetailPageProps) {
-    const { slug } = use(params);
-    const experience = getExperienceBySlug(slug);
-    const { addExperience, removeExperience, isInPlan } = usePlan();
-    const [showToast, setShowToast] = useState(false);
+  const { slug } = use(params);
+  const experience = getExperienceBySlug(slug);
+  const { addExperience, removeExperience, isInPlan } = usePlan();
+  const [showToast, setShowToast] = useState(false);
 
-    const handleTogglePlan = useCallback(() => {
-        if (!experience) return;
-        if (isInPlan(experience.id)) {
-            removeExperience(experience.id);
-        } else {
-            addExperience(experience);
-            setShowToast(true);
-        }
-    }, [experience, isInPlan, addExperience, removeExperience]);
-
-    if (!experience) {
-        return (
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 text-center page-enter">
-                <h1 className="font-heading font-bold text-2xl text-[#30231E] mb-4">
-                    Experiencia no encontrada
-                </h1>
-                <p className="text-text-muted mb-8">
-                    La experiencia que buscas no está disponible.
-                </p>
-                <Button href="/explore">Explorar experiencias</Button>
-            </div>
-        );
+  const handleTogglePlan = useCallback(() => {
+    if (!experience) return;
+    if (isInPlan(experience.id)) {
+      removeExperience(experience.id);
+    } else {
+      addExperience(experience);
+      setShowToast(true);
     }
+  }, [experience, isInPlan, addExperience, removeExperience]);
 
-    const inPlan = isInPlan(experience.id);
-    const similar = experiences
-        .filter((e) => e.category === experience.category && e.id !== experience.id)
-        .slice(0, 3);
-
-    const priceTierLabel: Record<string, string> = {
-        económico: 'Económico',
-        medio: 'Medio',
-        premium: 'Premium',
-    };
-
+  if (!experience) {
     return (
-        <div className="page-enter">
-            {/* Hero Image */}
-            <section className="relative h-[50vh] min-h-[300px] max-h-[480px]">
-                <Image
-                    src={experience.imageUrl}
-                    alt={experience.title}
-                    fill
-                    className="object-cover"
-                    priority
-                    sizes="100vw"
-                />
-                <div className="absolute inset-0 overlay-gradient opacity-60" />
-
-                {/* Back button */}
-                <div className="absolute top-4 left-4 z-10 flex gap-2">
-                    <Link
-                        href="/explore"
-                        className="w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-text-main hover:bg-white transition"
-                        aria-label="Volver"
-                    >
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M12.5 15L7.5 10l5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                    </Link>
-                </div>
-
-                {/* Featured badge */}
-                <div className="absolute bottom-6 left-4 sm:left-6 z-10">
-                    <Badge variant="category" className="mb-2">Una experiencia en La Colonia</Badge>
-                </div>
-            </section>
-
-            {/* Content */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
-                <div className="lg:grid lg:grid-cols-3 lg:gap-10">
-                    {/* Main content */}
-                    <div className="lg:col-span-2 py-8">
-                        {/* Tags */}
-                        <div className="flex flex-wrap gap-2 mb-3">
-                            {experience.tags.map((tag) => (
-                                <Badge key={tag}>{tag}</Badge>
-                            ))}
-                        </div>
-
-                        <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#30231E] mb-2">
-                            {experience.title}
-                        </h1>
-                        <p className="text-text-muted mb-6">{experience.shortDescription}</p>
-
-                        {/* Quick facts */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 p-5 bg-surface rounded-sm">
-                            <div>
-                                <p className="text-xs text-text-muted mb-1">Duración estimada</p>
-                                <p className="text-sm font-medium text-text-main">
-                                    {experience.durationMinutes >= 60
-                                        ? `${Math.floor(experience.durationMinutes / 60)}–${Math.ceil(experience.durationMinutes / 60) + 1} horas`
-                                        : `${experience.durationMinutes} min`}
-                                </p>
-                            </div>
-                            <div>
-                                <p className="text-xs text-text-muted mb-1">Ubicación</p>
-                                <p className="text-sm font-medium text-text-main">Colonia Tovar</p>
-                            </div>
-                            <div>
-                                <p className="text-xs text-text-muted mb-1">Ideal para</p>
-                                <p className="text-sm font-medium text-text-main">
-                                    {experience.idealFor.join(' · ')}
-                                </p>
-                            </div>
-                            <div>
-                                <p className="text-xs text-text-muted mb-1">Presupuesto</p>
-                                <p className="text-sm font-medium text-text-main">
-                                    {priceTierLabel[experience.priceTier]}
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* Description */}
-                        <div className="mb-8">
-                            <h2 className="font-heading font-semibold text-lg text-[#30231E] mb-3">
-                                Sobre la experiencia
-                            </h2>
-                            <p className="text-text-main leading-relaxed">{experience.description}</p>
-                        </div>
-
-                        {/* What's included */}
-                        <div className="mb-8">
-                            <h2 className="font-heading font-semibold text-lg text-[#30231E] mb-3">
-                                Qué incluye
-                            </h2>
-                            <ul className="space-y-2">
-                                {experience.includes.map((item) => (
-                                    <li key={item} className="flex items-start gap-2 text-text-main">
-                                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" className="mt-0.5 shrink-0 text-primary">
-                                            <path d="M13.5 5.25L7.5 12.75L4.5 9.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        {/* Location */}
-                        <div className="mb-8">
-                            <h2 className="font-heading font-semibold text-lg text-[#30231E] mb-3">
-                                Ubicación
-                            </h2>
-                            <div className="rounded-sm bg-surface border border-line p-5 flex items-center gap-3">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-primary shrink-0">
-                                    <path d="M10 10.833a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" stroke="currentColor" strokeWidth="1.5" />
-                                    <path d="M10 17.5s-5.833-4.375-5.833-9.167a5.833 5.833 0 1111.666 0c0 4.792-5.833 9.167-5.833 9.167z" stroke="currentColor" strokeWidth="1.5" />
-                                </svg>
-                                <span className="text-sm text-text-main">{experience.locationName}</span>
-                            </div>
-                        </div>
-
-                        {/* Similar */}
-                        {similar.length > 0 && (
-                            <div>
-                                <h2 className="font-heading font-semibold text-lg text-[#30231E] mb-4">
-                                    Experiencias similares
-                                </h2>
-                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                                    {similar.map((exp) => (
-                                        <ExperienceCard key={exp.id} experience={exp} />
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Sticky side card (desktop) */}
-                    <div className="hidden lg:block">
-                        <div className="sticky top-24 bg-white border border-line rounded-sm p-6 shadow-sm">
-                            <div className="flex items-center justify-between mb-4">
-                                <div>
-                                    <p className="text-xs text-text-muted">Precio por persona</p>
-                                    <p className="font-heading font-bold text-2xl text-[#30231E]">
-                                        {experience.pricePerPerson
-                                            ? `$${experience.pricePerPerson}`
-                                            : 'Gratis'}
-                                    </p>
-                                </div>
-                                <div className="flex items-center gap-1 text-sm">
-                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                        <path d="M7 1l1.8 3.65L13 5.24 9.97 8.15l.7 4L7 10.365 3.33 12.15l.7-4L1 5.24l4.2-.59L7 1z" fill="#F59E0B" />
-                                    </svg>
-                                    <span className="font-medium">{experience.rating}</span>
-                                    <span className="text-text-muted">({experience.reviewCount})</span>
-                                </div>
-                            </div>
-
-                            <Button onClick={handleTogglePlan} fullWidth className="mb-3">
-                                {inPlan ? '✓ En tu plan' : 'Agregar al plan'}
-                            </Button>
-                            <Button variant="secondary" href="/plan" fullWidth>
-                                Guardar para después
-                            </Button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Sticky mobile CTA */}
-            <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-line p-3 flex gap-3 z-30 sticky-cta">
-                <div className="flex-1">
-                    <p className="text-xs text-text-muted">
-                        {experience.pricePerPerson
-                            ? `$${experience.pricePerPerson} / persona`
-                            : 'Gratis'}
-                    </p>
-                </div>
-                <Button onClick={handleTogglePlan} size="md">
-                    {inPlan ? '✓ En tu plan' : 'Agregar al plan'}
-                </Button>
-            </div>
-
-            {/* Toast */}
-            <Toast
-                message="Agregado al plan"
-                isVisible={showToast}
-                onDismiss={() => setShowToast(false)}
-            />
-        </div>
+      <div className="mx-auto max-w-7xl px-6 py-24 text-center">
+        <h1 className="font-[family-name:var(--font-editorial)] text-4xl">Experiencia no encontrada</h1>
+        <p className="my-6 text-text-muted">La experiencia que buscas no está disponible.</p>
+        <Button href="/explore">Explorar experiencias</Button>
+      </div>
     );
+  }
+
+  const inPlan = isInPlan(experience.id);
+  const similar = experiences.filter((e) => e.category === experience.category && e.id !== experience.id).slice(0, 3);
+  const duration = experience.durationMinutes >= 60
+    ? `${Math.round(experience.durationMinutes / 60 * 10) / 10} h aprox.`
+    : `${experience.durationMinutes} min aprox.`;
+
+  return (
+    <div className="page-enter bg-[#FFFCF8]">
+      <nav aria-label="Migas de pan" className="mx-auto max-w-7xl px-6 pb-5 pt-7 text-xs text-[#6D6058]">
+        <Link href="/" className="hover:text-primary-dark">VIAJA</Link>
+        <span className="px-2">/</span>
+        <Link href="/explore" className="hover:text-primary-dark">Experiencias</Link>
+        <span className="px-2">/</span>
+        <span aria-current="page" className="text-[#30231E]">{experience.title}</span>
+      </nav>
+
+      <section className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[53%_47%] lg:gap-14 lg:pb-14">
+        <div className="relative min-h-[330px] overflow-hidden bg-[#E0D8CE] sm:min-h-[520px]">
+          <Image
+            src={experience.imageUrl}
+            alt={experience.title}
+            fill
+            priority
+            sizes="(max-width: 1023px) 100vw, 53vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-col justify-center py-5 lg:pr-10">
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark">
+            {experience.category} · La Colonia Tovar
+          </p>
+          <h1 className="font-[family-name:var(--font-editorial)] text-[clamp(2.75rem,5vw,5.8rem)] font-normal leading-[1.04] tracking-[-0.03em] text-[#30231E]">
+            {experience.title}
+          </h1>
+          <p className="mt-6 max-w-lg text-base leading-[1.85] text-[#51443C] sm:text-lg">
+            {experience.shortDescription}
+          </p>
+          <div className="mt-9 grid grid-cols-2 gap-5 border-y border-line py-5">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.14em] text-text-muted">Tiempo estimado</p>
+              <p className="mt-2 text-sm font-semibold text-[#30231E]">{duration}</p>
+            </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.14em] text-text-muted">Ideal para</p>
+              <p className="mt-2 text-sm font-semibold text-[#30231E]">{experience.idealFor.join(' · ')}</p>
+            </div>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={handleTogglePlan}
+              aria-pressed={inPlan}
+              className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-6 text-sm font-semibold text-white hover:bg-[#8A1528]"
+            >
+              {inPlan ? 'Quitar del plan' : 'Añadir a mi recorrido'}
+            </button>
+            <Link href="/plan" className="inline-flex min-h-12 items-center justify-center border-b border-primary-dark px-3 text-sm font-semibold text-primary-dark">
+              Abrir planificador ↗
+            </Link>
+          </div>
+          <p className="mt-4 max-w-md text-xs leading-relaxed text-[#6D6058]">
+            Recorrido ilustrativo para explorar posibilidades. La selección no confirma disponibilidad ni precio.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-[#F3F0E9] py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-[36%_64%] md:gap-16">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-primary-dark">El valor de conocer</p>
+            <h2 className="mt-5 font-[family-name:var(--font-editorial)] text-4xl font-normal leading-[1.1] text-[#30231E] sm:text-5xl">
+              Más allá de una parada.
+            </h2>
+          </div>
+          <div className="space-y-7">
+            <p className="max-w-2xl text-base leading-[1.95] text-[#51443C]">{experience.description}</p>
+            <div className="border-t border-line pt-7">
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-dark">Temas de esta experiencia</p>
+              <div className="flex flex-wrap gap-x-6 gap-y-3">
+                {experience.tags.map((tag) => (
+                  <span key={tag} className="border-b border-[#C7B8AA] pb-1 text-sm text-[#51443C]">{tag}</span>
+                ))}
+              </div>
+            </div>
+            <p className="text-xs text-text-muted">Contexto territorial: {experience.locationName}.</p>
+          </div>
+        </div>
+      </section>
+
+      {similar.length > 0 && (
+        <section className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-primary-dark">Sigue explorando</p>
+          <h2 className="mt-4 mb-10 font-[family-name:var(--font-editorial)] text-4xl font-normal text-[#30231E] sm:text-5xl">
+            Otras experiencias para descubrir
+          </h2>
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {similar.map((item) => <ExperienceCard key={item.id} experience={item} />)}
+          </div>
+        </section>
+      )}
+
+      <Toast message="Experiencia añadida a tu plan" isVisible={showToast} onDismiss={() => setShowToast(false)} />
+    </div>
+  );
 }
