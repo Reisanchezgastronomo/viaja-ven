@@ -78,11 +78,14 @@ export type PlanAction =
     | { type: 'ADD_EXPERIENCE'; payload: Experience }
     | { type: 'REMOVE_EXPERIENCE'; payload: string }
     | { type: 'SET_ITINERARY'; payload: Itinerary }
+    | { type: 'START_ROUTE'; payload: { slug: string; experienceSlugs: string[] } }
     | { type: 'CLEAR_PLAN' };
 
 export interface PlanState {
     selections: PlanSelections;
     selectedExperiences: Experience[];
+    /** Preset territorial activo; null para exploración libre. */
+    selectedRouteSlug: string | null;
     itinerary: Itinerary | null;
     savedAt: string | null;
 }
