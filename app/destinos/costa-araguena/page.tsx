@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 };
 
 const visiones = [
-  { numero: '01', titulo: 'Cacao y territorio', texto: 'El origen, los saberes y las expresiones culturales vinculadas al cacao de la costa.' },
-  { numero: '02', titulo: 'Cocina de costa', texto: 'Productos, preparaciones y oficios que expresan la identidad del litoral aragüeño.' },
-  { numero: '03', titulo: 'Conexión montaña y mar', texto: 'Una mirada regional que enlaza identidades distintas sin uniformar sus experiencias.' },
+  { numero: '01', titulo: 'Cacao, origen y oficio', texto: 'El origen, los saberes y las expresiones culturales vinculadas al cacao de la costa.' },
+  { numero: '02', titulo: 'Cocina del litoral', texto: 'Productos, preparaciones y oficios que expresan la identidad del litoral aragüeño.' },
+  { numero: '03', titulo: 'Encuentro montaña y mar', texto: 'Una mirada regional que enlaza identidades distintas sin uniformar sus experiencias.' },
 ];
 
 export default function CostaAraguenaPage() {
@@ -60,7 +60,7 @@ export default function CostaAraguenaPage() {
           Cacao, cocina y cultura del mar.
         </h2>
         <p className="mt-7 max-w-3xl text-base leading-relaxed text-text-main sm:text-lg">
-          Descubre cómo el cacao, los productos del mar y las tradiciones locales pueden inspirar experiencias gastronómicas con identidad propia. VIAJA reúne esta mirada territorial con sus herramientas de exploración y planificación.
+          Descubre cómo el cacao, los productos del mar y las tradiciones locales pueden inspirar experiencias gastronómicas con identidad propia. Esta mirada territorial presenta tres posibles ejes de experiencias gastronómicas de Costa Aragüeña.
         </p>
         <div className="mt-14 grid gap-9 border-t border-line pt-10 md:grid-cols-3">
           {visiones.map((v) => (
@@ -73,10 +73,10 @@ export default function CostaAraguenaPage() {
         </div>
         <div className="mt-16 flex flex-wrap items-center gap-6 border-t border-line pt-8">
           <Link href="/#rutas" className="inline-flex min-h-12 items-center bg-primary-dark px-7 text-sm font-semibold text-white hover:bg-primary">
-            Explorar las rutas de La Colonia Tovar ↗
+            Explorar VIAJA con La Colonia Tovar ↗
           </Link>
           <span className="max-w-sm text-xs leading-relaxed text-text-muted">
-            Costa Aragüeña es una aplicación conceptual. El demostrador de rutas activo corresponde a La Colonia Tovar.
+            La Costa desarrolla aquí sus líneas de experiencia; La Colonia Tovar dispone del planificador interactivo.
           </span>
         </div>
       </section>
