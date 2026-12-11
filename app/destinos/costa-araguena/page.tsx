@@ -1,10 +1,27 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
+import { activeSiteUrl, publicSiteUrl, shareImageUrl } from '@/lib/share-metadata';
 
 export const metadata: Metadata = {
-  title: 'Costa Aragüeña | VIAJA · Venezuela Auténtica',
-  description: 'Cacao, tradición y cultura gastronómica de la Costa Aragüeña dentro de VIAJA.',
+  title: 'Costa Aragüeña | VIAJA · Turismo gastronómico',
+  description: 'Cacao de Chuao, cocina del litoral y la conexión montaña-mar. Descubre la identidad gastronómica de Costa Aragüeña con VIAJA.',
+  alternates: { canonical: publicSiteUrl + '/destinos/costa-araguena' },
+  openGraph: {
+    title: 'VIAJA · Costa Aragüeña | Cacao, cocina y cultura del mar',
+    description: 'Del cacao de Chuao a la cocina del litoral. Tres ejes para descubrir un territorio con identidad.',
+    url: activeSiteUrl + '/destinos/costa-araguena',
+    siteName: 'VIAJA · Venezuela Auténtica',
+    images: [{ url: shareImageUrl('costa'), width: 1200, height: 630, alt: 'VIAJA · Costa Aragüeña, cacao de Chuao y turismo gastronómico', type: 'image/png' }],
+    locale: 'es_VE',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'VIAJA · Costa Aragüeña | Turismo gastronómico',
+    description: 'Cacao, cocina del litoral y encuentro montaña-mar.',
+    images: [shareImageUrl('costa')],
+  },
 };
 
 const visiones = [
