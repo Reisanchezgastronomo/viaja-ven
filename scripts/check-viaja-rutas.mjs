@@ -292,6 +292,6 @@ assert.match(metadataSource, /summary_large_image/);
 assert.match(coastalPage, /summary_large_image/);
 assert.match(ogSource, /"destino"\) === "costa"/);
 assert.match(ogSource, /"strudel-manzana\.png"/);
-assert.match(ogSource, /"Cacao_Chuao_1\.jpg"/);
+assert.match(ogSource, /Cacao_Chuao_1\.jpg/);
 assert.match(read('lib/share-metadata.ts'), /VERCEL_ENV === 'preview'/);
 process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');
