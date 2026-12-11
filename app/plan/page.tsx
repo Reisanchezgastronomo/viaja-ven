@@ -11,6 +11,7 @@ import ConfirmationModal from '@/components/ConfirmationModal';
 import ItineraryTimeline from '@/components/ItineraryTimeline';
 import { usePlan } from '@/lib/plan-context';
 import { generateItinerary } from '@/lib/mock/recommend';
+import { shiftCalendarMonth, isPreviousMonthDisabled, isCalendarDateInPast } from '@/lib/calendar';
 import { routes } from '@/lib/mock/routes';
 import { experiences } from '@/lib/mock/experiences';
 import type { Category, TimeOfDay, PriceTier, Pace } from '@/lib/types';
@@ -101,7 +102,7 @@ export default function PlanPage() {
 
 
     // Date picker
-    const [selectedMonth] = useState(() => {
+    const [selectedMonth, setSelectedMonth] = useState(() => {
         const d = new Date();
         return { year: d.getFullYear(), month: d.getMonth() };
     });
@@ -140,7 +141,7 @@ export default function PlanPage() {
         : state.selectedExperiences.length > 0 || selections.interests.length > 0);
     const canProceedStep3 = selections.budget && selections.pace;
 
-    const today = new Date().getDate();
+    const todayDate = new Date();
 
     const slideClass = slideDirection === 'right'
         ? 'animate-[slideRight_350ms_cubic-bezier(0.22,1,0.36,1)]'
@@ -186,7 +187,26 @@ export default function PlanPage() {
 
                         {/* Calendar */}
                         <div className="bg-white border border-line rounded-md p-5 mb-6">
-                            <p className="font-medium text-sm text-[#30231E] mb-4 capitalize">{monthName}</p>
+                            <div className="mb-4 flex items-center justify-between gap-3">
+                                <p className="font-medium text-sm capitalize text-[#30231E]">{monthName}</p>
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        aria-label="Mes anterior"
+                                        title="Mes anterior"
+                                        disabled={isPreviousMonthDisabled(selectedMonth, todayDate)}
+                                        onClick={() => setSelectedMonth(current => shiftCalendarMonth(current, -1))}
+                                        className="flex h-9 w-9 items-center justify-center border border-line text-[#30231E] hover:border-primary-dark disabled:cursor-not-allowed disabled:opacity-30"
+                                    >‹</button>
+                                    <button
+                                        type="button"
+                                        aria-label="Mes siguiente"
+                                        title="Mes siguiente"
+                                        onClick={() => setSelectedMonth(current => shiftCalendarMonth(current, 1))}
+                                        className="flex h-9 w-9 items-center justify-center border border-line text-[#30231E] hover:border-primary-dark"
+                                    >›</button>
+                                </div>
+                            </div>
                             <div className="grid grid-cols-7 gap-1 text-center text-xs text-text-muted mb-2">
                                 {['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'].map((d) => (
                                     <span key={d} className="py-1 font-medium">{d}</span>
@@ -200,8 +220,10 @@ export default function PlanPage() {
                                     const day = i + 1;
                                     const dateStr = `${selectedMonth.year}-${String(selectedMonth.month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                                     const isSelected = selections.date === dateStr;
-                                    const isPast = day < today;
-                                    const isToday = day === today;
+                                    const isPast = isCalendarDateInPast(selectedMonth.year, selectedMonth.month, day, todayDate);
+                                    const isToday = selectedMonth.year === todayDate.getFullYear()
+                                        && selectedMonth.month === todayDate.getMonth()
+                                        && day === todayDate.getDate();
                                     return (
                                         <button
                                             key={day}
