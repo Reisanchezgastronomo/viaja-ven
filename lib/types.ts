@@ -80,6 +80,7 @@ export type PlanAction =
     | { type: 'REMOVE_EXPERIENCE'; payload: string }
     | { type: 'SET_ITINERARY'; payload: Itinerary }
     | { type: 'START_ROUTE'; payload: { slug: string; experienceSlugs: string[] } }
+    | { type: 'START_FREE_PLAN' }
     | { type: 'CLEAR_PLAN' };
 
 export interface PlanState {
