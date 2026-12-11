@@ -5,54 +5,47 @@ import Link from 'next/link';
 import type { RoutePreset } from '@/lib/types';
 
 interface RouteCardProps {
-    route: RoutePreset;
+  route: RoutePreset;
+  index?: number;
 }
 
-export default function RouteCard({ route }: RouteCardProps) {
-    return (
-        <Link
-            href={`/explore?route=${route.slug}`}
-            className="group relative block overflow-hidden aspect-[4/5] card-hover"
-        >
-            <Image
-                src={route.imageUrl}
-                alt={route.title}
-                fill
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                sizes="(max-width: 640px) 100vw, 33vw"
-                unoptimized={route.imageUrl.includes('wikimedia.org')}
-            />
+/** Una experiencia editorial, no una tarjeta promocional. */
+export default function RouteCard({ route, index = 0 }: RouteCardProps) {
+  return (
+    <Link
+      href={`/explore?route=${encodeURIComponent(route.slug)}`}
+      className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-dark"
+      aria-label={`Explorar la ruta ${route.title}`}
+    >
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#D9D0C7]">
+        <Image
+          src={route.imageUrl}
+          alt={route.title}
+          fill
+          priority={index === 0}
+          unoptimized={route.imageUrl.includes('wikimedia.org')}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none"
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+        />
+        <span className="absolute left-5 top-5 bg-[#FFFCF8] px-3 py-1.5 text-[11px] font-semibold tracking-[0.13em] text-[#720F22]">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      </div>
 
-            {/* Animated gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1E120D]/85 via-[#1E120D]/20 to-transparent transition-all duration-500" />
-
-            {/* Content at bottom */}
-            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                {/* Route metadata */}
-                <div className="flex items-center gap-2 mb-2">
-                    <span className="px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90">
-                        {route.experienceSlugs.length} paradas
-                    </span>
-                </div>
-
-                <h3 className="font-heading font-normal text-2xl sm:text-[27px] !text-white leading-snug mb-1.5">
-                    {route.title}
-                </h3>
-                <p className="text-sm !text-white line-clamp-2 leading-relaxed opacity-90">
-                    {route.description}
-                </p>
-
-                {/* Hover arrow */}
-                <div className="flex items-center gap-1.5 mt-3 text-white/80 group-hover:text-white transition-colors">
-                    <span className="text-xs font-medium">Explorar ruta</span>
-                    <svg
-                        width="14" height="14" viewBox="0 0 16 16" fill="none"
-                        className="transition-transform duration-300 group-hover:translate-x-1"
-                    >
-                        <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                </div>
-            </div>
-        </Link>
-    );
+      <div className="border-b border-[#C9BEB3] pb-6 pt-6">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[#720F22]">Ruta gastronómica</span>
+          <span className="text-xs text-[#6D6058]">{route.experienceSlugs.length} experiencias</span>
+        </div>
+        <h3 className="font-[family-name:var(--font-editorial)] text-[clamp(1.85rem,2.7vw,2.55rem)] font-normal leading-[1.1] text-[#30231E] group-hover:text-[#720F22]">
+          {route.title}
+        </h3>
+        <p className="mt-3 min-h-[3.25rem] max-w-sm text-sm leading-[1.7] text-[#62564C]">{route.description}</p>
+        <span className="mt-5 inline-flex items-center gap-3 text-[13px] font-semibold text-[#720F22]">
+          Descubrir la ruta
+          <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">↗</span>
+        </span>
+      </div>
+    </Link>
+  );
 }
