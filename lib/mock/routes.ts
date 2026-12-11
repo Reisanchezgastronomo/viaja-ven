@@ -8,10 +8,10 @@ export const routes: RoutePreset[] = [
         description: 'Strudel de manzana, café y tradición panadera: sabores que cuentan la historia de La Colonia.',
         imageUrl: '/images/experiences/strudel-manzana.png',
         experienceSlugs: [
-            'cafe-muhstall',
+            'cafe-de-montana',
             'strudel-de-manzana',
-            'pan-artesanal-aleman',
-            'selva-negra-cake',
+            'panaderia-herencia-alemana',
+            'selva-negra-tradicion',
         ],
     },
     {
@@ -21,9 +21,9 @@ export const routes: RoutePreset[] = [
         description: 'Charcutería, cocina de herencia alemana y sabores locales: una identidad que también se descubre en la mesa.',
         imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gegrillter%20Schweinehaxen%20Becherbr%C3%A4u%20Bayreuth.jpg',
         experienceSlugs: [
-            'restaurante-bergland',
-            'embutidos-tovarenses',
-            'oktoberfest-platter',
+            'cocina-herencia-alemana',
+            'charcuteria-coloniera',
+            'mesa-sabores-tradicionales',
             'bratwurst-tradicional',
         ],
     },
@@ -34,10 +34,10 @@ export const routes: RoutePreset[] = [
         description: 'Una mirada compartida a los sabores, paisajes y tradiciones que dan carácter a La Colonia.',
         imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Entrada%20Colonia%20Tovar.jpg',
         experienceSlugs: [
-            'fresas-con-crema',
-            'mercado-tovarense',
-            'paseo-mirador',
-            'la-casita-del-fondue',
+            'fresas-de-montana',
+            'mercado-productos-locales',
+            'paisajes-y-miradores',
+            'mesa-para-compartir',
         ],
     },
 ];
