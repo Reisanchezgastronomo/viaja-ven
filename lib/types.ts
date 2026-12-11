@@ -26,8 +26,9 @@ export interface Experience {
     shortDescription: string;
     includes: string[];
     idealFor: string[];
-    rating: number;
-    reviewCount: number;
+    /** Sólo se completan con evidencia verificable; el demostrador no publica valoraciones inventadas. */
+    rating?: number;
+    reviewCount?: number;
     pricePerPerson?: number;
 }
 
