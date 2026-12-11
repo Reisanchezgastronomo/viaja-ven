@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import Button from '@/components/ui/Button';
 import Stepper from '@/components/ui/Stepper';
 import Toast from '@/components/ui/Toast';
@@ -316,7 +317,7 @@ export default function PlanPage() {
                                         {state.selectedExperiences.filter(e => selectedRoute.experienceSlugs.includes(e.slug)).length} elegidas
                                     </span>
                                 </div>
-                                <div className="space-y-3" role="group" aria-label={`Alternativas de ${selectedRoute.title}`}>
+                                <div className="grid gap-4 md:grid-cols-2" role="group" aria-label={`Alternativas de ${selectedRoute.title}`}>
                                     {routeAlternatives.map(exp => {
                                         const checked = state.selectedExperiences.some(e => e.id === exp.id);
                                         return (
@@ -324,21 +325,38 @@ export default function PlanPage() {
                                                 type="button"
                                                 key={exp.id}
                                                 aria-pressed={checked}
+                                                aria-label={`${checked ? 'Quitar' : 'Seleccionar'} ${exp.title}`}
                                                 onClick={() => dispatch(checked
                                                     ? { type: 'REMOVE_EXPERIENCE', payload: exp.id }
                                                     : { type: 'ADD_EXPERIENCE', payload: exp })}
-                                                className={`flex w-full items-start gap-4 border px-4 py-4 text-left transition-colors ${checked
+                                                className={`group flex min-w-0 items-stretch overflow-hidden border text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark ${checked
                                                     ? 'border-primary-dark bg-[#F3F0E9]'
                                                     : 'border-line bg-[#FFFCF8] hover:border-primary-soft'}`}
                                             >
-                                                <span aria-hidden="true" className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center border ${checked
-                                                    ? 'border-primary-dark bg-primary-dark text-white'
-                                                    : 'border-[#C8B9AD]'}`}>
-                                                    {checked ? '✓' : ''}
-                                                </span>
-                                                <span className="min-w-0">
-                                                    <span className="block font-[family-name:var(--font-editorial)] text-[22px] leading-[1.2] text-[#30231E]">{exp.title}</span>
-                                                    <span className="mt-1.5 block text-sm leading-relaxed text-[#6D6058]">{exp.shortDescription}</span>
+                                                <div className="relative w-28 shrink-0 overflow-hidden bg-[#DED6CD] sm:w-32">
+                                                    <Image
+                                                        src={exp.imageUrl}
+                                                        alt={exp.title}
+                                                        fill
+                                                        sizes="(max-width: 639px) 112px, 128px"
+                                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none"
+                                                    />
+                                                </div>
+                                                <span className="flex min-w-0 flex-1 flex-col gap-2 px-3 py-4 sm:px-4">
+                                                    <span className="font-[family-name:var(--font-editorial)] text-[clamp(1.2rem,2vw,1.55rem)] leading-[1.18] text-[#30231E]">
+                                                        {exp.title}
+                                                    </span>
+                                                    <span className="line-clamp-3 text-xs leading-[1.6] text-[#6D6058] sm:text-sm">
+                                                        {exp.shortDescription}
+                                                    </span>
+                                                    <span className={`mt-auto inline-flex items-center gap-2 pt-1 text-xs font-semibold ${checked ? 'text-primary-dark' : 'text-[#6D6058]'}`}>
+                                                        <span aria-hidden="true" className={`inline-flex h-5 w-5 shrink-0 items-center justify-center border ${checked
+                                                            ? 'border-primary-dark bg-primary-dark text-white'
+                                                            : 'border-[#A99B8E]'}`}>
+                                                            {checked ? '✓' : ''}
+                                                        </span>
+                                                        {checked ? 'Seleccionada' : 'Añadir al recorrido'}
+                                                    </span>
                                                 </span>
                                             </button>
                                         );
@@ -354,16 +372,28 @@ export default function PlanPage() {
                                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Tu selección</p>
                                     <Link href="/explore" className="text-sm font-semibold text-primary-dark underline underline-offset-4">Volver a experiencias</Link>
                                 </div>
-                                <div className="space-y-3" role="group" aria-label="Experiencias seleccionadas para mi plan">
+                                <div className="grid gap-4 md:grid-cols-2" role="group" aria-label="Experiencias seleccionadas para mi plan">
                                     {state.selectedExperiences.map(exp => (
-                                        <div key={exp.id} className="flex items-center justify-between gap-4 border-b border-line py-3">
-                                            <span className="font-[family-name:var(--font-editorial)] text-xl leading-tight text-[#30231E]">{exp.title}</span>
-                                            <button
-                                                type="button"
-                                                onClick={() => dispatch({ type: 'REMOVE_EXPERIENCE', payload: exp.id })}
-                                                className="shrink-0 text-xs font-medium text-primary-dark underline underline-offset-4"
-                                                aria-label={`Quitar ${exp.title} del plan`}
-                                            >Quitar</button>
+                                        <div key={exp.id} className="flex min-w-0 items-stretch overflow-hidden border border-line bg-[#FFFCF8]">
+                                            <div className="relative w-28 shrink-0 bg-[#DED6CD] sm:w-32">
+                                                <Image
+                                                    src={exp.imageUrl}
+                                                    alt={exp.title}
+                                                    fill
+                                                    sizes="(max-width: 639px) 112px, 128px"
+                                                    className="object-cover"
+                                                />
+                                            </div>
+                                            <div className="flex min-w-0 flex-1 flex-col gap-2 px-3 py-4 sm:px-4">
+                                                <span className="font-[family-name:var(--font-editorial)] text-[clamp(1.2rem,2vw,1.55rem)] leading-[1.18] text-[#30231E]">{exp.title}</span>
+                                                <span className="line-clamp-2 text-xs leading-[1.6] text-[#6D6058] sm:text-sm">{exp.shortDescription}</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => dispatch({ type: 'REMOVE_EXPERIENCE', payload: exp.id })}
+                                                    className="mt-auto self-start pt-1 text-xs font-semibold text-primary-dark underline underline-offset-4"
+                                                    aria-label={`Quitar ${exp.title} del plan`}
+                                                >Quitar de mi plan</button>
+                                            </div>
                                         </div>
                                     ))}
                                 </div>
