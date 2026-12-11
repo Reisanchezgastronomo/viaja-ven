@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Experience } from '@/lib/types';
+import { categoryLabel } from '@/lib/category-labels';
 import { usePlan } from '@/lib/plan-context';
 
 interface ExperienceCardProps {
@@ -26,7 +27,7 @@ export default function ExperienceCard({ experience, showAddToPlan = true }: Exp
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
           />
         </div>
-        <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#720F22]">{experience.category}</p>
+        <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#720F22]">{categoryLabel(experience.category)}</p>
         <h3 className="mt-2 font-[family-name:var(--font-editorial)] text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.14] text-[#30231E] group-hover:text-[#720F22]">
           {experience.title}
         </h3>
