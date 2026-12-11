@@ -7,7 +7,7 @@ interface AppShellProps {
 
 export default function AppShell({ children }: AppShellProps) {
     return (
-        <div className="min-h-screen flex flex-col bg-white">
+        <div className="min-h-screen flex flex-col bg-[#FFFCF8]">
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
