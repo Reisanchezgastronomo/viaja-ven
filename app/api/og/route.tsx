@@ -27,14 +27,17 @@ async function loadPhoto(url: URL, isCosta: boolean): Promise<string | null> {
   }
   try {
     const bytes = await readFile(join(process.cwd(), "public", "images", "experiences", "strudel-manzana.png"));
-    return `data:image/png;base64,${bytes.toString("base64")}`;
+    const mime = bytes[0] === 0xff && bytes[1] === 0xd8 ? "image/jpeg" : "image/png";
+    return `data:${mime};base64,${bytes.toString("base64")}`;
   } catch {
     try {
       const response = await fetch(new URL("/images/experiences/strudel-manzana.png", url), {
         signal: AbortSignal.timeout(8000),
       });
       if (!response.ok) return null;
-      return `data:image/png;base64,${Buffer.from(await response.arrayBuffer()).toString("base64")}`;
+      const bytes = Buffer.from(await response.arrayBuffer());
+      const mime = bytes[0] === 0xff && bytes[1] === 0xd8 ? "image/jpeg" : "image/png";
+      return `data:${mime};base64,${bytes.toString("base64")}`;
     } catch {
       return null;
     }
@@ -46,7 +49,7 @@ export async function GET(request: Request) {
   const isCosta = url.searchParams.get("destino") === "costa";
   const photo = await loadPhoto(url, isCosta);
   const subject = isCosta ? "Costa Aragüeña" : "La Colonia Tovar";
-  const headline = isCosta ? "Cacao, cocina y\ncultura del mar." : "Sabores que cuentan\nun territorio.";
+  const headlineLines = isCosta ? ["Cacao, cocina y", "cultura del mar."] : ["Sabores que cuentan", "un territorio."];
   const kicker = isCosta ? "CACAO · LITORAL · IDENTIDAD" : "CAFÉ + BAKERY · COCINA · IDENTIDAD";
 
   return new ImageResponse(
@@ -59,7 +62,9 @@ export async function GET(request: Request) {
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: 66 }}>
             <div style={{ display: "flex", fontSize: 27, fontWeight: 600, letterSpacing: "-0.5px", color: "#720F22" }}>{subject}</div>
-            <div style={{ display: "flex", flexDirection: "column", marginTop: 16, fontSize: 49, fontWeight: 600, lineHeight: 1.13, letterSpacing: "-1.8px", whiteSpace: "pre-line" }}>{headline}</div>
+            <div style={{ display: "flex", flexDirection: "column", marginTop: 16, fontSize: 49, fontWeight: 600, lineHeight: 1.13, letterSpacing: "-1.8px" }}>
+              {headlineLines.map((line) => <span key={line} style={{ display: "flex" }}>{line}</span>)}
+            </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: "auto" }}>
             <div style={{ display: "flex", height: 1, background: "#C8BAAC", marginBottom: 18, width: "100%" }} />
