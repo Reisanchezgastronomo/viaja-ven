@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Button from '@/components/ui/Button';
@@ -35,27 +34,13 @@ export default function Header() {
             className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-in-out ${isTransparent
                 ? 'bg-transparent border-transparent'
                 : 'bg-white/70 backdrop-blur-xl border-b border-white/20 shadow-sm supports-[backdrop-filter]:bg-white/60'
-                } ${isScrolled ? 'h-10' : 'h-14'}`}
+                } ${isScrolled ? 'h-14' : 'h-16'}`}
         >
             <div className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-full`}>
                 {/* Logo */}
                 <Link href="/" className="flex items-center gap-2.5 group">
-                    <div className={`relative transition-all duration-500 ${isTransparent ? 'brightness-0 invert' : ''}`}>
-                        <Image
-                            src="/logo.svg"
-                            alt="VenezueLautentica logo"
-                            width={32}
-                            height={32}
-                            className="w-8 h-8 transition-transform group-hover:rotate-[360deg] duration-700"
-                            priority
-                        />
-                    </div>
-                    <span
-                        className={`font-[family-name:var(--font-display)] font-bold text-xl tracking-tight italic transition-colors duration-300 ${isTransparent ? 'text-white' : 'text-primary-dark'
-                            }`}
-                    >
-                        VenezueLautentica
-                    </span>
+                    <span className={`font-[family-name:var(--font-editorial)] text-2xl tracking-[0.02em] ${isTransparent ? 'text-white' : 'text-primary-dark'}`}>VIAJA</span>
+                    <span className={`hidden sm:block border-l pl-3 text-[10px] uppercase tracking-[0.17em] ${isTransparent ? 'text-white/85 border-white/40' : 'text-text-muted border-line'}`}>Venezuela Auténtica</span>
                 </Link>
 
                 {/* Desktop nav */}
