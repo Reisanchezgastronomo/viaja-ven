@@ -278,3 +278,20 @@ assert.match(itineraryPageSource, /Ver solicitud de ejemplo/, 'El CTA del itiner
 const modalSource = read('components/ConfirmationModal.tsx');
 assert.doesNotMatch(modalSource, /Te responderemos en pocas horas/, 'El formulario no envía correos reales.');
 assert.match(modalSource, /No se ha enviado ninguna solicitud/, 'El resultado sigue informando claramente.');
+
+
+// Enlaces breves para compartir sin hash de despliegue ni nueva página duplicada.
+const coastShortcut = read('app/costa/page.tsx');
+assert.match(coastShortcut, /export \{ default, metadata \} from '\.\.\/destinos\/costa-araguena\/page'/);
+const metadataSource = read('app/layout.tsx');
+const ogSource = read('app/api/og/route.tsx');
+const coastalPage = read('app/destinos/costa-araguena/page.tsx');
+assert.match(metadataSource, /shareImageUrl\("colonia"\)/);
+assert.match(coastalPage, /shareImageUrl\('costa'\)/);
+assert.match(metadataSource, /summary_large_image/);
+assert.match(coastalPage, /summary_large_image/);
+assert.match(ogSource, /"destino"\) === "costa"/);
+assert.match(ogSource, /"strudel-manzana\.png"/);
+assert.match(ogSource, /"Cacao_Chuao_1\.jpg"/);
+assert.match(read('lib/share-metadata.ts'), /VERCEL_ENV === 'preview'/);
+process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');
