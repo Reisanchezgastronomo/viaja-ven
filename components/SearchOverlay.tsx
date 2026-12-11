@@ -115,21 +115,21 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
 
     const tabs: { value: Tab; label: string; icon?: string }[] = [
         { value: 'all', label: 'Buscar todo' },
-        { value: 'experiencias', label: 'Experiencias', icon: '☕' },
-        { value: 'restaurantes', label: 'Restaurantes', icon: '🍽️' },
+        { value: 'experiencias', label: 'Experiencias' },
+        { value: 'restaurantes', label: 'Restaurantes' },
     ];
 
     return (
         <div className="fixed inset-0 z-50 flex flex-col">
             {/* Backdrop */}
             <div
-                className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+                className="absolute inset-0 bg-[#30231E]/50"
                 onClick={onClose}
             />
 
             {/* Panel */}
             <div
-                className="relative z-10 w-full max-w-2xl mx-auto mt-4 sm:mt-12 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+                className="relative z-10 w-full max-w-2xl mx-auto mt-4 sm:mt-12 bg-[#FFFCF8] border border-[#DCD2C8] shadow-xl overflow-hidden flex flex-col max-h-[90vh]"
                 style={{ animation: 'searchSlideIn 250ms ease-out' }}
             >
                 {/* Search Input */}
@@ -150,7 +150,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Experiencias, restaurantes, destinos"
-                        className="flex-1 text-base sm:text-lg font-medium text-gray-900 placeholder:text-text-muted outline-none focus-visible:outline-none bg-transparent"
+                        className="flex-1 text-base sm:text-lg font-medium text-[#30231E] placeholder:text-text-muted outline-none focus-visible:outline-none bg-transparent"
                     />
                     {query ? (
                         <button
@@ -205,7 +205,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                                             key={exp.id}
                                             href={`/x/${exp.slug}`}
                                             onClick={onClose}
-                                            className="flex items-center gap-4 py-3 group hover:bg-surface -mx-2 px-2 rounded-xl transition"
+                                            className="flex items-center gap-4 py-3 group hover:bg-surface -mx-2 px-2 rounded-sm transition"
                                         >
                                             {/* Thumbnail */}
                                             <div className="relative w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden shrink-0">
@@ -220,7 +220,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
 
                                             {/* Info */}
                                             <div className="flex-1 min-w-0">
-                                                <p className="font-semibold text-sm text-gray-900 group-hover:text-primary transition line-clamp-1">
+                                                <p className="font-semibold text-sm text-[#30231E] group-hover:text-primary transition line-clamp-1">
                                                     {exp.title}
                                                 </p>
                                                 <p className="text-xs text-text-muted mt-0.5 flex items-center gap-1.5">
