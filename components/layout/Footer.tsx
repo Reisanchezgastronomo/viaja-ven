@@ -1,6 +1,9 @@
+'use client';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 export default function Footer() {
+    const isCostaConcept = usePathname() === '/destinos/costa-araguena';
     return (
         <footer className="relative border-t border-line bg-[#F3F0E9]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
@@ -34,25 +37,22 @@ export default function Footer() {
                         <a className="mt-6 inline-flex border-b border-primary-dark pb-1 text-sm font-medium text-primary-dark" href="https://wa.me/573019900983?text=Hola%20Rei%2C%20conoc%C3%AD%20VIAJA%20y%20quisiera%20conversar." target="_blank" rel="noopener noreferrer">Conversar sobre VIAJA</a>
                     </div>
 
-                    {/* Links */}
+                    {/* Navegación contextual: no enviar Costa conceptual al planificador coloniero */}
                     <div>
-                        <h4 className="text-sm font-semibold text-[#30231E] mb-4">Explorar</h4>
+                        <h4 className="mb-4 text-sm font-semibold text-[#30231E]">Explorar</h4>
                         <ul className="space-y-3">
-                            <li>
-                                <Link href="/explore" className="text-sm text-text-muted hover:text-primary transition-colors hover-underline">
-                                    Experiencias
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/#rutas" className="text-sm text-text-muted hover:text-primary transition-colors hover-underline">
-                                    Rutas curadas
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/plan" className="text-sm text-text-muted hover:text-primary transition-colors hover-underline">
-                                    Planificar visita
-                                </Link>
-                            </li>
+                            {isCostaConcept ? (
+                                <>
+                                    <li><Link href="/" className="text-sm text-text-muted hover:text-primary-dark">VIAJA · Inicio</Link></li>
+                                    <li><Link href="/#rutas" className="text-sm text-text-muted hover:text-primary-dark">Rutas de La Colonia Tovar</Link></li>
+                                </>
+                            ) : (
+                                <>
+                                    <li><Link href="/explore" className="text-sm text-text-muted hover:text-primary-dark">Experiencias</Link></li>
+                                    <li><Link href="/#rutas" className="text-sm text-text-muted hover:text-primary-dark">Rutas de La Colonia Tovar</Link></li>
+                                    <li><Link href="/plan" className="text-sm text-text-muted hover:text-primary-dark">Planificar La Colonia Tovar</Link></li>
+                                </>
+                            )}
                         </ul>
                     </div>
 
