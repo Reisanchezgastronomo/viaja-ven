@@ -8,7 +8,7 @@ interface FiltersBarProps {
 const categories = [
     { value: 'all', label: 'Todos' },
     { value: 'comida típica', label: 'Comida típica' },
-    { value: 'café y postres', label: 'Café y postres' },
+    { value: 'café y postres', label: 'Café + Bakery' },
     { value: 'cerveza artesanal', label: 'Cerveza' },
     { value: 'alemana', label: 'Alemana' },
     { value: 'paseos cortos', label: 'Paseos' },
