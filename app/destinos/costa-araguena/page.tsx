@@ -73,10 +73,10 @@ export default function CostaAraguenaPage() {
         </div>
         <div className="mt-16 flex flex-wrap items-center gap-6 border-t border-line pt-8">
           <Link href="/#rutas" className="inline-flex min-h-12 items-center bg-primary-dark px-7 text-sm font-semibold text-white hover:bg-primary">
-            Explorar el demostrador de rutas ↗
+            Explorar las rutas de La Colonia Tovar ↗
           </Link>
           <span className="max-w-sm text-xs leading-relaxed text-text-muted">
-            Aplicación conceptual de Costa Aragüeña · La Colonia Tovar es el demostrador interactivo.
+            Costa Aragüeña es una aplicación conceptual. El demostrador de rutas activo corresponde a La Colonia Tovar.
           </span>
         </div>
       </section>
