@@ -8,7 +8,8 @@ const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf
 const routeSource = read('lib/mock/routes.ts');
 const experienceSource = read('lib/mock/experiences.ts');
 const plannerSource = read('app/plan/page.tsx');
-const exploreSource = read('app/explore/page.tsx');
+const exploreSource = read('app/explore/ExploreClient.tsx');
+const exploreMetadataSource = read('app/explore/page.tsx');
 const planContextSource = read('lib/plan-context.tsx');
 const coastSource = read('app/destinos/costa-araguena/page.tsx');
 
@@ -49,6 +50,8 @@ assert.match(plannerSource, /selectedRoute\.experienceSlugs\.includes/);
 assert.match(plannerSource, /REMOVE_EXPERIENCE/);
 assert.match(exploreSource, /START_ROUTE/);
 assert.match(exploreSource, /useSearchParams/);
+assert.match(exploreMetadataSource, /generateMetadata/, 'Cada ruta comparte sus propios metadatos.');
+assert.match(exploreMetadataSource, /shareImageUrl\('colonia', route\?\.slug\)/, 'Cada ruta usa tarjeta específica.');
 assert.match(planContextSource, /case 'START_ROUTE'/);
 assert.doesNotMatch(coastSource, /href="\/plan"/, 'Costa conceptual no debe abrir un planificador coloniero.');
 
@@ -294,4 +297,7 @@ assert.match(ogSource, /"destino"\) === "costa"/);
 assert.match(ogSource, /"strudel-manzana\.png"/);
 assert.match(ogSource, /Cacao_Chuao_1\.jpg/);
 assert.match(read('lib/share-metadata.ts'), /VERCEL_ENV === 'preview'/);
+assert.match(ogSource, /routes\.find\(\(item\) => item\.slug === url\.searchParams\.get\("ruta"\)\)/, 'La imagen OG interpreta el slug de la ruta.');
+assert.match(ogSource, /loadRoutePhoto\(route\.imageUrl\)/, 'La imagen de ruta debe corresponder a su fotografía.');
+assert.match(metadataSource, /VIAJA \| Turismo gastronómico · Venezuela Auténtica/, 'Portada de VIAJA con nombre de plataforma.');
 process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');
