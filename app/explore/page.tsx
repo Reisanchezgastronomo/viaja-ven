@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import ExperienceCard from '@/components/ExperienceCard';
 import FiltersBar from '@/components/FiltersBar';
@@ -11,16 +11,20 @@ import { routes } from '@/lib/mock/routes';
 import { usePlan } from '@/lib/plan-context';
 
 export default function ExplorePage() {
+    return (
+        <Suspense fallback={<div className="mx-auto max-w-7xl px-6 py-24 text-text-muted">Preparando experiencias…</div>}>
+            <ExploreContent />
+        </Suspense>
+    );
+}
+
+function ExploreContent() {
     const [activeCategory, setActiveCategory] = useState('all');
-    const [routeSlug, setRouteSlug] = useState<string | null>(null);
+    // La ruta de la URL cambia también al usar atrás/adelante o elegir otra tarjeta.
+    const routeSlug = useSearchParams().get('route');
     const router = useRouter();
     const { dispatch } = usePlan();
     const gridRef = useScrollReveal<HTMLDivElement>({ staggerChildren: true, staggerDelay: 60 });
-
-    useEffect(() => {
-        // RouteCard ya utilizaba ?route=; conservar su contrato y recuperar el contexto.
-        setRouteSlug(new URLSearchParams(window.location.search).get('route'));
-    }, []);
 
     const selectedRoute = routes.find((r) => r.slug === routeSlug);
     const filtered = selectedRoute
