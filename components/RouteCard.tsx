@@ -20,7 +20,11 @@ export default function RouteCard({ route, index = 0 }: RouteCardProps) {
       <div className="relative aspect-[4/5] overflow-hidden bg-[#D9D0C7]">
         <Image
           src={route.imageUrl}
-          alt={route.title}
+          alt={route.slug === 'comida-tipica'
+            ? 'Rodilla de cerdo con chucrut, imagen culinaria referencial de la tradición alemana'
+            : route.slug === 'cafe-strudel'
+              ? 'Strudel de manzana, fotografía gastronómica de la ruta Café + Bakery'
+              : 'Paisaje de entrada a La Colonia Tovar, ruta familiar'}
           fill
           priority={index === 0}
           unoptimized={route.imageUrl.includes('wikimedia.org')}
