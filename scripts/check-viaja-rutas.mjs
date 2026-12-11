@@ -52,6 +52,37 @@ assert.match(exploreSource, /useSearchParams/);
 assert.match(planContextSource, /case 'START_ROUTE'/);
 assert.doesNotMatch(coastSource, /href="\/plan"/, 'Costa conceptual no debe abrir un planificador coloniero.');
 
+// COSTA ARAGÜEÑA · criterio editorial fotográfico G064/G056:
+// Cuatro fotos con fuentes rastreables, 3 ejes y ninguna ruta nueva.
+assert.equal((coastSource.match(/numero: '0[1-3]'/g) || []).length, 3,
+  'Costa mantiene exactamente 3 ejes conceptuales.');
+const costaImages = [...coastSource.matchAll(/imagen: '([^']+)'/g)].map((match) => match[1]);
+assert.equal(costaImages.length, 3, 'Cada eje de Costa requiere una fotografía propia.');
+assert.equal(new Set(costaImages).size, 3, 'No duplicar las tres fotografías.');
+assert.match(coastSource, /src="https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/0\/02\/Cacao_Chuao_1\.jpg"/,
+  'La imagen principal debe conectar producto gastronómico y territorio.');
+assert.ok(costaImages.every((src) => src.startsWith('https://upload.wikimedia.org/wikipedia/commons/')),
+  'Las fotografías deben originarse en los archivos de Wikimedia acreditados.');
+assert.match(coastSource, /src=\{v\.imagen\}/, 'La imagen de cada eje debe renderizarse.');
+assert.match(coastSource, /alt=\{v\.alt\}/, 'Cada fotografía debe tener texto alternativo.');
+assert.match(coastSource, /<figcaption/, 'El visitante debe reconocer el contexto de la fotografía.');
+for (const filename of [
+  'File:Cacao_Chuao_1.jpg',
+  'File:Cacao_en_la_hacienda_de_Cacao_de_Chuao.jpg',
+  'File:Plato_de_pescado_frito_con_arepa.jpg',
+  'File:Bah%C3%ADa_de_Cata,_Costas_de_Aragua.jpg',
+]) {
+  assert.ok(coastSource.includes(filename), 'Falta vínculo de fuente de la fotografía ' + filename);
+}
+assert.match(coastSource, /fotografía tomada en Isla Margarita/,
+  'La fotografía de cocina referencial no debe atribuirse a Aragua.');
+assert.match(coastSource, /CC BY-SA 4\.0/);
+assert.match(coastSource, /CC BY-SA 3\.0/);
+assert.match(coastSource, /CC0/);
+assert.doesNotMatch(coastSource, /\/explore\?route=/, 'Costa conceptual no debe ofrecer rutas ficticias.');
+process.stdout.write('VIAJA · Costa: hero, 3 fotografías de ejes, fuentes, licencias y CTA original: OK\n');
+
+
 process.stdout.write('VIAJA · 3 rutas, 12 alternativas propias y contexto de plan coherente: OK\n');
 
 
