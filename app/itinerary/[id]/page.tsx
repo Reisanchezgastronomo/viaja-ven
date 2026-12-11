@@ -15,6 +15,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
     const { id } = use(params);
     const { state } = usePlan();
     const [showModal, setShowModal] = useState(false);
+    const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
     const itinerary = state.itinerary;
 
@@ -38,6 +39,30 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
             </div>
         );
     }
+
+    const shareItinerary = async () => {
+        if (!itinerary) return;
+        const summary = [
+            'VIAJA · Itinerario gastronómico de referencia',
+            `Fecha: ${itinerary.date} · Personas: ${itinerary.groupSize}`,
+            ...itinerary.items.map(item => `${item.time} · ${item.experience.title}`),
+            'Recorrido de demostración. No constituye una reserva ni confirma disponibilidad.',
+        ].join('\n');
+        if (typeof navigator.share === 'function') {
+            try {
+                await navigator.share({ title: 'Mi itinerario · VIAJA', text: summary });
+                return;
+            } catch (error) {
+                if (error instanceof Error && error.name === 'AbortError') return;
+            }
+        }
+        try {
+            await navigator.clipboard.writeText(summary);
+            setShareStatus('copied');
+        } catch {
+            setShareStatus('error');
+        }
+    };
 
     const paceLabel: Record<string, string> = {
         relajado: 'Relajado',
@@ -64,19 +89,12 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                     </h1>
                     <div className="flex gap-2">
                         <button
-                            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-line text-text-main hover:bg-surface transition cursor-pointer"
-                            onClick={() => {
-                                // Mock: share
-                                if (navigator.share) {
-                                    navigator.share({
-                                        title: 'Mi itinerario en Viaja',
-                                        text: 'Mira mi plan gastronómico en VenezueLautentica',
-                                        url: window.location.href,
-                                    }).catch(() => { });
-                                }
-                            }}
+                            type="button"
+                            className="px-3 py-1.5 text-xs font-medium rounded-sm border border-line text-text-main hover:bg-surface transition"
+                            onClick={shareItinerary}
+                            aria-label="Compartir resumen de mi itinerario"
                         >
-                            Compartir
+                            {shareStatus === 'copied' ? 'Resumen copiado' : shareStatus === 'error' ? 'No se pudo copiar' : 'Compartir resumen'}
                         </button>
                     </div>
                 </div>
@@ -103,26 +121,11 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 </div>
 
                 {/* Timeline */}
-                <ItineraryTimeline
-                    items={itinerary.items}
-                    onViewLocation={(itemId) => {
-                        // Mock: open map
-                        const item = itinerary.items.find((i) => i.id === itemId);
-                        if (item) {
-                            window.open(
-                                `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.experience.locationName)}`,
-                                '_blank'
-                            );
-                        }
-                    }}
-                    onSwap={() => {
-                        // Mock: would open a swap modal
-                    }}
-                />
+                <ItineraryTimeline items={itinerary.items} />
 
                 {/* Notes */}
                 <p className="text-xs text-text-muted mt-8 text-center">
-                    Puedes modificar tu plan en cualquier momento.
+                    <Link href="/plan" className="font-semibold text-primary-dark underline underline-offset-4">Volver al planificador</Link> para modificar la selección o el horario.
                 </p>
             </div>
 
