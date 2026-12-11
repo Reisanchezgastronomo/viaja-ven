@@ -5,7 +5,7 @@ export const routes: RoutePreset[] = [
         id: 'r1',
         slug: 'cafe-strudel',
         title: 'Café + Bakery',
-        description: 'Strudel de manzana, café y tradición panadera: sabores que cuentan la historia de La Colonia.',
+        description: 'Café de origen, strudel de manzana y panes alemanes de masa madre: cuatro miradas al oficio y al sabor de La Colonia.',
         imageUrl: '/images/experiences/strudel-manzana.png',
         experienceSlugs: [
             'cafe-de-montana',
