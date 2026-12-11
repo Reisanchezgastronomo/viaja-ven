@@ -3,6 +3,7 @@ import { Outfit, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { PlanProvider } from "@/lib/plan-context";
 import AppShell from "@/components/layout/AppShell";
+import { publicSiteUrl, activeSiteUrl, shareImageUrl } from "@/lib/share-metadata";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -21,48 +22,34 @@ const playfair = Playfair_Display({
   style: ["normal", "italic"],
 });
 
-// Dominio público de la plataforma. Debe coincidir con la URL que se comparte.
-const siteUrl = "https://viaja-ven-rei-sanchez.vercel.app";
-const shareImage = siteUrl + "/api/og?v=3";
-const pageTitle = "VIAJA | Venezuela Auténtica · Rutas y experiencias";
-const shareDescription =
-  "Descubre rutas, sabores y experiencias gastronómicas de La Colonia Tovar y la Costa Aragüeña. Explora y organiza tu próxima experiencia con VIAJA.";
-
+// Enlaces distribuidos por WhatsApp, DM y correo: metadatos de la URL compartida.
+// La URL canónica pública permanece intacta; la vista previa muestra sus propios artes.
 export const metadata: Metadata = {
-  title: pageTitle,
-  description: shareDescription,
-  metadataBase: new URL(siteUrl),
-  alternates: {
-    canonical: siteUrl,
-  },
-  icons: {
-    icon: "/icon.png",
-    apple: "/apple-icon.png",
-  },
+  title: "VIAJA | Turismo gastronómico · Venezuela Auténtica",
+  description: "Rutas gastronómicas de La Colonia Tovar, Café + Bakery y una mirada a Costa Aragüeña. Experiencias con identidad en VIAJA.",
+  metadataBase: new URL(activeSiteUrl),
+  alternates: { canonical: publicSiteUrl },
+  icons: { icon: "/icon.png", apple: "/apple-icon.png" },
   openGraph: {
-    title: "Venezuela Auténtica | VIAJA",
-    description:
-      "Rutas, gastronomía y destinos con identidad. Conoce La Colonia Tovar y descubre la Costa Aragüeña con VIAJA.",
-    url: siteUrl,
-    siteName: "Venezuela Auténtica",
-    images: [
-      {
-        url: shareImage,
-        width: 1200,
-        height: 630,
-        alt: "Venezuela Auténtica | VIAJA. Del valor de un territorio a experiencias gastronómicas organizadas.",
-        type: "image/png",
-      },
-    ],
+    title: "VIAJA · La Colonia Tovar | Turismo gastronómico",
+    description: "Café + Bakery, cocina tradicional coloniera y experiencias con identidad. Descubre y organiza tu recorrido.",
+    url: activeSiteUrl,
+    siteName: "VIAJA · Venezuela Auténtica",
+    images: [{
+      url: shareImageUrl("colonia"),
+      width: 1200,
+      height: 630,
+      alt: "VIAJA · Turismo gastronómico en La Colonia Tovar, fotografía de strudel de manzana artesanal",
+      type: "image/png",
+    }],
     locale: "es_VE",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Venezuela Auténtica | VIAJA",
-    description:
-      "Explora La Colonia Tovar y Costa Aragüeña con VIAJA: rutas, experiencias y planificación gastronómica.",
-    images: [shareImage],
+    title: "VIAJA · La Colonia Tovar | Turismo gastronómico",
+    description: "Café + Bakery, cocina tradicional y experiencias con identidad.",
+    images: [shareImageUrl("colonia")],
   },
 };
 
