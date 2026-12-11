@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 
 // Contrato de regresión para VIAJA: una sola plataforma, tres rutas y motor conservado.
 const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
@@ -44,3 +45,82 @@ assert.match(planContextSource, /case 'START_ROUTE'/);
 assert.doesNotMatch(coastSource, /href="\/plan"/, 'Costa conceptual no debe abrir un planificador coloniero.');
 
 process.stdout.write('VIAJA · 3 rutas, 12 alternativas propias y contexto de plan coherente: OK\n');
+
+
+// Regression funcional: ejecutar el motor TypeScript real con los datos del repositorio.
+// Detecta precisamente el defecto reportado: elegir Café + Bakery y recibir Oktoberfest.
+function loadTypeScript(file, moduleDeps = {}) {
+  const source = read(file);
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true,
+    },
+    fileName: file,
+  }).outputText;
+  const module = { exports: {} };
+  const requireLocal = (name) => {
+    if (Object.hasOwn(moduleDeps, name)) return moduleDeps[name];
+    throw new Error('Dependencia inesperada en test VIAJA: ' + name);
+  };
+  new Function('require', 'module', 'exports', compiled)(requireLocal, module, module.exports);
+  return module.exports;
+}
+
+const exModule = loadTypeScript('lib/mock/experiences.ts');
+const routesModule = loadTypeScript('lib/mock/routes.ts');
+const { generateItinerary } = loadTypeScript('lib/mock/recommend.ts', {
+  './experiences': exModule,
+  './routes': routesModule,
+});
+const { experiences: currentExperiences } = exModule;
+const { routes: currentRoutes } = routesModule;
+const selections = {
+  date: '2026-12-12',
+  timeOfDay: 'mañana',
+  groupSize: 2,
+  interests: ['café y postres'],
+  budget: 'medio',
+  pace: 'balanceado',
+};
+
+const byId = (id) => currentExperiences.find((e) => e.id === id);
+const staleSelected = [
+  { ...byId('3'), title: 'Restaurante Bergland', slug: 'restaurante-bergland' },
+  { ...byId('4'), title: 'Café Mühstall', slug: 'cafe-muhstall' },
+  { ...byId('12'), title: 'Oktoberfest Platter', slug: 'oktoberfest-platter' },
+];
+
+const cafeRoute = currentRoutes.find(r => r.slug === 'cafe-strudel');
+const cafeResult = generateItinerary(selections, staleSelected, cafeRoute.slug);
+assert.deepEqual(
+  cafeResult.items.map(i => i.experience.slug),
+  ['cafe-de-montana'],
+  'Conservar sólo el café seleccionado; nunca Bergland/Oktoberfest de datos anteriores.'
+);
+assert.equal(cafeResult.items[0].experience.title, 'Café de origen', 'Rehidratar catálogo vigente.');
+assert.equal(cafeResult.items[0].time, '08:00', 'El horario de mañana debe empezar a las 08:00.');
+
+const unwanted = generateItinerary(selections, [byId('3'), byId('12')], cafeRoute.slug);
+assert.equal(unwanted.items.length, 0, 'Si no eligió una alternativa Café + Bakery, no rellenar con otras rutas.');
+
+for (const route of currentRoutes) {
+  const allowed = new Set(route.experienceSlugs);
+  const chosen = route.experienceSlugs.map(slug => currentExperiences.find(e => e.slug === slug));
+  const output = generateItinerary(selections, [...chosen, byId('3'), byId('12')], route.slug);
+  assert.equal(output.items.length, 4, 'La ruta preserva sus cuatro alternativas y deduplica.');
+  assert.ok(output.items.every(i => allowed.has(i.experience.slug)), 'El itinerario no mezcla rutas.');
+}
+
+const generic = generateItinerary(selections, staleSelected, null);
+assert.ok(generic.items.length > 0, 'La exploración libre con interés Café + Bakery tiene opciones.');
+assert.ok(generic.items.every(i => i.experience.category === 'café y postres'), 'La exploración libre no incorpora cocina tradicional.');
+assert.ok(generic.items.every(i => !['Restaurante Bergland', 'Oktoberfest Platter'].includes(i.experience.title)), 'No debe reutilizar fichas antiguas.');
+
+const planCode = read('lib/plan-context.tsx');
+assert.match(planCode, /STORAGE_KEY = 'viaja-plan-v2'/, 'El caché anterior debe quedar aislado.');
+assert.match(planCode, /const validItinerary =/, 'Revalidar itinerarios guardados.');
+assert.match(plannerSource, /generateItinerary\(selections, state\.selectedExperiences, state\.selectedRouteSlug\)/);
+
+process.stdout.write('VIAJA · Motor real probado: Café + Bakery sin mezcla, perfiles vigentes, horario y 3 rutas: OK\n');
