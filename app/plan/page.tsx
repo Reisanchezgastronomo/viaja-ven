@@ -9,6 +9,8 @@ import ConfirmationModal from '@/components/ConfirmationModal';
 import ItineraryTimeline from '@/components/ItineraryTimeline';
 import { usePlan } from '@/lib/plan-context';
 import { generateItinerary } from '@/lib/mock/recommend';
+import { routes } from '@/lib/mock/routes';
+import { experiences } from '@/lib/mock/experiences';
 import type { Category, TimeOfDay, PriceTier, Pace } from '@/lib/types';
 
 const stepLabels = ['Fecha y horario', 'Personas e intereses', 'Presupuesto y ritmo'];
@@ -89,6 +91,12 @@ export default function PlanPage() {
     const stepContainerRef = useRef<HTMLDivElement>(null);
 
     const { selections } = state;
+    const selectedRoute = routes.find(r => r.slug === state.selectedRouteSlug);
+    const routeAlternatives = selectedRoute
+        ? selectedRoute.experienceSlugs.map(slug => experiences.find(e => e.slug === slug))
+            .filter((experience): experience is (typeof experiences)[number] => Boolean(experience))
+        : [];
+
 
     // Date picker
     const [selectedMonth] = useState(() => {
@@ -125,7 +133,9 @@ export default function PlanPage() {
     }, [selections, state.selectedExperiences, dispatch]);
 
     const canProceedStep1 = selections.date && selections.timeOfDay;
-    const canProceedStep2 = selections.groupSize > 0 && selections.interests.length > 0;
+    const canProceedStep2 = selections.groupSize > 0 && (selectedRoute
+        ? state.selectedExperiences.some(e => selectedRoute.experienceSlugs.includes(e.slug))
+        : selections.interests.length > 0);
     const canProceedStep3 = selections.budget && selections.pace;
 
     const today = new Date().getDate();
@@ -153,7 +163,7 @@ export default function PlanPage() {
                         </button>
                     )}
                     <h1 className="font-heading font-semibold text-lg text-[#30231E] flex-1 text-center">
-                        {showResult ? 'Tu plan sugerido' : 'Planificador · La Colonia Tovar'}
+                        {showResult ? 'Tu plan sugerido' : (selectedRoute ? `Planificador · ${selectedRoute.title}` : 'Planificador · La Colonia Tovar')}
                     </h1>
                     <div className="w-10" />
                 </div>
@@ -252,10 +262,12 @@ export default function PlanPage() {
                 {step === 2 && !showResult && (
                     <div key="step-2" className={`mt-8 ${slideClass}`}>
                         <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#30231E] mb-2">
-                            Cuéntanos sobre tu grupo
+                            {selectedRoute ? `Personaliza ${selectedRoute.title}` : 'Cuéntanos sobre tu grupo'}
                         </h2>
                         <p className="text-sm text-text-muted mb-8">
-                            Elige las preferencias de tu recorrido por La Colonia Tovar.
+                            {selectedRoute
+                                ? 'Elige las experiencias de esta ruta que quieres incluir en tu recorrido.'
+                                : 'Elige las preferencias de tu recorrido por La Colonia Tovar.'}
                         </p>
 
                         {/* Group size */}
@@ -287,38 +299,77 @@ export default function PlanPage() {
                             </div>
                         </div>
 
-                        {/* Interests */}
-                        <div>
-                            <p className="font-medium text-sm text-[#30231E] mb-2">Intereses</p>
-                            <p className="text-xs text-text-muted mb-4">Selecciona al menos uno para personalizar tu ruta.</p>
-                            <div className="grid grid-cols-2 gap-3">
-                                {interestOptions.map((opt) => {
-                                    const isSelected = selections.interests.includes(opt.value);
-                                    return (
-                                        <button
-                                            key={opt.value}
-                                            onClick={() =>
-                                                dispatch({ type: 'TOGGLE_INTEREST', payload: opt.value })
-                                            }
-                                            className={`flex items-center gap-3 p-4 rounded-sm border text-left transition-all duration-200 cursor-pointer ${isSelected
-                                                ? 'border-primary bg-primary-soft/10 shadow-sm shadow-primary/10'
-                                                : 'border-line hover:border-primary-soft'
-                                                }`}
-                                        >
-                                            <span className="text-xl"></span>
-                                            <span className={`text-sm font-medium ${isSelected ? 'text-primary' : 'text-text-main'}`}>
-                                                {opt.label}
-                                            </span>
-                                            {isSelected && (
-                                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="ml-auto text-primary shrink-0">
-                                                    <path d="M4 8l3 3 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                                </svg>
-                                            )}
-                                        </button>
-                                    );
-                                })}
+                        {/* El tema de la ruta determina las opciones del segundo paso. */}
+                        {selectedRoute ? (
+                            <div>
+                                <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+                                    <div>
+                                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Experiencias de esta ruta</p>
+                                        <p className="mt-2 text-xs leading-relaxed text-text-muted">
+                                            Alternativas gastronómicas de referencia, preparadas para incorporar establecimientos participantes.
+                                        </p>
+                                    </div>
+                                    <span className="text-xs text-text-muted">
+                                        {state.selectedExperiences.filter(e => selectedRoute.experienceSlugs.includes(e.slug)).length} elegidas
+                                    </span>
+                                </div>
+                                <div className="space-y-3" role="group" aria-label={`Alternativas de ${selectedRoute.title}`}>
+                                    {routeAlternatives.map(exp => {
+                                        const checked = state.selectedExperiences.some(e => e.id === exp.id);
+                                        return (
+                                            <button
+                                                type="button"
+                                                key={exp.id}
+                                                aria-pressed={checked}
+                                                onClick={() => dispatch(checked
+                                                    ? { type: 'REMOVE_EXPERIENCE', payload: exp.id }
+                                                    : { type: 'ADD_EXPERIENCE', payload: exp })}
+                                                className={`flex w-full items-start gap-4 border px-4 py-4 text-left transition-colors ${checked
+                                                    ? 'border-primary-dark bg-[#F3F0E9]'
+                                                    : 'border-line bg-[#FFFCF8] hover:border-primary-soft'}`}
+                                            >
+                                                <span aria-hidden="true" className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center border ${checked
+                                                    ? 'border-primary-dark bg-primary-dark text-white'
+                                                    : 'border-[#C8B9AD]'}`}>
+                                                    {checked ? '✓' : ''}
+                                                </span>
+                                                <span className="min-w-0">
+                                                    <span className="block font-[family-name:var(--font-editorial)] text-[22px] leading-[1.2] text-[#30231E]">{exp.title}</span>
+                                                    <span className="mt-1.5 block text-sm leading-relaxed text-[#6D6058]">{exp.shortDescription}</span>
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                                {state.selectedExperiences.filter(e => selectedRoute.experienceSlugs.includes(e.slug)).length === 0 && (
+                                    <p className="mt-4 text-xs text-text-muted">Selecciona al menos una experiencia para continuar.</p>
+                                )}
                             </div>
-                        </div>
+                        ) : (
+                            <div>
+                                <p className="mb-2 text-sm font-medium text-[#30231E]">Intereses</p>
+                                <p className="mb-4 text-xs text-text-muted">Selecciona al menos uno para personalizar tu ruta.</p>
+                                <div className="grid grid-cols-2 gap-3">
+                                    {interestOptions.map(opt => {
+                                        const isSelected = selections.interests.includes(opt.value);
+                                        return (
+                                            <button
+                                                type="button"
+                                                key={opt.value}
+                                                aria-pressed={isSelected}
+                                                onClick={() => dispatch({ type: 'TOGGLE_INTEREST', payload: opt.value })}
+                                                className={`flex min-h-12 items-center gap-3 border p-4 text-left transition-colors ${isSelected
+                                                    ? 'border-primary-dark bg-[#F3F0E9]'
+                                                    : 'border-line hover:border-primary-soft'}`}
+                                            >
+                                                <span className={`text-sm font-medium ${isSelected ? 'text-primary-dark' : 'text-text-main'}`}>{opt.label}</span>
+                                                {isSelected && <span aria-hidden="true" className="ml-auto text-primary-dark">✓</span>}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
 
                         <div className="mt-8 flex gap-3">
                             <Button onClick={() => goToStep(1)} variant="secondary" className="flex-1">
