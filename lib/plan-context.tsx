@@ -9,8 +9,11 @@ import {
     type ReactNode,
 } from 'react';
 import type { PlanState, PlanAction, Experience } from '@/lib/types';
+import { experiences } from '@/lib/mock/experiences';
+import { routes } from '@/lib/mock/routes';
 
-const STORAGE_KEY = 'colonia-tovar-plan';
+// Nuevo esquema: no heredar itinerarios y fichas antiguas de las primeras pruebas.
+const STORAGE_KEY = 'viaja-plan-v2';
 
 const initialState: PlanState = {
     selections: {
@@ -87,7 +90,10 @@ function planReducer(state: PlanState, action: PlanAction): PlanState {
         case 'START_ROUTE': {
             // Rutas son contextos de selección: nunca mezclar paradas de otra temática.
             const allowed = new Set(action.payload.experienceSlugs);
-            const preserved = state.selectedExperiences.filter(e => allowed.has(e.slug));
+            const preserved = state.selectedExperiences
+                .filter((e) => allowed.has(e.slug))
+                .map((e) => experiences.find((current) => current.id === e.id))
+                .filter((e): e is Experience => Boolean(e));
             return {
                 ...initialState,
                 selectedRouteSlug: action.payload.slug,
@@ -117,7 +123,39 @@ export function PlanProvider({ children }: { children: ReactNode }) {
         if (typeof window === 'undefined') return initial;
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
-            return saved ? JSON.parse(saved) : initial;
+            if (!saved) return initial;
+            const candidate = JSON.parse(saved) as PlanState;
+            const selectedRouteSlug = routes.some((r) => r.slug === candidate?.selectedRouteSlug)
+                ? candidate.selectedRouteSlug
+                : null;
+            const route = routes.find((r) => r.slug === selectedRouteSlug);
+            const allowed = route ? new Set(route.experienceSlugs) : null;
+            const selectedExperiences = Array.isArray(candidate?.selectedExperiences)
+                ? candidate.selectedExperiences
+                    .map((exp) => experiences.find((current) => current.id === exp?.id))
+                    .filter((exp): exp is Experience => Boolean(exp) && (!allowed || allowed.has(exp.slug)))
+                : [];
+            // Revalidar fichas y etapas también al recargar la pestaña.
+            const itineraryItems = candidate?.itinerary?.items;
+            const itemsCurrent = Array.isArray(itineraryItems)
+                ? itineraryItems.map((item) => ({
+                    ...item,
+                    experience: experiences.find((exp) => exp.id === item?.experience?.id),
+                }))
+                : [];
+            const validItinerary = itemsCurrent.length > 0 && itemsCurrent.every(
+                (item) => item.experience && (!allowed || allowed.has(item.experience.slug))
+            );
+            return {
+                ...initial,
+                selections: { ...initial.selections, ...candidate.selections },
+                selectedRouteSlug,
+                selectedExperiences,
+                itinerary: validItinerary && candidate.itinerary
+                    ? { ...candidate.itinerary, items: itemsCurrent as typeof candidate.itinerary.items }
+                    : null,
+                savedAt: validItinerary ? candidate.savedAt : null,
+            };
         } catch {
             return initial;
         }
