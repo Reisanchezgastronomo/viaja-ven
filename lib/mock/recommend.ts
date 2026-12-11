@@ -32,26 +32,20 @@ export function generateItinerary(
         // Una ruta jamás añade experiencias de otra categoría o itinerario.
         const allowed = new Set(route.experienceSlugs);
         selected = chosenCurrent.filter((item) => allowed.has(item.slug));
+    } else if (chosenCurrent.length > 0) {
+        // «+ Mi plan» es una decisión del visitante: respetar exactamente
+        // las experiencias elegidas, incluso si pertenecen a varias temáticas.
+        selected = chosenCurrent;
     } else {
-        // Exploración libre: los intereses son filtros reales, no meros puntos
-        // de puntuación que podrían dejar pasar otro tipo de experiencia.
+        // Sólo al no haber selección explícita se recomiendan experiencias
+        // mediante los intereses y el rango económico orientativo del demo.
         const eligible = experiences.filter((item) =>
             interests.includes(item.category) &&
             (!budget || budget === 'premium' ||
                 (budget === 'medio' ? item.priceTier !== 'premium' : item.priceTier === 'económico'))
         );
-
-        const eligibleIds = new Set(eligible.map((item) => item.id));
-        const explicit = chosenCurrent.filter((item) => eligibleIds.has(item.id));
-
-        // No sustituir selecciones explícitas por recomendaciones ajenas.
-        selected = explicit.length > 0 ? explicit : eligible;
-
-        // Sólo la recomendación automática se limita según el ritmo.
-        if (explicit.length === 0) {
-            const limit = pace === 'relajado' ? 3 : pace === 'intenso' ? 6 : 4;
-            selected = selected.slice(0, limit);
-        }
+        const limit = pace === 'relajado' ? 3 : pace === 'intenso' ? 6 : 4;
+        selected = eligible.slice(0, limit);
     }
 
     // 5. Assign time slots
