@@ -22,6 +22,7 @@ const initialState: PlanState = {
         pace: null,
     },
     selectedExperiences: [],
+    selectedRouteSlug: null,
     itinerary: null,
     savedAt: null,
 };
@@ -83,6 +84,16 @@ function planReducer(state: PlanState, action: PlanAction): PlanState {
                 itinerary: action.payload,
                 savedAt: new Date().toISOString(),
             };
+        case 'START_ROUTE': {
+            // Rutas son contextos de selección: nunca mezclar paradas de otra temática.
+            const allowed = new Set(action.payload.experienceSlugs);
+            const preserved = state.selectedExperiences.filter(e => allowed.has(e.slug));
+            return {
+                ...initialState,
+                selectedRouteSlug: action.payload.slug,
+                selectedExperiences: preserved,
+            };
+        }
         case 'CLEAR_PLAN':
             return initialState;
         default:
