@@ -1,74 +1,56 @@
 import { experiences } from './experiences';
-import type { PlanSelections, Itinerary, ItineraryItem, Experience, Category } from '@/lib/types';
+import { routes } from './routes';
+import type { PlanSelections, Itinerary, ItineraryItem, Experience } from '@/lib/types';
 
 /**
- * Deterministic recommendation engine.
- * Composes an itinerary based on planner selections.
+ * En VIAJA, elegir una ruta es una restricción de contenido, no una sugerencia.
+ * Se recalculan los perfiles desde el catálogo actual para no reutilizar fichas
+ * antiguas que el navegador guardó en versiones anteriores del demostrador.
  */
-export function generateItinerary(selections: PlanSelections, chosenExperiences: Experience[] = []): Itinerary {
-    const {
-        date,
-        timeOfDay,
-        groupSize,
-        interests,
-        budget,
-        pace,
-    } = selections;
+export function generateItinerary(
+    selections: PlanSelections,
+    chosenExperiences: Experience[] = [],
+    selectedRouteSlug: string | null = null,
+): Itinerary {
+    const { date, timeOfDay, groupSize, interests, budget, pace } = selections;
+    const route = routes.find((r) => r.slug === selectedRouteSlug);
 
-    // 1. Filter experiences by budget
-    const pool = experiences.filter((e) => {
-        if (!budget) return true;
-        if (budget === 'económico') return e.priceTier === 'económico';
-        if (budget === 'medio') return e.priceTier !== 'premium';
-        return true; // premium includes all
-    });
-
-    // 2. Score by interest match
-    const interestSet = new Set<string>(interests as string[]);
-    const scored = pool.map((e) => {
-        let score = 0;
-        if (interestSet.has(e.category)) score += 3;
-        // Broader match: tag-based
-        e.tags.forEach((tag) => {
-            const lower = tag.toLowerCase();
-            interests.forEach((interest) => {
-                if (lower.includes(interest.toLowerCase())) score += 1;
-            });
+    // Sustituir objetos antiguos por sus fichas vigentes y deduplicar.
+    const seenIds = new Set<string>();
+    const chosenCurrent = chosenExperiences
+        .map((item) => experiences.find((current) => current.id === item.id))
+        .filter((item): item is Experience => Boolean(item))
+        .filter((item) => {
+            if (seenIds.has(item.id)) return false;
+            seenIds.add(item.id);
+            return true;
         });
-        // Family bonus
-        if (interestSet.has('familiar' as Category) && e.idealFor.some((i) => i.toLowerCase().includes('familia'))) {
-            score += 2;
-        }
-        return { experience: e, score };
-    });
 
-    scored.sort((a, b) => b.score - a.score);
+    let selected: Experience[];
 
-    // 3. Determine how many items based on pace
-    let maxItems = 4;
-    if (pace === 'relajado') maxItems = 3;
-    if (pace === 'intenso') maxItems = 6;
+    if (route) {
+        // Una ruta jamás añade experiencias de otra categoría o itinerario.
+        const allowed = new Set(route.experienceSlugs);
+        selected = chosenCurrent.filter((item) => allowed.has(item.slug));
+    } else {
+        // Exploración libre: los intereses son filtros reales, no meros puntos
+        // de puntuación que podrían dejar pasar otro tipo de experiencia.
+        const eligible = experiences.filter((item) =>
+            interests.includes(item.category) &&
+            (!budget || budget === 'premium' ||
+                (budget === 'medio' ? item.priceTier !== 'premium' : item.priceTier === 'económico'))
+        );
 
-    // 4. Conservar las etapas seleccionadas expresamente en el explorador.
-    // Sólo usar la recomendación automática cuando no haya una selección previa.
-    const selected: Experience[] = chosenExperiences.length ? [...chosenExperiences] : [];
+        const eligibleIds = new Set(eligible.map((item) => item.id));
+        const explicit = chosenCurrent.filter((item) => eligibleIds.has(item.id));
 
-    for (const { experience } of chosenExperiences.length ? [] : scored) {
-        if (selected.length >= maxItems) break;
-        // Allow max 2 per category for variety
-        const catCount = selected.filter((s) => s.category === experience.category).length;
-        if (catCount < 2) {
-            selected.push(experience);
-        }
-    }
+        // No sustituir selecciones explícitas por recomendaciones ajenas.
+        selected = explicit.length > 0 ? explicit : eligible;
 
-    // Fallback: if not enough, add remaining
-    if (!chosenExperiences.length && selected.length < 3) {
-        for (const exp of experiences) {
-            if (selected.length >= maxItems) break;
-            if (!selected.find((s) => s.id === exp.id)) {
-                selected.push(exp);
-            }
+        // Sólo la recomendación automática se limita según el ritmo.
+        if (explicit.length === 0) {
+            const limit = pace === 'relajado' ? 3 : pace === 'intenso' ? 6 : 4;
+            selected = selected.slice(0, limit);
         }
     }
 
