@@ -31,15 +31,15 @@ export const metadata: Metadata = {
   alternates: { canonical: publicSiteUrl },
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
   openGraph: {
-    title: "VIAJA · La Colonia Tovar | Turismo gastronómico",
-    description: "Café + Bakery, cocina tradicional coloniera y experiencias con identidad. Descubre y organiza tu recorrido.",
+    title: "VIAJA | Turismo gastronómico · Venezuela Auténtica",
+    description: "Conectamos rutas, marcas y experiencias gastronómicas para descubrir territorios con identidad. Conoce VIAJA.",
     url: activeSiteUrl,
     siteName: "VIAJA · Venezuela Auténtica",
     images: [{
       url: shareImageUrl("colonia"),
       width: 1200,
       height: 630,
-      alt: "VIAJA · Turismo gastronómico en La Colonia Tovar, fotografía de strudel de manzana artesanal",
+      alt: "VIAJA · Turismo gastronómico y experiencias de Venezuela Auténtica",
       type: "image/png",
     }],
     locale: "es_VE",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "VIAJA · La Colonia Tovar | Turismo gastronómico",
-    description: "Café + Bakery, cocina tradicional y experiencias con identidad.",
+    description: "Experiencias, rutas e identidad gastronómica. Conoce VIAJA, de Venezuela Auténtica.",
     images: [shareImageUrl("colonia")],
   },
 };
