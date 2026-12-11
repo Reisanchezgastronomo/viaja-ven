@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Stepper from '@/components/ui/Stepper';
 import Toast from '@/components/ui/Toast';
@@ -13,7 +14,7 @@ import { routes } from '@/lib/mock/routes';
 import { experiences } from '@/lib/mock/experiences';
 import type { Category, TimeOfDay, PriceTier, Pace } from '@/lib/types';
 
-const stepLabels = ['Fecha y horario', 'Personas e intereses', 'Presupuesto y ritmo'];
+const stepLabels = ['Fecha y horario', 'Personas y experiencias', 'Presupuesto y ritmo'];
 
 const timeChips: { value: TimeOfDay; label: string; subLabel: string; icon: string }[] = [
     { value: 'mañana', label: '08:00 AM', subLabel: 'Mañana', icon: '🌅' },
@@ -135,7 +136,7 @@ export default function PlanPage() {
     const canProceedStep1 = selections.date && selections.timeOfDay;
     const canProceedStep2 = selections.groupSize > 0 && (selectedRoute
         ? state.selectedExperiences.some(e => selectedRoute.experienceSlugs.includes(e.slug))
-        : selections.interests.length > 0);
+        : state.selectedExperiences.length > 0 || selections.interests.length > 0);
     const canProceedStep3 = selections.budget && selections.pace;
 
     const today = new Date().getDate();
@@ -267,7 +268,9 @@ export default function PlanPage() {
                         <p className="text-sm text-text-muted mb-8">
                             {selectedRoute
                                 ? 'Elige las experiencias de esta ruta que quieres incluir en tu recorrido.'
-                                : 'Elige las preferencias de tu recorrido por La Colonia Tovar.'}
+                                : state.selectedExperiences.length > 0
+                                    ? 'Estas son las experiencias que seleccionaste. Completa los datos de tu grupo.'
+                                    : 'Elige las preferencias de tu recorrido por La Colonia Tovar.'}
                         </p>
 
                         {/* Group size */}
@@ -344,6 +347,27 @@ export default function PlanPage() {
                                 {state.selectedExperiences.filter(e => selectedRoute.experienceSlugs.includes(e.slug)).length === 0 && (
                                     <p className="mt-4 text-xs text-text-muted">Selecciona al menos una experiencia para continuar.</p>
                                 )}
+                            </div>
+                        ) : state.selectedExperiences.length > 0 ? (
+                            <div>
+                                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+                                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Tu selección</p>
+                                    <Link href="/explore" className="text-sm font-semibold text-primary-dark underline underline-offset-4">Volver a experiencias</Link>
+                                </div>
+                                <div className="space-y-3" role="group" aria-label="Experiencias seleccionadas para mi plan">
+                                    {state.selectedExperiences.map(exp => (
+                                        <div key={exp.id} className="flex items-center justify-between gap-4 border-b border-line py-3">
+                                            <span className="font-[family-name:var(--font-editorial)] text-xl leading-tight text-[#30231E]">{exp.title}</span>
+                                            <button
+                                                type="button"
+                                                onClick={() => dispatch({ type: 'REMOVE_EXPERIENCE', payload: exp.id })}
+                                                className="shrink-0 text-xs font-medium text-primary-dark underline underline-offset-4"
+                                                aria-label={`Quitar ${exp.title} del plan`}
+                                            >Quitar</button>
+                                        </div>
+                                    ))}
+                                </div>
+                                <p className="mt-4 text-sm text-[#6D6058]">Sólo aparecerán estas experiencias en tu itinerario.</p>
                             </div>
                         ) : (
                             <div>
