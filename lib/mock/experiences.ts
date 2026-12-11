@@ -3,7 +3,7 @@ import { Experience } from '@/lib/types';
 export const experiences: Experience[] = [
     {
         id: '1',
-        slug: 'la-casita-del-fondue',
+        slug: 'mesa-para-compartir',
         title: 'Mesa para compartir',
         category: 'comida típica',
         tags: ['Comida típica', 'Ideal para parejas', 'Ambiente acogedor'],
@@ -18,7 +18,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '2',
-        slug: 'cerveceria-benitz',
+        slug: 'cultura-cervecera-montana',
         title: 'Cultura cervecera de montaña',
         category: 'cerveza artesanal',
         tags: ['Cerveza artesanal', 'Tour guiado', 'Degustación'],
@@ -33,7 +33,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '3',
-        slug: 'restaurante-bergland',
+        slug: 'cocina-herencia-alemana',
         title: 'Cocina de herencia alemana',
         category: 'comida típica',
         tags: ['Comida alemana', 'Restaurante clásico', 'Familiar'],
@@ -48,7 +48,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '4',
-        slug: 'cafe-muhstall',
+        slug: 'cafe-de-montana',
         title: 'Café de montaña',
         category: 'café y postres',
         tags: ['Café de altura', 'Postres artesanales', 'Vista panorámica'],
@@ -63,7 +63,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '5',
-        slug: 'chocolates-moritz',
+        slug: 'chocolate-artesanal',
         title: 'Chocolate y elaboración artesanal',
         category: 'café y postres',
         tags: ['Chocolate artesanal', 'Taller', 'Degustación'],
@@ -78,7 +78,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '6',
-        slug: 'embutidos-tovarenses',
+        slug: 'charcuteria-coloniera',
         title: 'Charcutería de tradición coloniera',
         category: 'comida típica',
         tags: ['Embutidos artesanales', 'Tradición alemana', 'Degustación'],
@@ -93,7 +93,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '7',
-        slug: 'selva-negra-cake',
+        slug: 'selva-negra-tradicion',
         title: 'Selva Negra y tradición pastelera',
         category: 'café y postres',
         tags: ['Pastelería', 'Tradición alemana', 'Ambiente familiar'],
@@ -108,7 +108,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '8',
-        slug: 'fresas-con-crema',
+        slug: 'fresas-de-montana',
         title: 'Fresas y sabores de montaña',
         category: 'café y postres',
         tags: ['Fresas locales', 'Postre', 'Cultivo local'],
@@ -123,7 +123,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '9',
-        slug: 'cerveza-negra-artesanal',
+        slug: 'maridajes-de-malta',
         title: 'Maridajes de malta y cocina',
         category: 'cerveza artesanal',
         tags: ['Cerveza negra', 'Cata guiada', 'Maridaje'],
@@ -138,7 +138,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '10',
-        slug: 'pan-artesanal-aleman',
+        slug: 'panaderia-herencia-alemana',
         title: 'Panadería de herencia alemana',
         category: 'comida típica',
         tags: ['Taller', 'Pan artesanal', 'Tradición alemana'],
@@ -153,7 +153,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '11',
-        slug: 'mermeladas-de-montana',
+        slug: 'conservas-de-montana',
         title: 'Conservas de frutas de montaña',
         category: 'café y postres',
         tags: ['Artesanal', 'Frutas locales', 'Souvenir'],
@@ -168,7 +168,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '12',
-        slug: 'oktoberfest-platter',
+        slug: 'mesa-sabores-tradicionales',
         title: 'Mesa de sabores tradicionales',
         category: 'alemana',
         tags: ['Plato alemán', 'Cerveza', 'Tradición'],
@@ -183,7 +183,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '13',
-        slug: 'paseo-mirador',
+        slug: 'paisajes-y-miradores',
         title: 'Paisajes y miradores',
         category: 'paseos cortos',
         tags: ['Naturaleza', 'Vista panorámica', 'Caminata corta'],
@@ -213,7 +213,7 @@ export const experiences: Experience[] = [
     },
     {
         id: '15',
-        slug: 'mercado-tovarense',
+        slug: 'mercado-productos-locales',
         title: 'Mercado y productos locales',
         category: 'familiar',
         tags: ['Mercado local', 'Productos frescos', 'Familiar'],
@@ -243,8 +243,27 @@ export const experiences: Experience[] = [
     },
 ];
 
+const legacyExperienceSlugs: Record<string, string> = {
+    "la-casita-del-fondue": "mesa-para-compartir",
+    "cerveceria-benitz": "cultura-cervecera-montana",
+    "restaurante-bergland": "cocina-herencia-alemana",
+    "cafe-muhstall": "cafe-de-montana",
+    "chocolates-moritz": "chocolate-artesanal",
+    "embutidos-tovarenses": "charcuteria-coloniera",
+    "selva-negra-cake": "selva-negra-tradicion",
+    "fresas-con-crema": "fresas-de-montana",
+    "cerveza-negra-artesanal": "maridajes-de-malta",
+    "pan-artesanal-aleman": "panaderia-herencia-alemana",
+    "mermeladas-de-montana": "conservas-de-montana",
+    "oktoberfest-platter": "mesa-sabores-tradicionales",
+    "paseo-mirador": "paisajes-y-miradores",
+    "mercado-tovarense": "mercado-productos-locales"
+};
+
 export function getExperienceBySlug(slug: string): Experience | undefined {
-    return experiences.find((e) => e.slug === slug);
+    // Los enlaces antiguos siguen abriendo la nueva ficha sin perder la continuidad.
+    const canonicalSlug = legacyExperienceSlugs[slug] ?? slug;
+    return experiences.find((e) => e.slug === canonicalSlug);
 }
 
 export function getExperiencesByCategory(category: string): Experience[] {
