@@ -40,7 +40,7 @@ const paceOptions: { value: Pace; label: string; description: string; icon: stri
     { value: 'intenso', label: 'Intenso', description: 'Aprovecha cada momento del día.', icon: '⚡' },
 ];
 
-const CONFETTI_COLORS = ['#FF3366', '#D63B63', '#F9A8B8', '#FFD700', '#8B5CF6', '#10B981'];
+const CONFETTI_COLORS = ['#F3F0E9', '#720F22', '#A52E25'];
 
 function Confetti() {
     const [pieces, setPieces] = useState<{ id: number; x: number; color: string; delay: number; rotate: number }[]>([]);
@@ -116,13 +116,13 @@ export default function PlanPage() {
     };
 
     const handleGenerateItinerary = useCallback(() => {
-        const itinerary = generateItinerary(selections);
+        const itinerary = generateItinerary(selections, state.selectedExperiences);
         dispatch({ type: 'SET_ITINERARY', payload: itinerary });
         setShowResult(true);
         setShowConfetti(true);
         setShowToast(true);
         setTimeout(() => setShowConfetti(false), 2500);
-    }, [selections, dispatch]);
+    }, [selections, state.selectedExperiences, dispatch]);
 
     const canProceedStep1 = selections.date && selections.timeOfDay;
     const canProceedStep2 = selections.groupSize > 0 && selections.interests.length > 0;
@@ -152,8 +152,8 @@ export default function PlanPage() {
                             </svg>
                         </button>
                     )}
-                    <h1 className="font-heading font-semibold text-lg text-[#1D2939] flex-1 text-center">
-                        {showResult ? '🎉 Tu plan sugerido' : 'Planificador'}
+                    <h1 className="font-heading font-semibold text-lg text-[#30231E] flex-1 text-center">
+                        {showResult ? 'Tu plan sugerido' : 'Planificador'}
                     </h1>
                     <div className="w-10" />
                 </div>
@@ -165,7 +165,7 @@ export default function PlanPage() {
                 {/* ── Step 1: Date & Time ── */}
                 {step === 1 && !showResult && (
                     <div ref={stepContainerRef} key="step-1" className={`mt-8 ${slideClass}`}>
-                        <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#1D2939] mb-2">
+                        <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#30231E] mb-2">
                             ¿Cuándo planeas tu visita?
                         </h2>
                         <p className="text-sm text-text-muted mb-8">
@@ -173,8 +173,8 @@ export default function PlanPage() {
                         </p>
 
                         {/* Calendar */}
-                        <div className="bg-white border border-line rounded-2xl p-5 mb-6">
-                            <p className="font-medium text-sm text-[#1D2939] mb-4 capitalize">{monthName}</p>
+                        <div className="bg-white border border-line rounded-md p-5 mb-6">
+                            <p className="font-medium text-sm text-[#30231E] mb-4 capitalize">{monthName}</p>
                             <div className="grid grid-cols-7 gap-1 text-center text-xs text-text-muted mb-2">
                                 {['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'].map((d) => (
                                     <span key={d} className="py-1 font-medium">{d}</span>
@@ -195,7 +195,7 @@ export default function PlanPage() {
                                             key={day}
                                             onClick={() => !isPast && handleDateSelect(day)}
                                             disabled={isPast}
-                                            className={`aspect-square rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer relative ${isSelected
+                                            className={`aspect-square rounded-sm text-sm font-medium transition-all duration-200 cursor-pointer relative ${isSelected
                                                 ? 'bg-primary text-white shadow-md shadow-primary/25 scale-105'
                                                 : isPast
                                                     ? 'text-text-muted/40 cursor-not-allowed'
@@ -213,7 +213,7 @@ export default function PlanPage() {
 
                         {/* Time of day */}
                         <div>
-                            <p className="font-medium text-sm text-[#1D2939] mb-3">Hora de inicio</p>
+                            <p className="font-medium text-sm text-[#30231E] mb-3">Hora de inicio</p>
                             <div className="grid grid-cols-3 gap-3">
                                 {timeChips.map((t) => {
                                     const isSelected = selections.timeOfDay === t.value;
@@ -221,12 +221,12 @@ export default function PlanPage() {
                                         <button
                                             key={t.value}
                                             onClick={() => dispatch({ type: 'SET_TIME_OF_DAY', payload: t.value })}
-                                            className={`p-4 rounded-xl border text-center transition-all duration-200 cursor-pointer ${isSelected
+                                            className={`p-4 rounded-sm border text-center transition-all duration-200 cursor-pointer ${isSelected
                                                 ? 'border-primary bg-primary-soft/10 text-primary shadow-sm shadow-primary/10'
                                                 : 'border-line text-text-main hover:border-primary-soft'
                                                 }`}
                                         >
-                                            <p className="text-lg mb-1">{t.icon}</p>
+                                            <p className="text-lg mb-1"></p>
                                             <p className="font-medium text-sm">{t.label}</p>
                                             <p className="text-xs text-text-muted">{t.subLabel}</p>
                                         </button>
@@ -251,7 +251,7 @@ export default function PlanPage() {
                 {/* ── Step 2: People & Interests ── */}
                 {step === 2 && !showResult && (
                     <div key="step-2" className={`mt-8 ${slideClass}`}>
-                        <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#1D2939] mb-2">
+                        <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#30231E] mb-2">
                             Cuéntanos sobre tu grupo
                         </h2>
                         <p className="text-sm text-text-muted mb-8">
@@ -260,26 +260,26 @@ export default function PlanPage() {
 
                         {/* Group size */}
                         <div className="mb-8">
-                            <p className="font-medium text-sm text-[#1D2939] mb-3">¿Cuántas personas?</p>
+                            <p className="font-medium text-sm text-[#30231E] mb-3">¿Cuántas personas?</p>
                             <div className="flex items-center gap-5">
                                 <button
                                     onClick={() =>
                                         selections.groupSize > 1 &&
                                         dispatch({ type: 'SET_GROUP_SIZE', payload: selections.groupSize - 1 })
                                     }
-                                    className="w-12 h-12 rounded-xl border border-line flex items-center justify-center text-text-main hover:border-primary-soft hover:bg-primary-soft/5 transition cursor-pointer text-lg"
+                                    className="w-12 h-12 rounded-sm border border-line flex items-center justify-center text-text-main hover:border-primary-soft hover:bg-primary-soft/5 transition cursor-pointer text-lg"
                                     aria-label="Reducir personas"
                                 >
                                     −
                                 </button>
-                                <span className="font-heading font-bold text-3xl text-[#1D2939] w-12 text-center tabular-nums">
+                                <span className="font-heading font-bold text-3xl text-[#30231E] w-12 text-center tabular-nums">
                                     {selections.groupSize}
                                 </span>
                                 <button
                                     onClick={() =>
                                         dispatch({ type: 'SET_GROUP_SIZE', payload: selections.groupSize + 1 })
                                     }
-                                    className="w-12 h-12 rounded-xl border border-line flex items-center justify-center text-text-main hover:border-primary-soft hover:bg-primary-soft/5 transition cursor-pointer text-lg"
+                                    className="w-12 h-12 rounded-sm border border-line flex items-center justify-center text-text-main hover:border-primary-soft hover:bg-primary-soft/5 transition cursor-pointer text-lg"
                                     aria-label="Añadir personas"
                                 >
                                     +
@@ -289,7 +289,7 @@ export default function PlanPage() {
 
                         {/* Interests */}
                         <div>
-                            <p className="font-medium text-sm text-[#1D2939] mb-2">Intereses</p>
+                            <p className="font-medium text-sm text-[#30231E] mb-2">Intereses</p>
                             <p className="text-xs text-text-muted mb-4">Selecciona al menos uno para personalizar tu ruta.</p>
                             <div className="grid grid-cols-2 gap-3">
                                 {interestOptions.map((opt) => {
@@ -300,12 +300,12 @@ export default function PlanPage() {
                                             onClick={() =>
                                                 dispatch({ type: 'TOGGLE_INTEREST', payload: opt.value })
                                             }
-                                            className={`flex items-center gap-3 p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer ${isSelected
+                                            className={`flex items-center gap-3 p-4 rounded-sm border text-left transition-all duration-200 cursor-pointer ${isSelected
                                                 ? 'border-primary bg-primary-soft/10 shadow-sm shadow-primary/10'
                                                 : 'border-line hover:border-primary-soft'
                                                 }`}
                                         >
-                                            <span className="text-xl">{opt.icon}</span>
+                                            <span className="text-xl"></span>
                                             <span className={`text-sm font-medium ${isSelected ? 'text-primary' : 'text-text-main'}`}>
                                                 {opt.label}
                                             </span>
@@ -338,7 +338,7 @@ export default function PlanPage() {
                 {/* ── Step 3: Budget & Pace ── */}
                 {step === 3 && !showResult && (
                     <div key="step-3" className={`mt-8 ${slideClass}`}>
-                        <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#1D2939] mb-2">
+                        <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#30231E] mb-2">
                             Define el ritmo de tu día
                         </h2>
                         <p className="text-sm text-text-muted mb-8">
@@ -347,7 +347,7 @@ export default function PlanPage() {
 
                         {/* Budget */}
                         <div className="mb-8">
-                            <p className="font-medium text-sm text-[#1D2939] mb-3">
+                            <p className="font-medium text-sm text-[#30231E] mb-3">
                                 Presupuesto por persona
                             </p>
                             <div className="grid grid-cols-3 gap-3">
@@ -359,7 +359,7 @@ export default function PlanPage() {
                                             onClick={() =>
                                                 dispatch({ type: 'SET_BUDGET', payload: opt.value })
                                             }
-                                            className={`p-4 rounded-xl border text-center transition-all duration-200 cursor-pointer ${isSelected
+                                            className={`p-4 rounded-sm border text-center transition-all duration-200 cursor-pointer ${isSelected
                                                 ? 'border-primary bg-primary-soft/10 shadow-sm shadow-primary/10'
                                                 : 'border-line hover:border-primary-soft'
                                                 }`}
@@ -379,7 +379,7 @@ export default function PlanPage() {
 
                         {/* Pace */}
                         <div>
-                            <p className="font-medium text-sm text-[#1D2939] mb-3">Ritmo</p>
+                            <p className="font-medium text-sm text-[#30231E] mb-3">Ritmo</p>
                             <div className="space-y-3">
                                 {paceOptions.map((opt) => {
                                     const isSelected = selections.pace === opt.value;
@@ -389,7 +389,7 @@ export default function PlanPage() {
                                             onClick={() =>
                                                 dispatch({ type: 'SET_PACE', payload: opt.value })
                                             }
-                                            className={`w-full flex items-center gap-4 p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer ${isSelected
+                                            className={`w-full flex items-center gap-4 p-4 rounded-sm border text-left transition-all duration-200 cursor-pointer ${isSelected
                                                 ? 'border-primary bg-primary-soft/10 shadow-sm shadow-primary/10'
                                                 : 'border-line hover:border-primary-soft'
                                                 }`}
@@ -420,9 +420,9 @@ export default function PlanPage() {
                             <Button
                                 onClick={handleGenerateItinerary}
                                 disabled={!canProceedStep3}
-                                className="flex-1 btn-glow"
+                                className="flex-1 "
                             >
-                                Generar itinerario ✨
+                                Generar mi itinerario
                             </Button>
                         </div>
                     </div>
@@ -455,7 +455,7 @@ export default function PlanPage() {
                         </p>
 
                         <div className="space-y-3 pb-24">
-                            <Button onClick={() => setShowModal(true)} fullWidth size="lg" className="btn-glow">
+                            <Button onClick={() => setShowModal(true)} fullWidth size="lg" className="">
                                 Solicitar confirmación
                             </Button>
                             <Button
@@ -492,7 +492,7 @@ export default function PlanPage() {
             />
 
             <Toast
-                message="🎉 Plan guardado correctamente"
+                message="Plan guardado correctamente"
                 isVisible={showToast}
                 onDismiss={() => setShowToast(false)}
             />
