@@ -18,13 +18,13 @@ export const routes: RoutePreset[] = [
         id: 'r2',
         slug: 'comida-tipica',
         title: 'Cocina tradicional coloniera',
-        description: 'Charcutería, cocina de herencia alemana y sabores locales: una identidad que también se descubre en la mesa.',
+        description: 'Tradición de mesa, charcutería artesanal y cultura cervecera alemana: los oficios y sabores de La Colonia.',
         imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gegrillter%20Schweinehaxen%20Becherbr%C3%A4u%20Bayreuth.jpg',
         experienceSlugs: [
             'cocina-herencia-alemana',
             'charcuteria-coloniera',
             'mesa-sabores-tradicionales',
-            'bratwurst-tradicional',
+            'cultura-cervecera-montana',
         ],
     },
     {
