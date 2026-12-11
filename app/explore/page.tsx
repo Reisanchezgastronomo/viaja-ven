@@ -1,19 +1,41 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import ExperienceCard from '@/components/ExperienceCard';
 import FiltersBar from '@/components/FiltersBar';
 import { useScrollReveal } from '@/lib/useScrollReveal';
 import { experiences } from '@/lib/mock/experiences';
+import { routes } from '@/lib/mock/routes';
+import { usePlan } from '@/lib/plan-context';
 
 export default function ExplorePage() {
     const [activeCategory, setActiveCategory] = useState('all');
+    const [routeSlug, setRouteSlug] = useState<string | null>(null);
+    const router = useRouter();
+    const { dispatch } = usePlan();
     const gridRef = useScrollReveal<HTMLDivElement>({ staggerChildren: true, staggerDelay: 60 });
 
-    const filtered =
-        activeCategory === 'all'
+    useEffect(() => {
+        // RouteCard ya utilizaba ?route=; conservar su contrato y recuperar el contexto.
+        setRouteSlug(new URLSearchParams(window.location.search).get('route'));
+    }, []);
+
+    const selectedRoute = routes.find((r) => r.slug === routeSlug);
+    const filtered = selectedRoute
+        ? selectedRoute.experienceSlugs.map((slug) => experiences.find((e) => e.slug === slug)).filter((e): e is (typeof experiences)[number] => Boolean(e))
+        : activeCategory === 'all'
             ? experiences
             : experiences.filter((e) => e.category === activeCategory);
+
+    const planificarRuta = () => {
+        if (!selectedRoute) return;
+        // La elección del visitante inicia un plan nuevo; no mezcla nodos ni rutas anteriores.
+        dispatch({ type: 'CLEAR_PLAN' });
+        filtered.forEach((exp) => dispatch({ type: 'ADD_EXPERIENCE', payload: exp }));
+        router.push('/plan');
+    };
 
     return (
         <div className="page-enter">
@@ -21,30 +43,37 @@ export default function ExplorePage() {
             <div className="bg-surface border-b border-line">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
                     <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">
-                        Descubre
+                        {selectedRoute ? 'VIAJA con La Colonia Tovar' : 'Descubre'}
                     </p>
                     <h1 className="font-heading font-bold text-2xl sm:text-4xl text-[#1D2939] mb-2">
-                        Explora experiencias
+                        {selectedRoute ? selectedRoute.title : 'Explora experiencias'}
                     </h1>
                     <p className="text-sm text-text-muted max-w-md">
-                        Elige restaurantes, cafés y actividades según tu plan, no al revés.
+                        {selectedRoute ? selectedRoute.description : 'Elige restaurantes, cafés y actividades según tu plan, no al revés.'}
                     </p>
                 </div>
 
-                {/* Filters */}
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-5">
-                    <FiltersBar
-                        activeCategory={activeCategory}
-                        onCategoryChange={setActiveCategory}
-                    />
-                </div>
+                {/* La ruta seleccionada mantiene sus paradas; los filtros siguen disponibles en exploración libre. */}
+                {selectedRoute ? (
+                    <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 pb-7 sm:px-6">
+                        <span className="text-sm text-text-muted">{filtered.length} etapas en la ruta de muestra</span>
+                        <button onClick={planificarRuta} className="inline-flex min-h-11 items-center bg-primary-dark px-5 text-sm font-semibold text-white transition hover:bg-primary">
+                            Planificar esta ruta ↗
+                        </button>
+                        <Link href="/explore" className="text-sm font-medium text-primary underline underline-offset-4">Explorar todas las experiencias</Link>
+                    </div>
+                ) : (
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-5">
+                        <FiltersBar activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
+                    </div>
+                )}
             </div>
 
             {/* Grid */}
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
                 {filtered.length > 0 ? (
                     <div
-                        key={activeCategory}
+                        key={selectedRoute?.slug || activeCategory}
                         ref={gridRef}
                         className="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"
                     >
