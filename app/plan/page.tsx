@@ -153,7 +153,7 @@ export default function PlanPage() {
                         </button>
                     )}
                     <h1 className="font-heading font-semibold text-lg text-[#30231E] flex-1 text-center">
-                        {showResult ? 'Tu plan sugerido' : 'Planificador'}
+                        {showResult ? 'Tu plan sugerido' : 'Planificador · La Colonia Tovar'}
                     </h1>
                     <div className="w-10" />
                 </div>
@@ -255,7 +255,7 @@ export default function PlanPage() {
                             Cuéntanos sobre tu grupo
                         </h2>
                         <p className="text-sm text-text-muted mb-8">
-                            Personaliza tu experiencia según quiénes la disfrutarán.
+                            Elige las preferencias de tu recorrido por La Colonia Tovar.
                         </p>
 
                         {/* Group size */}
