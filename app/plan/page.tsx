@@ -317,7 +317,7 @@ export default function PlanPage() {
                                         {state.selectedExperiences.filter(e => selectedRoute.experienceSlugs.includes(e.slug)).length} elegidas
                                     </span>
                                 </div>
-                                <div className="grid gap-4 md:grid-cols-2" role="group" aria-label={`Alternativas de ${selectedRoute.title}`}>
+                                <div className="grid gap-4" role="group" aria-label={`Alternativas de ${selectedRoute.title}`}>
                                     {routeAlternatives.map(exp => {
                                         const checked = state.selectedExperiences.some(e => e.id === exp.id);
                                         return (
@@ -333,12 +333,12 @@ export default function PlanPage() {
                                                     ? 'border-primary-dark bg-[#F3F0E9]'
                                                     : 'border-line bg-[#FFFCF8] hover:border-primary-soft'}`}
                                             >
-                                                <div className="relative w-28 shrink-0 overflow-hidden bg-[#DED6CD] sm:w-32">
+                                                <div className="relative w-28 shrink-0 overflow-hidden bg-[#DED6CD] sm:w-40">
                                                     <Image
                                                         src={exp.imageUrl}
                                                         alt={exp.title}
                                                         fill
-                                                        sizes="(max-width: 639px) 112px, 128px"
+                                                        sizes="(max-width: 639px) 112px, 160px"
                                                         className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none"
                                                     />
                                                 </div>
@@ -372,15 +372,15 @@ export default function PlanPage() {
                                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Tu selección</p>
                                     <Link href="/explore" className="text-sm font-semibold text-primary-dark underline underline-offset-4">Volver a experiencias</Link>
                                 </div>
-                                <div className="grid gap-4 md:grid-cols-2" role="group" aria-label="Experiencias seleccionadas para mi plan">
+                                <div className="grid gap-4" role="group" aria-label="Experiencias seleccionadas para mi plan">
                                     {state.selectedExperiences.map(exp => (
                                         <div key={exp.id} className="flex min-w-0 items-stretch overflow-hidden border border-line bg-[#FFFCF8]">
-                                            <div className="relative w-28 shrink-0 bg-[#DED6CD] sm:w-32">
+                                            <div className="relative w-28 shrink-0 bg-[#DED6CD] sm:w-40">
                                                 <Image
                                                     src={exp.imageUrl}
                                                     alt={exp.title}
                                                     fill
-                                                    sizes="(max-width: 639px) 112px, 128px"
+                                                    sizes="(max-width: 639px) 112px, 160px"
                                                     className="object-cover"
                                                 />
                                             </div>
