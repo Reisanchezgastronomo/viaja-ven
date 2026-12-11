@@ -24,9 +24,9 @@ const playfair = Playfair_Display({
 // Dominio público de la plataforma. Debe coincidir con la URL que se comparte.
 const siteUrl = "https://viaja-ven-rei-sanchez.vercel.app";
 const shareImage = siteUrl + "/api/og?v=3";
-const pageTitle = "VIAJA | Venezuela Auténtica · Demostrador gastronómico";
+const pageTitle = "VIAJA | Venezuela Auténtica · Rutas y experiencias";
 const shareDescription =
-  "Explora el potencial de rutas y experiencias gastronómicas organizadas en Colonia Tovar. Demostrador ilustrativo de Rei Sánchez | Dirección Ejecutiva, sin reservas ni pagos.";
+  "Descubre rutas, sabores y experiencias gastronómicas de La Colonia Tovar y la Costa Aragüeña. Explora y organiza tu próxima experiencia con VIAJA.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Venezuela Auténtica | VIAJA",
     description:
-      "Del valor de un territorio a experiencias gastronómicas organizadas. VIAJA: demostrador de Colonia Tovar, sin reservas ni pagos.",
+      "Rutas, gastronomía y destinos con identidad. Conoce La Colonia Tovar y descubre la Costa Aragüeña con VIAJA.",
     url: siteUrl,
     siteName: "Venezuela Auténtica",
     images: [
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Venezuela Auténtica | VIAJA",
     description:
-      "Rutas y experiencias gastronómicas organizadas. Demostrador de Colonia Tovar, sin reservas ni pagos.",
+      "Explora La Colonia Tovar y Costa Aragüeña con VIAJA: rutas, experiencias y planificación gastronómica.",
     images: [shareImage],
   },
 };
