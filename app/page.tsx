@@ -81,9 +81,9 @@ export default function HomePage() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
-              {routes.map((route) => (
+              {routes.map((route, index) => (
                 <div key={route.id} className="reveal-child">
-                  <RouteCard route={route} />
+                  <RouteCard route={route} index={index} />
                 </div>
               ))}
             </div>
