@@ -37,6 +37,14 @@ assert.match(experienceSource, /Sauerteig/);
 assert.match(experienceSource, /fermentaciones prolongadas/);
 assert.doesNotMatch(experienceSource, /\brating:|\breviewCount:|\bpricePerPerson:/, 'No publicar puntuaciones ni tarifas simuladas.');
 assert.match(plannerSource, /routeAlternatives\.map/);
+assert.match(plannerSource, /import Image from 'next\/image'/, 'El paso 2 debe emplear la fotografía de cada experiencia.');
+assert.equal((plannerSource.match(/src=\{exp\.imageUrl\}/g) || []).length, 2,
+  'Fotos tanto en selección por ruta como en selección libre.');
+assert.match(plannerSource, /alt=\{exp\.title\}/, 'Cada fotografía debe identificar su experiencia.');
+assert.match(plannerSource, /aria-pressed=\{checked\}/, 'La selección de cada tarjeta debe mostrarse y ser accesible.');
+assert.match(plannerSource, /routeAlternatives\.map\(exp =>/, 'Las tres rutas comparten un único componente visual.');
+assert.match(plannerSource, /className="grid gap-4" role="group" aria-label=\{`Alternativas de/, 'Presentación editorial uniforme.');
+
 assert.match(plannerSource, /selectedRoute\.experienceSlugs\.includes/);
 assert.match(plannerSource, /REMOVE_EXPERIENCE/);
 assert.match(exploreSource, /START_ROUTE/);
@@ -109,9 +117,22 @@ assert.equal(unwanted.items.length, 0, 'Si no eligió una alternativa Café + Ba
 for (const route of currentRoutes) {
   const allowed = new Set(route.experienceSlugs);
   const chosen = route.experienceSlugs.map(slug => currentExperiences.find(e => e.slug === slug));
+  assert.equal(chosen.length, 4);
+  for (const exp of chosen) {
+    assert.ok(exp && exp.imageUrl && exp.title && exp.shortDescription,
+      'Cada alternativa en ' + route.title + ' debe tener fotografía, título y descripción.');
+  }
   const output = generateItinerary(selections, [...chosen, byId('3'), byId('12')], route.slug);
   assert.equal(output.items.length, 4, 'La ruta preserva sus cuatro alternativas y deduplica.');
   assert.ok(output.items.every(i => allowed.has(i.experience.slug)), 'El itinerario no mezcla rutas.');
+  // Misma fuente editorial del explorador al paso 2 y al itinerario final.
+  for (const item of output.items) {
+    const source = chosen.find(e => e.id === item.experience.id);
+    assert.equal(item.experience.imageUrl, source.imageUrl,
+      'Fotografía inalterada en todo el recorrido: ' + route.title);
+    assert.equal(item.experience.title, source.title,
+      'Título inalterado en todo el recorrido: ' + route.title);
+  }
 }
 
 // Selección libre de categorías mixtas: la elección explícita prevalece.
