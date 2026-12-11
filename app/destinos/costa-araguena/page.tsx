@@ -8,9 +8,30 @@ export const metadata: Metadata = {
 };
 
 const visiones = [
-  { numero: '01', titulo: 'Cacao, origen y oficio', texto: 'El origen, los saberes y las expresiones culturales vinculadas al cacao de la costa.' },
-  { numero: '02', titulo: 'Cocina del litoral', texto: 'Productos, preparaciones y oficios que expresan la identidad del litoral aragüeño.' },
-  { numero: '03', titulo: 'Encuentro montaña y mar', texto: 'Una mirada regional que enlaza identidades distintas sin uniformar sus experiencias.' },
+  {
+    numero: '01',
+    titulo: 'Cacao, origen y oficio',
+    texto: 'El origen, los saberes y las expresiones culturales vinculadas al cacao de la costa.',
+    imagen: 'https://upload.wikimedia.org/wikipedia/commons/d/d6/Cacao_en_la_hacienda_de_Cacao_de_Chuao.jpg',
+    alt: 'Mazorca madura de cacao rojo en el árbol de una hacienda de Chuao, estado Aragua',
+    pie: 'Cacao de Chuao · Aragua',
+  },
+  {
+    numero: '02',
+    titulo: 'Cocina del litoral',
+    texto: 'Productos, preparaciones y oficios que expresan la identidad del litoral aragüeño.',
+    imagen: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Plato_de_pescado_frito_con_arepa.jpg',
+    alt: 'Plato de pescado frito con arepa, limón y vegetales, referencia gastronómica costera venezolana',
+    pie: 'Cocina costera venezolana · Imagen referencial',
+  },
+  {
+    numero: '03',
+    titulo: 'Encuentro montaña y mar',
+    texto: 'Una mirada regional que enlaza identidades distintas sin uniformar sus experiencias.',
+    imagen: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Bah%C3%ADa_de_Cata%2C_Costas_de_Aragua.jpg',
+    alt: 'Montañas verdes de la costa de Aragua rodeando las aguas de Bahía de Cata',
+    pie: 'Bahía de Cata · Montaña y mar',
+  },
 ];
 
 export default function CostaAraguenaPage() {
@@ -34,15 +55,15 @@ export default function CostaAraguenaPage() {
           </div>
           <div className="relative min-h-[360px] overflow-hidden bg-[#B2C4C2] sm:min-h-[480px] lg:min-h-[660px]">
             <Image
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Bah%C3%ADa_de_Cata%2C_Costas_de_Aragua.jpg/1920px-Bah%C3%ADa_de_Cata%2C_Costas_de_Aragua.jpg"
-              alt="Vista panorámica de Bahía de Cata en la costa de Aragua"
+              src="https://upload.wikimedia.org/wikipedia/commons/0/02/Cacao_Chuao_1.jpg"
+              alt="Granos de cacao secándose al sol en la plaza tradicional de Chuao, estado Aragua, Venezuela"
               fill
               unoptimized
               priority
               sizes="(max-width: 1023px) 100vw, 55vw"
               className="object-cover"
             />
-            <div className="absolute bottom-0 inset-x-0 bg-[#251A13]/55 px-5 py-3 text-xs text-white">Bahía de Cata · Aragua</div>
+            <div className="absolute bottom-0 inset-x-0 bg-[#251A13]/55 px-5 py-3 text-xs text-white">Cacao de Chuao · Costa Aragüeña</div>
           </div>
         </div>
       </section>
@@ -64,10 +85,22 @@ export default function CostaAraguenaPage() {
         </p>
         <div className="mt-14 grid gap-9 border-t border-line pt-10 md:grid-cols-3">
           {visiones.map((v) => (
-            <article key={v.numero} className="space-y-4">
+            <article key={v.numero} className="flex min-w-0 flex-col border-b border-line pb-7">
+              <figure className="mb-7">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#DDD4C8]">
+                  <Image
+                    src={v.imagen}
+                    alt={v.alt}
+                    fill
+                    sizes="(max-width: 767px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 text-[11px] tracking-[0.03em] text-[#6D6058]">{v.pie}</figcaption>
+              </figure>
               <span className="text-xs font-semibold tracking-[0.16em] text-primary">{v.numero}</span>
-              <h3 className="font-[family-name:var(--font-editorial)] text-3xl font-normal text-[#30231E]">{v.titulo}</h3>
-              <p className="max-w-sm text-sm leading-relaxed text-text-muted">{v.texto}</p>
+              <h3 className="mt-4 font-[family-name:var(--font-editorial)] text-[clamp(1.8rem,2.6vw,2.4rem)] font-normal leading-[1.14] text-[#30231E]">{v.titulo}</h3>
+              <p className="mt-4 max-w-sm text-sm leading-[1.8] text-text-muted">{v.texto}</p>
             </article>
           ))}
         </div>
@@ -78,6 +111,18 @@ export default function CostaAraguenaPage() {
           <span className="max-w-sm text-xs leading-relaxed text-text-muted">
             La Costa desarrolla aquí sus líneas de experiencia; La Colonia Tovar dispone del planificador interactivo.
           </span>
+        </div>
+        <div className="mt-10 border-t border-line pt-6 text-[11px] leading-[1.85] text-text-muted" aria-label="Créditos de fotografías de Costa Aragüeña">
+          Fotografías y licencias:
+          {' '}<a className="underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Cacao_Chuao_1.jpg" target="_blank" rel="noopener noreferrer">Bucare2011, cacao de Chuao</a>
+          {' '}(<a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>);
+          {' '}<a className="underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Cacao_en_la_hacienda_de_Cacao_de_Chuao.jpg" target="_blank" rel="noopener noreferrer">Isamarvda, cacao en hacienda</a>
+          {' '}(<a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>);
+          {' '}<a className="underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Plato_de_pescado_frito_con_arepa.jpg" target="_blank" rel="noopener noreferrer">Wilfredor, cocina venezolana</a>
+          {' '}(<a className="underline underline-offset-2" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>; fotografía tomada en Isla Margarita, usada como referencia del producto, no de un establecimiento de Aragua);
+          {' '}<a className="underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Bah%C3%ADa_de_Cata,_Costas_de_Aragua.jpg" target="_blank" rel="noopener noreferrer">Carlos E. Pérez S. L., Bahía de Cata</a>
+          {' '}(<a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).
+          Ajustes de encuadre para esta presentación editorial.
         </div>
       </section>
     </div>
