@@ -22,7 +22,7 @@ const timeChips: { value: TimeOfDay; label: string; subLabel: string; icon: stri
 ];
 
 const interestOptions: { value: Category; label: string; icon: string }[] = [
-    { value: 'café y postres', label: 'Café y postres', icon: '☕' },
+    { value: 'café y postres', label: 'Café + Bakery', icon: '☕' },
     { value: 'comida típica', label: 'Comida típica', icon: '🍽️' },
     { value: 'cerveza artesanal', label: 'Cerveza artesanal', icon: '🍺' },
     { value: 'paseos cortos', label: 'Paseos cortos', icon: '🚶' },
