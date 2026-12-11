@@ -19,12 +19,12 @@ export default function Header() {
     const currentNavItems = isCostaConcept
         ? [
             { label: 'VIAJA', href: '/' },
+            { label: 'Rutas de la Costa', href: '/destinos/costa-araguena#explorar' },
             { label: 'La Colonia Tovar', href: '/#rutas' },
-            { label: 'Costa Aragüeña', href: '/destinos/costa-araguena' },
           ]
         : navItems;
-    const headerCtaHref = isCostaConcept ? '/#rutas' : '/plan';
-    const headerCtaLabel = isCostaConcept ? 'Rutas de La Colonia' : 'Crear mi plan';
+    const headerCtaHref = isCostaConcept ? '/destinos/costa-araguena#explorar' : '/plan';
+    const headerCtaLabel = isCostaConcept ? 'Explorar la Costa' : 'Crear mi plan';
 
     useEffect(() => {
         const handleScroll = () => {
