@@ -133,7 +133,8 @@ export function PlanProvider({ children }: { children: ReactNode }) {
             const selectedExperiences = Array.isArray(candidate?.selectedExperiences)
                 ? candidate.selectedExperiences
                     .map((exp) => experiences.find((current) => current.id === exp?.id))
-                    .filter((exp): exp is Experience => Boolean(exp) && (!allowed || allowed.has(exp.slug)))
+                    .filter((exp): exp is Experience => Boolean(exp))
+                    .filter((exp) => !allowed || allowed.has(exp.slug))
                 : [];
             // Revalidar fichas y etapas también al recargar la pestaña.
             const itineraryItems = candidate?.itinerary?.items;
