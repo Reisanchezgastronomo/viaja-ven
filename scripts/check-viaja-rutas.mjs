@@ -228,3 +228,45 @@ assert.deepEqual(routeResult.items.map(i => i.experience.id), ['4','10'], 'Ruta 
 assert.equal(routeResult.items[0].time, '08:00', 'Se mantiene el horario seleccionado.');
 
 process.stdout.write('VIAJA · Flujo real del estado + Mi plan → Continuar → Quitar → Generar, libre y ruta: OK\n');
+
+
+// Auditoría final de funciones visibles en un demostrador comercial.
+const calendar = loadTypeScript('lib/calendar.ts');
+const december = { year: 2026, month: 11 };
+assert.deepEqual(calendar.shiftCalendarMonth(december, 1), {year: 2027, month: 0},
+  'El calendario avanza de diciembre a enero del siguiente año.');
+assert.deepEqual(calendar.shiftCalendarMonth({year: 2027, month: 0}, -1), december,
+  'El calendario retrocede de enero a diciembre.');
+const referenceDay = new Date(2026, 11, 11, 13, 30, 0);
+assert.ok(calendar.isPreviousMonthDisabled(december, referenceDay),
+  'No se debe retroceder antes del mes presente.');
+assert.ok(!calendar.isPreviousMonthDisabled({year: 2027, month: 0}, referenceDay),
+  'Sí se puede retroceder desde un mes futuro.');
+assert.ok(calendar.isCalendarDateInPast(2026, 11, 10, referenceDay),
+  'Días anteriores quedan deshabilitados.');
+assert.ok(!calendar.isCalendarDateInPast(2026, 11, 12, referenceDay),
+  'El día siguiente sí está disponible.');
+assert.ok(!calendar.isCalendarDateInPast(2027, 0, 10, referenceDay),
+  'Se pueden elegir fechas en 2027.');
+assert.match(plannerSource, /setSelectedMonth\(current => shiftCalendarMonth\(current, 1\)\)/,
+  'El botón de mes siguiente debe activar la navegación.');
+assert.match(plannerSource, /isCalendarDateInPast\(selectedMonth.year, selectedMonth.month, day, todayDate\)/,
+  'Bloqueo de fecha comparando mes y año, no sólo el día.');
+
+const itineraryPageSource = read('app/itinerary/[id]/page.tsx');
+assert.match(itineraryPageSource, /const shareItinerary = async/,
+  'Compartir tiene un mecanismo de salida.');
+assert.match(itineraryPageSource, /navigator\.share\(/,
+  'Se conserva compartir nativo.');
+assert.match(itineraryPageSource, /navigator\.clipboard\.writeText\(summary\)/,
+  'Existe alternativa para copiar el resumen.');
+assert.doesNotMatch(itineraryPageSource, /url: window\.location\.href/,
+  'No enviar URLs que dependen de datos locales de otro navegador.');
+assert.doesNotMatch(itineraryPageSource, /onSwap=/,
+  'No presentar botones para acciones inoperantes.');
+assert.doesNotMatch(itineraryPageSource, /onViewLocation=/,
+  'No prometer una ubicación real en perfiles que son conceptuales.');
+assert.match(itineraryPageSource, /href="\/plan"/,
+  'El usuario puede volver a editar su plan.');
+
+process.stdout.write('VIAJA · Regresión de cierre: calendario futuro, compartir y acciones reales: OK\n');
