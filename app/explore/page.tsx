@@ -40,15 +40,15 @@ export default function ExplorePage() {
     return (
         <div className="page-enter">
             {/* Header */}
-            <div className="bg-surface border-b border-line">
+            <div className="bg-[#F3F0E9] border-b border-line">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
-                    <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-2">
+                    <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">
                         {selectedRoute ? 'VIAJA con La Colonia Tovar' : 'Descubre'}
                     </p>
-                    <h1 className="font-heading font-bold text-2xl sm:text-4xl text-[#1D2939] mb-2">
+                    <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">
                         {selectedRoute ? selectedRoute.title : 'Explora experiencias'}
                     </h1>
-                    <p className="text-sm text-text-muted max-w-md">
+                    <p className="text-base text-text-main max-w-2xl leading-relaxed">
                         {selectedRoute ? selectedRoute.description : 'Elige restaurantes, cafés y actividades según tu plan, no al revés.'}
                     </p>
                 </div>
