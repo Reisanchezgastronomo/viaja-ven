@@ -45,7 +45,8 @@ export default function Footer() {
                             {isCostaConcept ? (
                                 <>
                                     <li><Link href="/" className="text-sm text-text-muted hover:text-primary-dark">VIAJA · Inicio</Link></li>
-                                    <li><Link href="/#rutas" className="text-sm text-text-muted hover:text-primary-dark">Rutas de La Colonia Tovar</Link></li>
+                                    <li><Link href="/destinos/costa-araguena#explorar" className="text-sm text-text-muted hover:text-primary-dark">Experiencias de la Costa</Link></li>
+                                    <li><Link href="/#rutas" className="text-sm text-text-muted hover:text-primary-dark">La Colonia Tovar</Link></li>
                                 </>
                             ) : (
                                 <>
