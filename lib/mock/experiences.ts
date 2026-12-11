@@ -19,7 +19,7 @@ export const experiences: Experience[] = [
     {
         id: '2',
         slug: 'cultura-cervecera-montana',
-        title: 'Cultura cervecera de montaña',
+        title: 'Cerveza artesanal de tradición alemana',
         category: 'cerveza artesanal',
         tags: ['Cerveza artesanal', 'Tour guiado', 'Degustación'],
         durationMinutes: 120,
@@ -27,7 +27,7 @@ export const experiences: Experience[] = [
         priceTier: 'medio',
         imageUrl: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=600&h=400&fit=crop',
         description: 'La tradición cervecera como oficio y expresión cultural: procesos, ingredientes y formas de acompañar la cocina local.',
-        shortDescription: 'Una mirada a la tradición cervecera y su relación con la gastronomía.',
+        shortDescription: 'Oficio cervecero, estilos de cerveza y maridajes de tradición alemana.',
         includes: ['Cultura cervecera', 'Oficios', 'Maridaje'],
         idealFor: ['Amigos', 'Parejas'],
     },
