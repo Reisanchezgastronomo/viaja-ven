@@ -49,7 +49,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <p className="absolute bottom-5 right-6 max-w-[65%] text-right text-[10px] text-white/85">Fotografía: Dal89 · Wikimedia Commons, CC BY-SA · La Colonia Tovar</p>
+          <p className="absolute bottom-5 right-6 max-w-[65%] text-right text-[10px] text-white/85">Fotografía: Dal89 · Wikimedia Commons, dominio público · La Colonia Tovar</p>
         </section>
 
         {/* Selección de nodo sin duplicar plataforma, menú ni planificador */}
