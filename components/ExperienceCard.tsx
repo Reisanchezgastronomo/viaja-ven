@@ -22,6 +22,7 @@ export default function ExperienceCard({ experience, showAddToPlan = true }: Exp
           <Image
             src={experience.imageUrl}
             alt={experience.title}
+            quality={85}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none"
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"

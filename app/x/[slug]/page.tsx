@@ -61,6 +61,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
           <Image
             src={experience.imageUrl}
             alt={experience.title}
+            quality={85}
             fill
             priority
             sizes="(max-width: 1023px) 100vw, 53vw"

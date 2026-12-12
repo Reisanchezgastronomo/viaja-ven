@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/venezuela-en-una-taza", destination: "/cuadernos/taza/index.html" }];
   },
   images: {
+    qualities: [75, 85],
     remotePatterns: [
       {
         protocol: 'https',

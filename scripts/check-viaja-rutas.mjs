@@ -11,8 +11,27 @@ const pictureSource = read('lib/mock/experiences.ts');
 const timelineSource = read('components/ItineraryTimeline.tsx');
 const itineraryPageSource = read('app/itinerary/[id]/page.tsx');
 const detailPageSource = read('app/x/[slug]/page.tsx');
-assert.equal((pictureSource.match(/imageCredit: \{/g) || []).length, 9,
-  'Las nueve sustituciones deben contener atribución de autor y licencia.');
+assert.equal((pictureSource.match(/imageCredit: \{/g) || []).length, 13,
+  'Las trece fotografías Wikimedia del catálogo deben conservar atribución y licencia.');
+
+// La fotografía de VIAJA debe representar el alimento/bebida ofrecido y despertar interés por la ruta.
+for (const [slug, file] of [
+  ['charcuteria-coloniera', 'Wurstplatte%20from%20The%20Student%20Prince'],
+  ['panaderia-herencia-alemana', 'Rye%20bread%20Roggenbengel'],
+  ['fresas-de-montana', 'Fresas%20y%20moras%20en%20la%20Colonia%20Tovar'],
+  ['conservas-de-montana', 'Home-canned%20strawberry%20jam'],
+  ['mesa-sabores-tradicionales', 'German%20cuisine%20at%20MUC'],
+  ['chocolate-artesanal', 'Chocolate%20tempering%201'],
+]) {
+  const at = pictureSource.indexOf("slug: '" + slug + "'");
+  assert.ok(at >= 0 && pictureSource.slice(at, at + 1200).includes(file),
+    'La ficha debe usar una imagen gastronómica pertinente: ' + slug);
+}
+assert.match(read('components/ExperienceCard.tsx'), /quality=\{85\}/,
+  'La fotografía principal del explorador debe servirse con calidad superior.');
+assert.match(read('next.config.ts'), /qualities: \[75, 85\]/,
+  'El optimizador debe admitir explícitamente la calidad de las tarjetas.');
+
 assert.match(pictureSource, /StreetShops\.jpg/, 'El mercado debe mostrar vendedores reales de La Colonia Tovar.');
 assert.doesNotMatch(pictureSource, /photo-1558642452-9d2a7deb7f62/,
   'Eliminar la imagen de miel de la experiencia cervecera.');
