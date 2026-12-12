@@ -9,22 +9,28 @@ import { experiences } from '@/lib/mock/experiences';
 import { routes } from '@/lib/mock/routes';
 import { usePlan } from '@/lib/plan-context';
 
-interface ExploreClientProps {
-    fixedRouteSlug?: string;
-}
-
-export default function ExplorePage({ fixedRouteSlug }: ExploreClientProps) {
+// Exploración libre: conserva los enlaces históricos /explore?route=...
+export default function ExplorePage() {
     return (
         <Suspense fallback={<div className="mx-auto max-w-7xl px-6 py-24 text-text-muted">Preparando experiencias…</div>}>
-            <ExploreContent fixedRouteSlug={fixedRouteSlug} />
+            <LegacyRouteExplore />
         </Suspense>
     );
 }
 
-function ExploreContent({ fixedRouteSlug }: ExploreClientProps) {
+function LegacyRouteExplore() {
+    const routeSlug = useSearchParams().get('route');
+    return <ExploreContent routeSlug={routeSlug} />;
+}
+
+// Las páginas /rutas/[slug] reciben el contexto desde el servidor:
+// su contenido no espera a que el navegador interprete query strings.
+export function ExploreRoute({ routeSlug }: { routeSlug: string }) {
+    return <ExploreContent routeSlug={routeSlug} />;
+}
+
+function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
     const [activeCategory, setActiveCategory] = useState('all');
-    // La ruta de la URL cambia también al usar atrás/adelante o elegir otra tarjeta.
-    const routeSlug = fixedRouteSlug ?? useSearchParams().get('route');
     const router = useRouter();
     const { state, dispatch } = usePlan();
 

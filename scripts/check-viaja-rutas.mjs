@@ -171,10 +171,13 @@ assert.ok(routesPageCode.includes('generateStaticParams()'),
   'Las tres rutas deben generarse como páginas reales.');
 assert.ok(routesPageCode.includes('dynamicParams = false'),
   'Un slug inexistente no debe confundirse con otra ruta.');
-assert.ok(routesPageCode.includes('<ExploreClient fixedRouteSlug={route.slug} />'),
+assert.ok(routesPageCode.includes('<ExploreRoute routeSlug={route.slug} />'),
   'La ficha independiente debe mostrar únicamente sus propias experiencias.');
-assert.ok(exploreSource.includes("fixedRouteSlug ?? useSearchParams().get('route')"),
+assert.ok(exploreSource.includes("const routeSlug = useSearchParams().get('route')") && exploreSource.includes('function LegacyRouteExplore()'),
   'Conservar enlaces anteriores de explorador con parámetro route.');
+assert.ok(exploreSource.includes('export function ExploreRoute({ routeSlug }') &&
+          !exploreSource.split('function ExploreContent({ routeSlug }')[1].includes('useSearchParams'),
+  'La ruta estática no debe requerir JavaScript para resolver el slug.');
 assert.ok(!exploreSource.includes('ref={gridRef}') && !exploreSource.includes('className="reveal grid'),
   'Una animación no puede dejar la cuadrícula invisible al cambiar de ruta.');
 assert.ok(!homeCode.includes('ref={routesRef}'),

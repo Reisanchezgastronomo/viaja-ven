@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import ExploreClient from '@/app/explore/ExploreClient';
+import { ExploreRoute } from '@/app/explore/ExploreClient';
 import { routes } from '@/lib/mock/routes';
 import { activeSiteUrl, publicSiteUrl, shareImageUrl } from '@/lib/share-metadata';
 
@@ -49,5 +49,5 @@ export default async function RoutePage({ params }: Props) {
   const { slug } = await params;
   const route = routes.find((item) => item.slug === slug);
   if (!route) notFound();
-  return <ExploreClient fixedRouteSlug={route.slug} />;
+  return <ExploreRoute routeSlug={route.slug} />;
 }
