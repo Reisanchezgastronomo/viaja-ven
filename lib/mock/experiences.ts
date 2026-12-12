@@ -152,7 +152,7 @@ export const experiences: Experience[] = [
         durationMinutes: 120,
         locationName: 'La Colonia Tovar · propuesta de experiencia',
         priceTier: 'medio',
-        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rye%20bread%20Roggenbengel%202025-02-14%2012.jpg',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rye%20bread%20Roggenbengel%202025-02-14%2012.jpg?width=1920',
         imageCredit: { author: 'Leonhard Lenz', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Rye_bread_Roggenbengel_2025-02-14_12.jpg', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' },
         description: 'La memoria de la fermentación: panes tradicionales alemanes, masas madre de centeno (Sauerteig), fermentaciones prolongadas y saberes de horno. Roggenbrot y Brötchen son referencias posibles para la curaduría del oficio panadero; la oferta concreta se definirá con cada obrador participante.',
         shortDescription: 'Panes alemanes de masa madre, fermentaciones largas y tradición de horno.',
