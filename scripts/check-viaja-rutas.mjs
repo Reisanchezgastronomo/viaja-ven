@@ -356,8 +356,9 @@ assert.equal(reloaded.selectedRouteSlug, traditionalRoute.slug,
 assert.equal(reloaded.itinerary, null);
 assert.ok(routeCardCode.includes("onClick={() => dispatch({") && routeCardCode.includes("type: 'START_ROUTE'"),
   'La tarjeta cambia el contexto de inmediato, antes de navegar al enlace.');
-assert.ok(exploreSource.includes('activatedRoute.current') && exploreSource.includes("type: 'START_ROUTE'"),
-  'Enlace directo/legado activa su propio contexto sin heredar otro itinerario.');
+assert.ok(exploreSource.includes('state.selectedRouteSlug !== selectedRoute.slug || state.itinerary') &&
+  exploreSource.includes("type: 'START_ROUTE'"),
+  'Enlace directo/legado reinicia una ruta anterior o un itinerario completado.');
 assert.ok(exploreSource.includes("type: 'PREPARE_ROUTE_PLAN'"),
   'Planificar dentro de la misma ruta no debe borrar las nuevas elecciones.');
 process.stdout.write('VIAJA · regresión crítica Café → Familia → Tradicional, guardado y enlaces: OK\\n');
