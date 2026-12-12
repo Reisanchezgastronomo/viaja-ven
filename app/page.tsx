@@ -161,6 +161,33 @@ export default function HomePage() {
             </Button>
           </div>
         </section>
+
+        {/* Puente empresarial contextual: VIAJA conserva su conversión y modelo propios. */}
+        <section aria-labelledby="va-ecosistema-title" className="border-t border-line bg-[#FFFCF8] py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+            <div>
+              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.20em] text-primary-dark">
+                Para empresas, operadores e instituciones
+              </p>
+              <h2 id="va-ecosistema-title" className="max-w-xl font-[family-name:var(--font-editorial)] text-[clamp(2rem,3.5vw,3.2rem)] font-normal leading-[1.12] text-[#30231E]">
+                Detrás de cada experiencia hay un territorio con potencial.
+              </h2>
+            </div>
+            <div className="max-w-xl lg:pt-10">
+              <p className="text-[15px] leading-[1.9] text-[#51443C] sm:text-base">
+                VIAJA conecta destinos, experiencias y visitantes, con una propuesta de valor propia. También es una aplicación de Venezuela Auténtica: transformamos el potencial turístico-gastronómico de los territorios en proyectos y oportunidades de desarrollo económico para impulsar la industria del turismo gastronómico en Venezuela.
+              </p>
+              <a
+                href="https://venezuela-autentica.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark transition hover:text-primary"
+              >
+                Conocer Venezuela Auténtica <span className="ml-4" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* Search Overlay */}
