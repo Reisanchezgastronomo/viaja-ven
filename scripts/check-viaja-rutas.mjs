@@ -275,7 +275,7 @@ assert.match(plannerSource, /setSelectedMonth\(current => shiftCalendarMonth\(cu
 assert.match(plannerSource, /isCalendarDateInPast\(selectedMonth.year, selectedMonth.month, day, todayDate\)/,
   'Bloqueo de fecha comparando mes y año, no sólo el día.');
 
-const itineraryPageSource = read('app/itinerary/[id]/page.tsx');
+
 assert.match(itineraryPageSource, /const shareItinerary = async/,
   'Compartir tiene un mecanismo de salida.');
 assert.match(itineraryPageSource, /navigator\.share\(/,
