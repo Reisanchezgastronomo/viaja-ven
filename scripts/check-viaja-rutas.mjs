@@ -542,4 +542,26 @@ assert.match(plannerSource, /onFinish=\{\(\) => \{\s*dispatch\(\{ type: 'CLEAR_P
   'La distinción editorial no puede romper el cierre del itinerario.');
 process.stdout.write('VIAJA · navegación: tres rutas visibles, filtros distintos, conteos dinámicos y motor intacto: OK\\n');
 
+
+/** G056: una única URL canónica y tarjeta JPEG liviana para mensajería. */
+const sharingSource = read('lib/share-metadata.ts');
+assert.match(sharingSource, /publicSiteUrl = 'https:\/\/viaja-gastro\.vercel\.app'/,
+  'La URL canónica no debe llevar al dominio viejo o a un hash de despliegue.');
+assert.match(sharingSource, /&v=7/,
+  'Las tarjetas optimizadas deben tener un nuevo identificador de caché.');
+assert.match(ogSource, /import sharp from "sharp"/,
+  'El endpoint OpenGraph necesita compresión JPEG.');
+assert.match(ogSource, /\.jpeg\(\{ quality: 76, chromaSubsampling: "4:2:0" \}\)/,
+  'La imagen compartida conserva el diseño y se comprime en JPEG.');
+assert.match(ogSource, /"Content-Type": "image\/jpeg"/,
+  'El servidor declara el tipo real de la imagen.');
+for (const f of ['app/layout.tsx', 'app/explore/page.tsx', 'app/rutas/[slug]/page.tsx',
+  'app/destinos/costa-araguena/page.tsx']) {
+  assert.match(read(f), /type: ['"]image\/jpeg['"]/,
+    'Todos los metadatos OG deben declarar el mismo formato JPEG: ' + f);
+}
+assert.match(ogSource, /"strudel-manzana\.png"/,
+  'Las fotos editoriales de las tarjetas se conservan sin reemplazos.');
+process.stdout.write('VIAJA · WhatsApp: alias y canonical único, JPEG optimizado, OG coherente: OK\\n');
+
 process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');

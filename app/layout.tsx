@@ -40,7 +40,7 @@ export const metadata: Metadata = {
       width: 1200,
       height: 630,
       alt: "VIAJA · Turismo gastronómico y experiencias de Venezuela Auténtica",
-      type: "image/png",
+      type: "image/jpeg",
     }],
     locale: "es_VE",
     type: "website",

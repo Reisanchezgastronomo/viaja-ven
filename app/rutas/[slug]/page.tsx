@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: route.description,
       url: activeSiteUrl + path,
       siteName: 'VIAJA · Venezuela Auténtica',
-      images: [{ url: image, width: 1200, height: 630, alt: title, type: 'image/png' }],
+      images: [{ url: image, width: 1200, height: 630, alt: title, type: 'image/jpeg' }],
       locale: 'es_VE',
       type: 'website',
     },

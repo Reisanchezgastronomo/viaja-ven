@@ -27,7 +27,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       title, description,
       url: activeSiteUrl + pagePath,
       siteName: 'VIAJA · Venezuela Auténtica',
-      images: [{ url: image, width: 1200, height: 630, alt: title, type: 'image/png' }],
+      images: [{ url: image, width: 1200, height: 630, alt: title, type: 'image/jpeg' }],
       locale: 'es_VE',
       type: 'website',
     },

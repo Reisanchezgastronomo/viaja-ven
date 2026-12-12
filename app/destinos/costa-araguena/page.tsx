@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     description: 'Del cacao de Chuao a la cocina del litoral. Tres ejes para descubrir un territorio con identidad.',
     url: activeSiteUrl + '/destinos/costa-araguena',
     siteName: 'VIAJA · Venezuela Auténtica',
-    images: [{ url: shareImageUrl('costa'), width: 1200, height: 630, alt: 'VIAJA · Costa Aragüeña, cacao de Chuao y turismo gastronómico', type: 'image/png' }],
+    images: [{ url: shareImageUrl('costa'), width: 1200, height: 630, alt: 'VIAJA · Costa Aragüeña, cacao de Chuao y turismo gastronómico', type: 'image/jpeg' }],
     locale: 'es_VE',
     type: 'website',
   },

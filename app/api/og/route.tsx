@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { routes } from "@/lib/mock/routes";
@@ -79,7 +80,7 @@ export async function GET(request: Request) {
     : route ? "LA COLONIA TOVAR · RUTA GASTRONÓMICA"
     : "EXPERIENCIAS · RUTAS · IDENTIDAD · NEGOCIO";
 
-  return new ImageResponse(
+  const rendered = new ImageResponse(
     (
       <div style={{ display: "flex", position: "relative", width, height, overflow: "hidden", background: "#F3F0E9", color: "#30231E" }}>
         <div style={{ display: "flex", flexDirection: "column", width: 620, height: "100%", padding: "55px 49px 42px 67px" }}>
@@ -115,7 +116,18 @@ export async function GET(request: Request) {
     {
       width,
       height,
-      headers: { "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=86400" },
     },
   );
+  // WhatsApp: conservar la composición editorial original, pero servir JPEG
+  // compacto. Next/ImageResponse emite PNG, cuyo peso es mayor con fotografía.
+  const jpeg = await sharp(Buffer.from(await rendered.arrayBuffer()))
+    .jpeg({ quality: 76, chromaSubsampling: "4:2:0" })
+    .toBuffer();
+  return new Response(new Uint8Array(jpeg), {
+    headers: {
+      "Content-Type": "image/jpeg",
+      "Content-Length": String(jpeg.byteLength),
+      "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=86400",
+    },
+  });
 }
