@@ -19,8 +19,9 @@ export default function Footer() {
                         </p>
 
                         <div className="mb-5 flex flex-wrap gap-3 text-xs font-semibold">
+                            <a href="https://venezuela-autentica.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Venezuela Auténtica</a>
                             <a href="https://reisanchez-direccion-ejecutiva.netlify.app" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Dirección Ejecutiva</a>
-                            <a href="https://integra-operacion-mvp.vercel.app" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">INTEGRA</a>
+                            <a href="https://reisanchez-direccion-ejecutiva.netlify.app/integra" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">INTEGRA</a>
                         </div>
 
                         <p className="mt-6 max-w-xl text-[11px] leading-relaxed text-text-muted">
