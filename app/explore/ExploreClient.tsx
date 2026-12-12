@@ -5,26 +5,28 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import ExperienceCard from '@/components/ExperienceCard';
 import FiltersBar from '@/components/FiltersBar';
-import { useScrollReveal } from '@/lib/useScrollReveal';
 import { experiences } from '@/lib/mock/experiences';
 import { routes } from '@/lib/mock/routes';
 import { usePlan } from '@/lib/plan-context';
 
-export default function ExplorePage() {
+interface ExploreClientProps {
+    fixedRouteSlug?: string;
+}
+
+export default function ExplorePage({ fixedRouteSlug }: ExploreClientProps) {
     return (
         <Suspense fallback={<div className="mx-auto max-w-7xl px-6 py-24 text-text-muted">Preparando experiencias…</div>}>
-            <ExploreContent />
+            <ExploreContent fixedRouteSlug={fixedRouteSlug} />
         </Suspense>
     );
 }
 
-function ExploreContent() {
+function ExploreContent({ fixedRouteSlug }: ExploreClientProps) {
     const [activeCategory, setActiveCategory] = useState('all');
     // La ruta de la URL cambia también al usar atrás/adelante o elegir otra tarjeta.
-    const routeSlug = useSearchParams().get('route');
+    const routeSlug = fixedRouteSlug ?? useSearchParams().get('route');
     const router = useRouter();
     const { state, dispatch } = usePlan();
-    const gridRef = useScrollReveal<HTMLDivElement>({ staggerChildren: true, staggerDelay: 60 });
 
     const selectedRoute = routes.find((r) => r.slug === routeSlug);
     const filtered = selectedRoute
@@ -96,11 +98,10 @@ function ExploreContent() {
                 {filtered.length > 0 ? (
                     <div
                         key={selectedRoute?.slug || activeCategory}
-                        ref={gridRef}
-                        className="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"
+                        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"
                     >
                         {filtered.map((exp) => (
-                            <div key={exp.id} className="reveal-child">
+                            <div key={exp.id}>
                                 <ExperienceCard experience={exp} />
                             </div>
                         ))}

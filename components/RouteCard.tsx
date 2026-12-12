@@ -13,7 +13,7 @@ interface RouteCardProps {
 export default function RouteCard({ route, index = 0 }: RouteCardProps) {
   return (
     <Link
-      href={`/explore?route=${encodeURIComponent(route.slug)}`}
+      href={`/rutas/${encodeURIComponent(route.slug)}`}
       className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-dark"
       aria-label={`Explorar la ruta ${route.title}`}
     >

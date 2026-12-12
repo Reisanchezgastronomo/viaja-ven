@@ -13,7 +13,6 @@ import { routes } from '@/lib/mock/routes';
 export default function HomePage() {
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const routesRef = useScrollReveal<HTMLDivElement>({ staggerChildren: true, staggerDelay: 120 });
   const whyRef = useScrollReveal<HTMLElement>({ staggerChildren: true, staggerDelay: 100 });
   const ctaRef = useScrollReveal<HTMLElement>();
 
@@ -71,7 +70,7 @@ export default function HomePage() {
 
         {/* ── Curated Routes ── */}
         <section id="rutas" className="scroll-mt-20 bg-[#F3F0E9] py-20 sm:py-28">
-          <div ref={routesRef} className="reveal max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary-dark">La Colonia Tovar · Tres recorridos</p>
             <h2 className="max-w-4xl font-[family-name:var(--font-editorial)] font-normal text-[clamp(2.7rem,4.7vw,4.8rem)] leading-[1.05] text-[#30231E] mb-5">
               La Colonia Tovar, a través de sus sabores
@@ -82,7 +81,7 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
               {routes.map((route, index) => (
-                <div key={route.id} className="reveal-child">
+                <div key={route.id}>
                   <RouteCard route={route} index={index} />
                 </div>
               ))}
