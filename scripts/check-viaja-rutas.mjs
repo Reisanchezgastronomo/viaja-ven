@@ -507,4 +507,39 @@ assert.match(familyDirectPage, /<ExploreRoute routeSlug=\{route\.slug\} \/>/,
   'El enlace de Familia debe resolver las siete experiencias desde su propio slug.');
 process.stdout.write('VIAJA · CIERRE REAL WhatsApp/correo → Experiencias: cero selecciones, nuevas rutas limpias: OK\\n');
 
+
+/** G056: las rutas son recorridos; los filtros son sólo categorías de descubrimiento. */
+const filterLabels = read('components/FiltersBar.tsx');
+const categoryLabels = read('lib/category-labels.ts');
+const headerCode = read('components/layout/Header.tsx');
+assert.match(homeCode, /Rutas gastronómicas · La Colonia Tovar/,
+  'La portada presenta los recorridos como rutas gastronómicas.');
+assert.match(homeCode, /routes\.map\(route => [`]/,
+  'Las cantidades de experiencias deben provenir de los datos vigentes, no de textos fijos.');
+assert.doesNotMatch(homeCode, /Cuatro etapas por recorrido/,
+  'No repetir el conteo obsoleto de cuatro etapas para todas las rutas.');
+assert.match(homeCode, /Explorar por categorías/,
+  'La portada diferencia explícitamente el explorador por categorías.');
+assert.match(exploreSource, /Rutas gastronómicas · Recorridos preparados/,
+  'El catálogo ofrece las tres rutas preparadas como opción distinta.');
+assert.match(exploreSource, /Explorar por categorías · Experiencias individuales/,
+  'El catálogo distingue sus filtros de las rutas completas.');
+assert.match(exploreSource, /routes\.map\(route => \(/,
+  'El catálogo enlaza dinámicamente las tres rutas existentes.');
+assert.match(exploreSource, /href=\{[`]\/rutas\/\$\{route\.slug\}[`]\}/,
+  'Cada acceso desde el catálogo abre la página propia de la ruta.');
+assert.match(filterLabels, /'café y postres', label: 'Café, pan y dulces'/,
+  'El filtro del catálogo no debe suplantar el nombre de la ruta Café + Bakery.');
+assert.match(filterLabels, /'familiar', label: 'Mercado local'/,
+  'El filtro de una sola experiencia no se confunde con En familia.');
+assert.match(categoryLabels, /'café y postres': 'Café, pan y dulces'/,
+  'Las fichas no deben mostrar una categoría con nombre de ruta.');
+assert.match(headerCode, /label: 'Categorías', href: '\/explore'/,
+  'La cabecera diferencia categorías de rutas gastronómicas.');
+assert.match(headerCode, /label: 'Rutas gastronómicas', href: '\/#rutas'/,
+  'La cabecera lleva a las tres rutas existentes.');
+assert.match(plannerSource, /onFinish=\{\(\) => \{\s*dispatch\(\{ type: 'CLEAR_PLAN' \}\)/,
+  'La distinción editorial no puede romper el cierre del itinerario.');
+process.stdout.write('VIAJA · navegación: tres rutas visibles, filtros distintos, conteos dinámicos y motor intacto: OK\\n');
+
 process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');

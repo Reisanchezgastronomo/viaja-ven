@@ -2,11 +2,11 @@ import type { Category } from '@/lib/types';
 
 // Identidad de presentación: claves internas heredadas sin rehacer el motor de filtros.
 const labels: Record<Category, string> = {
-    'café y postres': 'Café + Bakery',
+    'café y postres': 'Café, pan y dulces',
     'comida típica': 'Cocina tradicional',
     'cerveza artesanal': 'Cultura cervecera',
     'paseos cortos': 'Territorio y paisaje',
-    'familiar': 'Experiencias en familia',
+    'familiar': 'Mercado local',
     'alemana': 'Tradición alemana',
 };
 

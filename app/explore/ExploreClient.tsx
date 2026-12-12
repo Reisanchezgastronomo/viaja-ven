@@ -90,13 +90,13 @@ function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
             <div className="bg-[#F3F0E9] border-b border-line">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
                     <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">
-                        {selectedRoute ? 'VIAJA con La Colonia Tovar' : 'Descubre'}
+                        {selectedRoute ? 'VIAJA con La Colonia Tovar · Ruta gastronómica' : 'Catálogo · Filtrar por tipo de experiencia'}
                     </p>
                     <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">
-                        {selectedRoute ? selectedRoute.title : 'Explora experiencias'}
+                        {selectedRoute ? selectedRoute.title : 'Explorar por categorías'}
                     </h1>
                     <p className="text-base text-text-main max-w-2xl leading-relaxed">
-                        {selectedRoute ? selectedRoute.description : 'Explora propuestas de gastronomía y territorio para incluirlas en tu recorrido.'}
+                        {selectedRoute ? selectedRoute.description : 'Las categorías muestran experiencias individuales; no son las rutas gastronómicas. También puedes elegir uno de los tres recorridos preparados.'}
                     </p>
                 </div>
 
@@ -107,10 +107,32 @@ function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
                         <button onClick={planificarRuta} className="inline-flex min-h-11 items-center bg-primary-dark px-5 text-sm font-semibold text-white transition hover:bg-primary">
                             Planificar esta ruta ↗
                         </button>
-                        <Link href="/explore" className="text-sm font-medium text-primary underline underline-offset-4">Explorar todas las experiencias</Link>
+                        <Link href="/explore" className="text-sm font-medium text-primary underline underline-offset-4">Explorar por categorías</Link>
                     </div>
                 ) : (
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-5">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-7">
+                        <div className="mb-8 border-y border-line py-6">
+                            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Rutas gastronómicas · Recorridos preparados</p>
+                            <p className="mt-2 text-sm text-text-muted">Elige una ruta para ver todas sus experiencias; una misma experiencia puede formar parte de distintos recorridos.</p>
+                            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                                {routes.map(route => (
+                                    <Link
+                                        key={route.slug}
+                                        href={`/rutas/${route.slug}`}
+                                        onClick={() => dispatch({
+                                            type: 'START_ROUTE',
+                                            payload: { slug: route.slug, experienceSlugs: route.experienceSlugs },
+                                        })}
+                                        className="flex min-h-14 items-center justify-between gap-3 border border-[#C9BEB3] bg-[#FFFCF8] px-4 py-3 text-sm font-semibold text-[#30231E] hover:border-primary-dark focus-visible:outline-2 focus-visible:outline-primary-dark"
+                                    >
+                                        <span>{route.title}</span>
+                                        <span className="shrink-0 text-xs font-normal text-text-muted">{route.experienceSlugs.length} experiencias ↗</span>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Explorar por categorías · Experiencias individuales</p>
+                        <p className="mb-4 text-sm text-text-muted">Estos filtros permiten encontrar productos y actividades; no representan rutas completas.</p>
                         <FiltersBar activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
                     </div>
                 )}

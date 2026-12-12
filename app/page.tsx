@@ -71,12 +71,12 @@ export default function HomePage() {
         {/* ── Curated Routes ── */}
         <section id="rutas" className="scroll-mt-20 bg-[#F3F0E9] py-20 sm:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary-dark">La Colonia Tovar · Tres recorridos</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary-dark">Rutas gastronómicas · La Colonia Tovar</p>
             <h2 className="max-w-4xl font-[family-name:var(--font-editorial)] font-normal text-[clamp(2.7rem,4.7vw,4.8rem)] leading-[1.05] text-[#30231E] mb-5">
               La Colonia Tovar, a través de sus sabores
             </h2>
             <p className="text-base text-text-main mb-12 max-w-xl leading-relaxed">
-              Tres maneras de acercarse a la identidad y gastronomía de La Colonia. Selecciona una ruta y comienza a explorar.
+              Elige uno de los tres recorridos gastronómicos y descubre sus experiencias. Si prefieres buscar por tipo de producto o actividad, utiliza el explorador por categorías.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
@@ -88,8 +88,8 @@ export default function HomePage() {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7">
-              <p className="text-sm text-text-muted">Tres rutas de muestra · Cuatro etapas por recorrido</p>
-              <Button href="/explore" variant="secondary">Explorar experiencias</Button>
+              <p className="text-sm text-text-muted">Tres rutas de muestra · {routes.map(route => `${route.title}: ${route.experienceSlugs.length}`).join(' · ')} experiencias</p>
+              <Button href="/explore" variant="secondary">Explorar por categorías</Button>
             </div>
           </div>
         </section>

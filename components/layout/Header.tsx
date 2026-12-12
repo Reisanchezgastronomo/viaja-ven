@@ -7,8 +7,8 @@ import Button from '@/components/ui/Button';
 import { usePlan } from '@/lib/plan-context';
 
 const navItems = [
-    { label: 'Experiencias', href: '/explore' },
-    { label: 'Rutas', href: '/#rutas' },
+    { label: 'Categorías', href: '/explore' },
+    { label: 'Rutas gastronómicas', href: '/#rutas' },
     { label: 'Planificar', href: '/plan' },
 ];
 

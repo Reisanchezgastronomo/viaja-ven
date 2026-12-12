@@ -8,11 +8,11 @@ interface FiltersBarProps {
 const categories = [
     { value: 'all', label: 'Todos' },
     { value: 'comida típica', label: 'Comida típica' },
-    { value: 'café y postres', label: 'Café + Bakery' },
+    { value: 'café y postres', label: 'Café, pan y dulces' },
     { value: 'cerveza artesanal', label: 'Cerveza' },
     { value: 'alemana', label: 'Alemana' },
-    { value: 'paseos cortos', label: 'Paseos' },
-    { value: 'familiar', label: 'Familiar' },
+    { value: 'paseos cortos', label: 'Paisajes' },
+    { value: 'familiar', label: 'Mercado local' },
 ];
 
 export default function FiltersBar({
