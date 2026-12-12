@@ -175,7 +175,7 @@ export default function HomePage() {
             </div>
             <div className="max-w-xl lg:pt-10">
               <p className="text-[15px] leading-[1.9] text-[#51443C] sm:text-base">
-                VIAJA conecta destinos, experiencias y visitantes, con una propuesta de valor propia. También es una aplicación de Venezuela Auténtica: transformamos el potencial turístico-gastronómico de los territorios en proyectos y oportunidades de desarrollo económico para impulsar la industria del turismo gastronómico en Venezuela.
+                VIAJA conecta destinos, experiencias y visitantes, con una propuesta de valor propia. También es una aplicación de Venezuela Auténtica: transformamos el potencial gastronómico de los territorios en proyectos y oportunidades de desarrollo económico para impulsar la industria del turismo gastronómico en Venezuela.
               </p>
               <a
                 href="https://venezuela-autentica.vercel.app/"
