@@ -592,4 +592,12 @@ assert.match(planUI, /\(source === 'route' \|\| source === 'selection'\) && stat
 assert.match(planUI, />Crear mi recorrido<\/h1>/, 'La portada del plan debe usar el nombre de la única acción.');
 process.stdout.write('VIAJA · UX: evitar selección repetida cuando la ruta ya fue elegida: OK\\n');
 
+const nextConfigSource = read('next.config.ts');
+assert.match(nextConfigSource, /type: "host", value: "viaja-gastro\.vercel\.app"/,
+  'El alias anterior conserva redirección por hostname y no se pierde en un despliegue.');
+assert.match(nextConfigSource, /destination: "https:\/\/viaja-venezuela\.vercel\.app\/:path\*"/,
+  'La redirección conserva los enlaces de rutas, experiencias y parámetros.');
+assert.match(nextConfigSource, /permanent: true/, 'Redirección editorial estable y permanente.');
+process.stdout.write('VIAJA · enlace antiguo redirige de forma permanente y conserva rutas: OK\\n');
+
 process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');
