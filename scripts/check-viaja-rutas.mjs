@@ -587,4 +587,9 @@ assert.match(itineraryPageSource, /href="\/plan\?source=edit"/);
 assert.match(planUI, /onFinish=\{\(\) => \{\s*dispatch\(\{ type: 'CLEAR_PLAN' \}\)/);
 process.stdout.write('VIAJA · UX: rutas o selección libre, experiencias primero, sin CTA redundantes: OK\\n');
 
+assert.match(planUI, /\(source === 'route' \|\| source === 'selection'\) && state\.selectedExperiences\.length > 0 \? 2 : 1/,
+  'Si el visitante ya eligió experiencias, el plan salta directo a fecha y horario; no vuelve a pedir las mismas.');
+assert.match(planUI, />Crear mi recorrido<\/h1>/, 'La portada del plan debe usar el nombre de la única acción.');
+process.stdout.write('VIAJA · UX: evitar selección repetida cuando la ruta ya fue elegida: OK\\n');
+
 process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');

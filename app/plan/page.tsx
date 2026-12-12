@@ -91,7 +91,9 @@ function PlanFlow() {
     const router = useRouter();
     const source = useSearchParams().get('source');
     const { state, dispatch } = usePlan();
-    const [step, setStep] = useState(1);
+    const [step, setStep] = useState(() =>
+        (source === 'route' || source === 'selection') && state.selectedExperiences.length > 0 ? 2 : 1
+    );
     const [showModal, setShowModal] = useState(false);
     const [showToast, setShowToast] = useState(false);
     const [showResult, setShowResult] = useState(false);
@@ -160,7 +162,7 @@ function PlanFlow() {
             <div className="page-enter bg-[#FFFCF8]">
                 <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-dark">VIAJA · La Colonia Tovar</p>
-                    <h1 className="mt-4 font-[family-name:var(--font-editorial)] text-[clamp(2.6rem,5vw,4.8rem)] leading-[1.07] text-[#30231E]">Crea mi recorrido</h1>
+                    <h1 className="mt-4 font-[family-name:var(--font-editorial)] text-[clamp(2.6rem,5vw,4.8rem)] leading-[1.07] text-[#30231E]">Crear mi recorrido</h1>
                     <p className="mt-5 max-w-2xl text-base leading-[1.8] text-[#51443C]">Primero elige qué descubrir. Después organiza la fecha, la hora y las personas. Dos maneras de comenzar, un solo planificador.</p>
                     <section className="mt-12">
                         <h2 className="font-[family-name:var(--font-editorial)] text-2xl text-[#30231E]">Elegir una ruta gastronómica</h2>
