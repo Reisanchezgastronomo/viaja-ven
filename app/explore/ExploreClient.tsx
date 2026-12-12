@@ -69,7 +69,7 @@ function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
             return;
         }
         dispatch({ type: 'START_FREE_PLAN' });
-        router.push('/plan');
+        router.push('/plan?source=selection');
     };
 
     const planificarRuta = () => {
@@ -81,7 +81,7 @@ function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
             type: 'PREPARE_ROUTE_PLAN',
             payload: { slug: selectedRoute.slug, experienceSlugs: selectedRoute.experienceSlugs },
         });
-        router.push('/plan');
+        router.push('/plan?source=route');
     };
 
     return (

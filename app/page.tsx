@@ -137,7 +137,7 @@ export default function HomePage() {
             <div className="max-w-lg space-y-6 pt-2 text-[15px] leading-[1.9] text-text-main sm:pt-12">
               <p>Elige la experiencia que despierta tu curiosidad, explora sus etapas y prepara un recorrido a tu ritmo.</p>
               <p>VIAJA reúne las rutas y herramientas de planificación en un mismo lugar, respetando la identidad gastronómica de cada destino.</p>
-              <a href="/plan" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">Organizar mi recorrido <span className="ml-3" aria-hidden="true">↗</span></a>
+              <a href="/#rutas" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">Elegir ruta gastronómica <span className="ml-3" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </section>
@@ -157,7 +157,7 @@ export default function HomePage() {
               Elige tus intereses, selecciona una fecha y organiza tu recorrido por La Colonia Tovar.
             </p>
             <Button href="/plan" size="lg" className="!bg-[#F3F0E9] !text-[#30231E] hover:!bg-white">
-              Crear mi plan →
+              Crear mi recorrido →
             </Button>
           </div>
         </section>

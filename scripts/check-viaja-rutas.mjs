@@ -429,7 +429,7 @@ assert.doesNotMatch(itineraryPageSource, /onSwap=/,
   'No presentar botones para acciones inoperantes.');
 assert.doesNotMatch(itineraryPageSource, /onViewLocation=/,
   'No prometer una ubicación real en perfiles que son conceptuales.');
-assert.match(itineraryPageSource, /href="\/plan"/,
+assert.match(itineraryPageSource, /href="\/plan\?source=edit"/,
   'El usuario puede volver a editar su plan.');
 
 process.stdout.write('VIAJA · Regresión de cierre: calendario futuro, compartir y acciones reales: OK\n');
@@ -545,9 +545,9 @@ process.stdout.write('VIAJA · navegación: tres rutas visibles, filtros distint
 
 /** G056: una única URL canónica y tarjeta JPEG liviana para mensajería. */
 const sharingSource = read('lib/share-metadata.ts');
-assert.match(sharingSource, /publicSiteUrl = 'https:\/\/viaja-gastro\.vercel\.app'/,
+assert.match(sharingSource, /publicSiteUrl = 'https:\/\/viaja-venezuela\.vercel\.app'/,
   'La URL canónica no debe llevar al dominio viejo o a un hash de despliegue.');
-assert.match(sharingSource, /&v=7/,
+assert.match(sharingSource, /&v=8/,
   'Las tarjetas optimizadas deben tener un nuevo identificador de caché.');
 assert.match(ogSource, /import sharp from "sharp"/,
   'El endpoint OpenGraph necesita compresión JPEG.');
@@ -563,5 +563,28 @@ for (const f of ['app/layout.tsx', 'app/explore/page.tsx', 'app/rutas/[slug]/pag
 assert.match(ogSource, /"strudel-manzana\.png"/,
   'Las fotos editoriales de las tarjetas se conservan sin reemplazos.');
 process.stdout.write('VIAJA · WhatsApp: alias y canonical único, JPEG optimizado, OG coherente: OK\\n');
+
+
+/** G056: un CTA, dos entradas, experiencias primero, datos de visita después. */
+const planUI = read('app/plan/page.tsx');
+const headerUI = read('components/layout/Header.tsx');
+assert.match(planUI, /function PlanFlow\(\)/);
+assert.match(planUI, /source !== 'route' && source !== 'selection' && source !== 'edit'/);
+assert.match(planUI, /Elegir una ruta gastronómica/);
+assert.match(planUI, /Crear mi propio recorrido/);
+assert.match(planUI, /stepLabels = \['Experiencias', 'Fecha, horario y personas'/);
+assert.match(planUI, /Step 1: Experiences & interests/);
+assert.match(planUI, /Step 2: Date, time & group/);
+assert.match(planUI, /needsRecommendationOptions \? goToStep\(3\) : handleGenerateItinerary\(\)/);
+assert.match(planUI, /step === 3 && needsRecommendationOptions && !showResult/);
+assert.doesNotMatch(headerUI, /label: 'Planificar', href: '\/plan'/);
+assert.match(headerUI, /Crear mi recorrido/);
+assert.match(read('app/page.tsx'), /Crear mi recorrido →/);
+assert.match(exploreSource, /router\.push\('\/plan\?source=selection'\)/);
+assert.match(exploreSource, /router\.push\('\/plan\?source=route'\)/);
+assert.match(read('app/x/[slug]/page.tsx'), /href="\/plan\?source=selection"/);
+assert.match(itineraryPageSource, /href="\/plan\?source=edit"/);
+assert.match(planUI, /onFinish=\{\(\) => \{\s*dispatch\(\{ type: 'CLEAR_PLAN' \}\)/);
+process.stdout.write('VIAJA · UX: rutas o selección libre, experiencias primero, sin CTA redundantes: OK\\n');
 
 process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');

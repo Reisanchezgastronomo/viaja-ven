@@ -97,7 +97,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
             >
               {inPlan ? 'Quitar del plan' : 'Añadir a mi recorrido'}
             </button>
-            <Link href="/plan" className="inline-flex min-h-12 items-center justify-center border-b border-primary-dark px-3 text-sm font-semibold text-primary-dark">
+            <Link href="/plan?source=selection" className="inline-flex min-h-12 items-center justify-center border-b border-primary-dark px-3 text-sm font-semibold text-primary-dark">
               Abrir planificador ↗
             </Link>
           </div>

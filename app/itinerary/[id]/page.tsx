@@ -39,7 +39,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 <p className="text-text-muted mb-8 max-w-sm mx-auto">
                     Crea tu plan personalizado con nuestro planificador para ver tu itinerario aquí.
                 </p>
-                <Button href="/plan">Crear mi plan</Button>
+                <Button href="/plan">Crear mi recorrido</Button>
             </div>
         );
     }
@@ -80,7 +80,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 {/* Header */}
                 <div className="flex items-center gap-3 mb-6">
                     <Link
-                        href="/plan"
+                        href="/plan?source=edit"
                         className="p-2 rounded-lg text-text-main hover:bg-surface transition"
                         aria-label="Volver al planificador"
                     >
@@ -129,7 +129,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
 
                 {/* Notes */}
                 <p className="text-xs text-text-muted mt-8 text-center">
-                    <Link href="/plan" className="font-semibold text-primary-dark underline underline-offset-4">Volver al planificador</Link> para modificar la selección o el horario.
+                    <Link href="/plan?source=edit" className="font-semibold text-primary-dark underline underline-offset-4">Volver al planificador</Link> para modificar la selección o el horario.
                 </p>
             </div>
 

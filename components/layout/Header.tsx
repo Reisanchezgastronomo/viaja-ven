@@ -9,7 +9,6 @@ import { usePlan } from '@/lib/plan-context';
 const navItems = [
     { label: 'Categorías', href: '/explore' },
     { label: 'Rutas gastronómicas', href: '/#rutas' },
-    { label: 'Planificar', href: '/plan' },
 ];
 
 export default function Header() {
@@ -31,7 +30,7 @@ export default function Header() {
           ]
         : navItems;
     const headerCtaHref = isCostaConcept ? '/destinos/costa-araguena#explorar' : '/plan';
-    const headerCtaLabel = isCostaConcept ? 'Explorar la Costa' : 'Crear mi plan';
+    const headerCtaLabel = isCostaConcept ? 'Explorar la Costa' : 'Crear mi recorrido';
 
     useEffect(() => {
         const handleScroll = () => {
@@ -83,7 +82,7 @@ export default function Header() {
                 <div className="hidden md:block">
                     <Button
                         href={headerCtaHref}
-                        onClick={leaveCompletedItinerary}
+                        onClick={() => dispatch({ type: 'CLEAR_PLAN' })}
                         size="sm"
                         className={`transition-all duration-300 ${isTransparent
                             ? '!bg-white/20 !backdrop-blur-md !border-white/30 !text-white hover:!bg-white hover:!text-primary-dark shadow-lg'
@@ -140,7 +139,7 @@ export default function Header() {
                         );
                     })}
                     <div className="pt-4 px-2">
-                        <Button href={headerCtaHref} fullWidth size="md" onClick={() => { leaveCompletedItinerary(); setMobileOpen(false); }}>
+                        <Button href={headerCtaHref} fullWidth size="md" onClick={() => { dispatch({ type: 'CLEAR_PLAN' }); setMobileOpen(false); }}>
                             {headerCtaLabel}
                         </Button>
                     </div>
