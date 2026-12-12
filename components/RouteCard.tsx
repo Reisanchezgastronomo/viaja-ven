@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { RoutePreset } from '@/lib/types';
+import { usePlan } from '@/lib/plan-context';
 
 interface RouteCardProps {
   route: RoutePreset;
@@ -11,9 +12,14 @@ interface RouteCardProps {
 
 /** Una experiencia editorial, no una tarjeta promocional. */
 export default function RouteCard({ route, index = 0 }: RouteCardProps) {
+  const { dispatch } = usePlan();
   return (
     <Link
       href={`/rutas/${encodeURIComponent(route.slug)}`}
+      onClick={() => dispatch({
+        type: 'START_ROUTE',
+        payload: { slug: route.slug, experienceSlugs: route.experienceSlugs },
+      })}
       className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-dark"
       aria-label={`Explorar la ruta ${route.title}`}
     >

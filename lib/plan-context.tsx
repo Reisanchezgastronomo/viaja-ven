@@ -87,17 +87,28 @@ export function planReducer(state: PlanState, action: PlanAction): PlanState {
                 itinerary: action.payload,
                 savedAt: new Date().toISOString(),
             };
-        case 'START_ROUTE': {
-            // Rutas son contextos de selección: nunca mezclar paradas de otra temática.
-            const allowed = new Set(action.payload.experienceSlugs);
-            const preserved = state.selectedExperiences
-                .filter((e) => allowed.has(e.slug))
-                .map((e) => experiences.find((current) => current.id === e.id))
-                .filter((e): e is Experience => Boolean(e));
+        case 'START_ROUTE':
+            // Una ruta nueva es una sesión nueva, incluso cuando comparte experiencias
+            // con la anterior. No transferir fecha, filtros, selección ni itinerario.
             return {
                 ...initialState,
                 selectedRouteSlug: action.payload.slug,
-                selectedExperiences: preserved,
+            };
+        case 'PREPARE_ROUTE_PLAN': {
+            // Continuar la MISMA ruta sí conserva lo elegido conscientemente.
+            // Enlaces externos/anteriores nunca heredan otra ruta.
+            if (state.selectedRouteSlug !== action.payload.slug) {
+                return { ...initialState, selectedRouteSlug: action.payload.slug };
+            }
+            const allowed = new Set(action.payload.experienceSlugs);
+            return {
+                ...state,
+                selectedExperiences: state.selectedExperiences
+                    .filter((e) => allowed.has(e.slug))
+                    .map((e) => experiences.find((current) => current.id === e.id))
+                    .filter((e): e is Experience => Boolean(e)),
+                itinerary: null,
+                savedAt: null,
             };
         }
         case 'START_FREE_PLAN':

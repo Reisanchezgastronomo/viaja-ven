@@ -296,11 +296,66 @@ let routeState = dispatch(initialState, 'ADD_EXPERIENCE', byId('3'));
 routeState = dispatch(routeState, 'ADD_EXPERIENCE', byId('4'));
 routeState = dispatch(routeState, 'START_ROUTE', { slug: cafeRoute.slug, experienceSlugs: cafeRoute.experienceSlugs });
 assert.equal(routeState.selectedRouteSlug, cafeRoute.slug, 'La ruta queda fijada.');
-assert.deepEqual(routeState.selectedExperiences.map(e => e.id), ['4'], 'Cambiar a ruta temática excluye selección ajena.');
+assert.deepEqual(routeState.selectedExperiences.map(e => e.id), [],
+  'Iniciar una ruta debe limpiar TODAS las elecciones anteriores, incluidas las compartidas.');
+routeState = dispatch(routeState, 'ADD_EXPERIENCE', byId('4'));
 routeState = dispatch(routeState, 'ADD_EXPERIENCE', byId('10'));
+routeState = dispatch(routeState, 'PREPARE_ROUTE_PLAN', {
+  slug: cafeRoute.slug, experienceSlugs: cafeRoute.experienceSlugs,
+});
 const routeResult = generateItinerary(selections, routeState.selectedExperiences, routeState.selectedRouteSlug);
-assert.deepEqual(routeResult.items.map(i => i.experience.id), ['4','10'], 'Ruta Café + Bakery incluye solo café y panadería.');
+assert.deepEqual(routeResult.items.map(i => i.experience.id), ['4','10'],
+  'Continuar la misma ruta conserva café y panadería elegidos ahora.');
 assert.equal(routeResult.items[0].time, '08:00', 'Se mantiene el horario seleccionado.');
+
+
+// Regresión reportada por el fundador: café → finalizar → familia / tradicional.
+// Se prueba el reducer REAL; las coincidencias entre rutas no arrastran selección.
+const familyRoute = currentRoutes.find(r => r.slug === 'en-familia');
+const traditionalRoute = currentRoutes.find(r => r.slug === 'comida-tipica');
+let visit = dispatch(initialState, 'START_ROUTE', { slug: cafeRoute.slug, experienceSlugs: cafeRoute.experienceSlugs });
+visit = dispatch(visit, 'SET_DATE', '2026-12-19');
+visit = dispatch(visit, 'SET_TIME_OF_DAY', 'mañana');
+visit = dispatch(visit, 'ADD_EXPERIENCE', byId('4'));
+visit = dispatch(visit, 'ADD_EXPERIENCE', byId('14'));
+visit = dispatch(visit, 'PREPARE_ROUTE_PLAN', { slug: cafeRoute.slug, experienceSlugs: cafeRoute.experienceSlugs });
+let cafeDone = generateItinerary(visit.selections, visit.selectedExperiences, visit.selectedRouteSlug);
+visit = dispatch(visit, 'SET_ITINERARY', cafeDone);
+assert.equal(visit.itinerary.items.length, 2);
+const cafeItineraryId = visit.itinerary.id;
+visit = dispatch(visit, 'START_ROUTE', { slug: familyRoute.slug, experienceSlugs: familyRoute.experienceSlugs });
+assert.equal(visit.selectedRouteSlug, familyRoute.slug);
+assert.equal(visit.selectedExperiences.length, 0, 'Familia comienza sin café ni strudel del recorrido anterior.');
+assert.equal(visit.itinerary, null, 'El itinerario Café anterior desaparece al entrar en Familia.');
+assert.equal(visit.savedAt, null);
+assert.equal(visit.selections.date, null, 'No heredar fecha anterior de Café.');
+assert.equal(visit.selections.timeOfDay, null, 'No heredar horario anterior de Café.');
+visit = dispatch(visit, 'ADD_EXPERIENCE', currentExperiences.find(e => e.slug === familyRoute.experienceSlugs[0]));
+visit = dispatch(visit, 'PREPARE_ROUTE_PLAN', { slug: familyRoute.slug, experienceSlugs: familyRoute.experienceSlugs });
+let familyDone = generateItinerary(selections, visit.selectedExperiences, visit.selectedRouteSlug);
+assert.equal(familyDone.items.length, 1);
+assert.ok(familyDone.items.every(item => familyRoute.experienceSlugs.includes(item.experience.slug)));
+visit = dispatch(visit, 'SET_ITINERARY', familyDone);
+assert.notEqual(visit.itinerary.id, cafeItineraryId, 'Cada plan tiene identidad propia.');
+visit = dispatch(visit, 'START_ROUTE', { slug: traditionalRoute.slug, experienceSlugs: traditionalRoute.experienceSlugs });
+assert.equal(visit.selectedExperiences.length, 0, 'Tradicional nunca hereda la selección de Familia.');
+assert.equal(visit.itinerary, null, 'Tradicional no muestra el último resultado de Familia.');
+// Un enlace antiguo/directo debe abrir la ruta, y continuar conserva sólo la elección de esa misma ruta.
+let legacy = dispatch(initialState, 'ADD_EXPERIENCE', byId('3'));
+legacy = dispatch(legacy, 'PREPARE_ROUTE_PLAN', { slug: familyRoute.slug, experienceSlugs: familyRoute.experienceSlugs });
+assert.equal(legacy.selectedExperiences.length, 0,
+  'Acceso a otra ruta desde un estado viejo no puede transportar selección.');
+const reloaded = JSON.parse(JSON.stringify(dispatch(visit, 'ADD_EXPERIENCE', byId('6'))));
+assert.equal(reloaded.selectedRouteSlug, traditionalRoute.slug,
+  'El contexto de ruta sobrevive a una recarga serializada.');
+assert.equal(reloaded.itinerary, null);
+assert.ok(routeCardCode.includes("onClick={() => dispatch({") && routeCardCode.includes("type: 'START_ROUTE'"),
+  'La tarjeta cambia el contexto de inmediato, antes de navegar al enlace.');
+assert.ok(exploreSource.includes('activatedRoute.current') && exploreSource.includes("type: 'START_ROUTE'"),
+  'Enlace directo/legado activa su propio contexto sin heredar otro itinerario.');
+assert.ok(exploreSource.includes("type: 'PREPARE_ROUTE_PLAN'"),
+  'Planificar dentro de la misma ruta no debe borrar las nuevas elecciones.');
+process.stdout.write('VIAJA · regresión crítica Café → Familia → Tradicional, guardado y enlaces: OK\\n');
 
 process.stdout.write('VIAJA · Flujo real del estado + Mi plan → Continuar → Quitar → Generar, libre y ruta: OK\n');
 

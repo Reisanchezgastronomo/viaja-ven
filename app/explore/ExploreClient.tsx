@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import ExperienceCard from '@/components/ExperienceCard';
@@ -35,6 +35,24 @@ function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
     const { state, dispatch } = usePlan();
 
     const selectedRoute = routes.find((r) => r.slug === routeSlug);
+    // Los enlaces directos, antiguos y la navegación interna deben iniciar la ruta
+    // elegida, aunque el visitante tenga otro itinerario guardado en el navegador.
+    // Ref impide que un cambio de estado dentro de esta vista reinicie su selección.
+    const activatedRoute = useRef<string | null>(null);
+    useEffect(() => {
+        if (!selectedRoute) {
+            activatedRoute.current = null;
+            return;
+        }
+        if (activatedRoute.current === selectedRoute.slug) return;
+        activatedRoute.current = selectedRoute.slug;
+        if (state.selectedRouteSlug !== selectedRoute.slug) {
+            dispatch({
+                type: 'START_ROUTE',
+                payload: { slug: selectedRoute.slug, experienceSlugs: selectedRoute.experienceSlugs },
+            });
+        }
+    }, [selectedRoute, state.selectedRouteSlug, dispatch]);
     const filtered = selectedRoute
         ? selectedRoute.experienceSlugs.map((slug) => experiences.find((e) => e.slug === slug)).filter((e): e is (typeof experiences)[number] => Boolean(e))
         : activeCategory === 'all'
@@ -61,7 +79,7 @@ function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
         // La misma estructura de tres pasos recibe el tema de la ruta.
         // Las etapas son alternativas, no una selección forzada de las cuatro.
         dispatch({
-            type: 'START_ROUTE',
+            type: 'PREPARE_ROUTE_PLAN',
             payload: { slug: selectedRoute.slug, experienceSlugs: selectedRoute.experienceSlugs },
         });
         router.push('/plan');
