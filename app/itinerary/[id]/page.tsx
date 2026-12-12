@@ -6,6 +6,7 @@ import Button from '@/components/ui/Button';
 import ConfirmationModal from '@/components/ConfirmationModal';
 import ItineraryTimeline from '@/components/ItineraryTimeline';
 import { usePlan } from '@/lib/plan-context';
+import { routes } from '@/lib/mock/routes';
 
 interface ItineraryPageProps {
     params: Promise<{ id: string }>;
@@ -14,6 +15,7 @@ interface ItineraryPageProps {
 export default function ItineraryPage({ params }: ItineraryPageProps) {
     const { id } = use(params);
     const { state } = usePlan();
+    const selectedRoute = routes.find(route => route.slug === state.selectedRouteSlug);
     const [showModal, setShowModal] = useState(false);
     const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
@@ -85,7 +87,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                         </svg>
                     </Link>
                     <h1 className="font-heading font-semibold text-lg text-[#1D2939] flex-1">
-                        Tu itinerario
+                        {selectedRoute ? `Tu itinerario · ${selectedRoute.title}` : 'Tu itinerario'}
                     </h1>
                     <div className="flex gap-2">
                         <button
@@ -102,7 +104,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 {/* Summary */}
                 <div className="bg-surface rounded-2xl p-5 mb-8">
                     <h2 className="font-heading font-bold text-xl text-[#1D2939] mb-3">
-                        Tu itinerario
+                        {selectedRoute ? `Tu itinerario · ${selectedRoute.title}` : 'Tu itinerario'}
                     </h2>
                     <div className="flex flex-wrap gap-3">
                         <span className="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-line text-text-main">

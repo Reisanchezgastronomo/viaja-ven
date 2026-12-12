@@ -166,7 +166,7 @@ export default function PlanPage() {
                         </button>
                     )}
                     <h1 className="font-heading font-semibold text-lg text-[#30231E] flex-1 text-center">
-                        {showResult ? 'Tu plan sugerido' : (selectedRoute ? `Planificador · ${selectedRoute.title}` : 'Planificador · La Colonia Tovar')}
+                        {showResult ? (selectedRoute ? `Tu plan · ${selectedRoute.title}` : 'Tu plan sugerido') : (selectedRoute ? `Planificador · ${selectedRoute.title}` : 'Planificador · La Colonia Tovar')}
                     </h1>
                     <div className="w-10" />
                 </div>

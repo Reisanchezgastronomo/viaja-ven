@@ -103,6 +103,13 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
           <p className="mt-4 max-w-md text-xs leading-relaxed text-[#6D6058]">
             Recorrido ilustrativo para explorar posibilidades. La selección no confirma disponibilidad ni precio.
           </p>
+          {experience.imageCredit && (
+            <p className="mt-3 max-w-lg text-[11px] leading-relaxed text-[#6D6058]">
+              Fotografía referencial: <a href={experience.imageCredit.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{experience.imageCredit.author}</a>
+              {' · '}<a href={experience.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{experience.imageCredit.license}</a>
+              {' · '}Recorte adaptable; la imagen no acredita un proveedor local.
+            </p>
+          )
         </div>
       </section>
 

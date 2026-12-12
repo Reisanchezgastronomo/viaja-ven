@@ -6,6 +6,25 @@ import ts from 'typescript';
 const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 
 const routeSource = read('lib/mock/routes.ts');
+
+const pictureSource = read('lib/mock/experiences.ts');
+const timelineSource = read('components/ItineraryTimeline.tsx');
+const itineraryPageSource = read('app/itinerary/[id]/page.tsx');
+const detailPageSource = read('app/x/[slug]/page.tsx');
+assert.equal((pictureSource.match(/imageCredit: \{/g) || []).length, 9,
+  'Las nueve sustituciones deben contener atribución de autor y licencia.');
+assert.match(pictureSource, /StreetShops\.jpg/, 'El mercado debe mostrar vendedores reales de La Colonia Tovar.');
+assert.doesNotMatch(pictureSource, /photo-1558642452-9d2a7deb7f62/,
+  'Eliminar la imagen de miel de la experiencia cervecera.');
+assert.doesNotMatch(pictureSource, /photo-1506905925346-21bda4d32df4/,
+  'No mostrar Alpes como paisaje de La Colonia Tovar.');
+assert.match(timelineSource, /categoryLabel\(item\.experience\.category\)/,
+  'El resumen debe traducir la categoría interna a Café + Bakery.');
+assert.match(itineraryPageSource, /selectedRoute\.title/,
+  'Conservar el contexto de ruta en el itinerario.');
+assert.match(detailPageSource, /experience\.imageCredit\.licenseUrl/,
+  'Mostrar licencias de las imágenes introducidas.');
+
 const experienceSource = read('lib/mock/experiences.ts');
 const plannerSource = read('app/plan/page.tsx');
 const exploreSource = read('app/explore/ExploreClient.tsx');

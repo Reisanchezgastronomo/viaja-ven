@@ -22,6 +22,7 @@ export interface Experience {
     locationName: string;
     priceTier: PriceTier;
     imageUrl: string;
+    imageCredit?: { author: string; sourceUrl: string; license: string; licenseUrl: string };
     description: string;
     shortDescription: string;
     includes: string[];
