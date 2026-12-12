@@ -59,16 +59,21 @@ const routeMatches = [...routeSource.matchAll(/slug: '([^']+)',\s*\n\s*title: '(
 assert.equal(routeMatches.length, 3, 'Se conservan tres rutas.');
 const expectedTitles = new Set(['Café + Bakery', 'Cocina tradicional coloniera', 'La Colonia en familia']);
 const allOptions = [];
+const expectedRouteCounts = { 'cafe-strudel': 4, 'comida-tipica': 6, 'en-familia': 7 };
 for (const [, slug, title, content] of routeMatches) {
   assert.ok(expectedTitles.has(title), 'Título de ruta desconocido: ' + title);
   const choices = [...content.matchAll(/'([^']+)'/g)].map(m => m[1]);
-  assert.equal(choices.length, 4, 'Cada ruta mantiene cuatro opciones: ' + slug);
+  assert.equal(choices.length, expectedRouteCounts[slug], 'Número de alternativas por ruta: ' + slug);
+  assert.equal(new Set(choices).size, choices.length, 'No duplicar una experiencia DENTRO de su propia ruta: ' + slug);
   for (const option of choices) {
     assert.ok(experienceSlugs.includes(option), 'Opción ausente del catálogo: ' + option);
     allOptions.push(option);
   }
 }
-assert.equal(new Set(allOptions).size, allOptions.length, 'Las rutas no deben mezclar ni duplicar alternativas.');
+assert.equal(new Set(allOptions).size, 16, 'Los 16 perfiles originales deben seguir accesibles en las rutas.');
+assert.equal(allOptions.length, 17, 'Una experiencia puede estar en dos rutas si tiene sentido gastronómico.');
+assert.equal(allOptions.filter(slug => slug === 'strudel-de-manzana').length, 2,
+  'El strudel puede formar parte tanto de Café + Bakery como de En familia.');
 assert.match(routeSource, /imageUrl: '\/images\/experiences\/strudel-manzana\.png'/, 'Preservar foto del strudel.');
 
 assert.match(experienceSource, /Panadería artesanal tradicional alemana/);
@@ -124,7 +129,7 @@ assert.doesNotMatch(coastSource, /\/explore\?route=/, 'Costa conceptual no debe 
 process.stdout.write('VIAJA · Costa: hero, 3 fotografías de ejes, fuentes, licencias y CTA original: OK\n');
 
 
-process.stdout.write('VIAJA · 3 rutas, 12 alternativas propias y contexto de plan coherente: OK\n');
+process.stdout.write('VIAJA · 3 rutas, 16 experiencias, 17 asignaciones coherentes y reuso: OK\n');
 
 
 
@@ -184,7 +189,7 @@ assert.ok(!homeCode.includes('ref={routesRef}'),
   'Las tres tarjetas principales deben seguir visibles aunque falle IntersectionObserver.');
 for (const route of currentRoutes) {
   const url = '/rutas/' + route.slug;
-  assert.ok(url.length > 8 && route.experienceSlugs.length === 4,
+  assert.ok(url.length > 8 && route.experienceSlugs.length === expectedRouteCounts[route.slug],
     'Ruta individual incompleta: ' + url);
   assert.ok(route.experienceSlugs.every(slug => currentExperiences.some(e => e.slug === slug)),
     'La ruta enlaza a una experiencia ausente: ' + url);
@@ -223,13 +228,13 @@ assert.equal(unwanted.items.length, 0, 'Si no eligió una alternativa Café + Ba
 for (const route of currentRoutes) {
   const allowed = new Set(route.experienceSlugs);
   const chosen = route.experienceSlugs.map(slug => currentExperiences.find(e => e.slug === slug));
-  assert.equal(chosen.length, 4);
+  assert.equal(chosen.length, expectedRouteCounts[route.slug]);
   for (const exp of chosen) {
     assert.ok(exp && exp.imageUrl && exp.title && exp.shortDescription,
       'Cada alternativa en ' + route.title + ' debe tener fotografía, título y descripción.');
   }
   const output = generateItinerary(selections, [...chosen, byId('3'), byId('12')], route.slug);
-  assert.equal(output.items.length, 4, 'La ruta preserva sus cuatro alternativas y deduplica.');
+  assert.equal(output.items.length, chosen.length, 'La ruta respeta sus alternativas y deduplica.');
   assert.ok(output.items.every(i => allowed.has(i.experience.slug)), 'El itinerario no mezcla rutas.');
   // Misma fuente editorial del explorador al paso 2 y al itinerario final.
   for (const item of output.items) {
@@ -356,6 +361,33 @@ assert.ok(exploreSource.includes('activatedRoute.current') && exploreSource.incl
 assert.ok(exploreSource.includes("type: 'PREPARE_ROUTE_PLAN'"),
   'Planificar dentro de la misma ruta no debe borrar las nuevas elecciones.');
 process.stdout.write('VIAJA · regresión crítica Café → Familia → Tradicional, guardado y enlaces: OK\\n');
+
+
+const bySlug = (slug) => currentExperiences.find(e => e.slug === slug);
+assert.deepEqual(cafeRoute.experienceSlugs, [
+  'cafe-de-montana', 'strudel-de-manzana', 'panaderia-herencia-alemana', 'selva-negra-tradicion',
+], 'Café + Bakery sigue exactamente como fue aprobada.');
+assert.deepEqual(traditionalRoute.experienceSlugs, [
+  'charcuteria-coloniera', 'bratwurst-tradicional', 'cocina-herencia-alemana',
+  'mesa-sabores-tradicionales', 'maridajes-de-malta', 'cultura-cervecera-montana',
+], 'La cocina tradicional reutiliza sus seis experiencias originales.');
+assert.deepEqual(familyRoute.experienceSlugs, [
+  'mercado-productos-locales', 'fresas-de-montana', 'conservas-de-montana',
+  'chocolate-artesanal', 'strudel-de-manzana', 'mesa-para-compartir', 'paisajes-y-miradores',
+], 'La ruta familiar reutiliza siete experiencias del catálogo, incluida la de Café.');
+let shared = dispatch(initialState, 'START_ROUTE', { slug: cafeRoute.slug, experienceSlugs: cafeRoute.experienceSlugs });
+shared = dispatch(shared, 'ADD_EXPERIENCE', bySlug('strudel-de-manzana'));
+shared = dispatch(shared, 'START_ROUTE', { slug: familyRoute.slug, experienceSlugs: familyRoute.experienceSlugs });
+assert.equal(shared.selectedExperiences.length, 0,
+  'La experiencia compartida (strudel) NO se arrastra al abrir En familia.');
+shared = dispatch(shared, 'ADD_EXPERIENCE', bySlug('strudel-de-manzana'));
+shared = dispatch(shared, 'ADD_EXPERIENCE', bySlug('fresas-de-montana'));
+shared = dispatch(shared, 'PREPARE_ROUTE_PLAN', { slug: familyRoute.slug, experienceSlugs: familyRoute.experienceSlugs });
+assert.deepEqual(shared.selectedExperiences.map(e => e.slug), ['strudel-de-manzana','fresas-de-montana'],
+  'Una vez elegidas en la ruta familiar, las dos experiencias sí se conservan al planificar.');
+const familySharedItinerary = generateItinerary(selections, shared.selectedExperiences, shared.selectedRouteSlug);
+assert.deepEqual(familySharedItinerary.items.map(i => i.experience.slug), ['strudel-de-manzana','fresas-de-montana']);
+process.stdout.write('VIAJA · catálogo intacto, ruta Café intacta, Tradicional/Familia complementadas y reuso aislado: OK\\n');
 
 process.stdout.write('VIAJA · Flujo real del estado + Mi plan → Continuar → Quitar → Generar, libre y ruta: OK\n');
 
