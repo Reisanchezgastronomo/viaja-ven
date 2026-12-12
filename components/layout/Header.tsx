@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Button from '@/components/ui/Button';
+import { usePlan } from '@/lib/plan-context';
 
 const navItems = [
     { label: 'Experiencias', href: '/explore' },
@@ -15,6 +16,12 @@ export default function Header() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
+    const { state, dispatch } = usePlan();
+    // Un itinerario ya generado no debe quedar seleccionado cuando el
+    // visitante inicia otra exploración mediante la cabecera.
+    const leaveCompletedItinerary = () => {
+        if (state.itinerary) dispatch({ type: 'CLEAR_PLAN' });
+    };
     const isCostaConcept = pathname === '/destinos/costa-araguena';
     const currentNavItems = isCostaConcept
         ? [
@@ -47,7 +54,7 @@ export default function Header() {
         >
             <div className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-full`}>
                 {/* Logo */}
-                <Link href="/" className="flex items-center gap-2.5 group">
+                <Link href="/" onClick={leaveCompletedItinerary} className="flex items-center gap-2.5 group">
                     <span className={`font-[family-name:var(--font-editorial)] text-2xl tracking-[0.02em] ${isTransparent ? 'text-white' : 'text-primary-dark'}`}>VIAJA</span>
                     <span className={`hidden sm:block border-l pl-3 text-[10px] uppercase tracking-[0.17em] ${isTransparent ? 'text-white/85 border-white/40' : 'text-text-muted border-line'}`}>Venezuela Auténtica</span>
                 </Link>
@@ -60,6 +67,7 @@ export default function Header() {
                             <Link
                                 key={item.href}
                                 href={item.href}
+                                onClick={leaveCompletedItinerary}
                                 className={`relative text-sm font-medium transition-colors hover-underline ${isTransparent
                                     ? 'text-white/90 hover:text-white'
                                     : isActive ? 'text-primary' : 'text-[#51443C] hover:text-primary-dark'
@@ -75,6 +83,7 @@ export default function Header() {
                 <div className="hidden md:block">
                     <Button
                         href={headerCtaHref}
+                        onClick={leaveCompletedItinerary}
                         size="sm"
                         className={`transition-all duration-300 ${isTransparent
                             ? '!bg-white/20 !backdrop-blur-md !border-white/30 !text-white hover:!bg-white hover:!text-primary-dark shadow-lg'
@@ -120,7 +129,7 @@ export default function Header() {
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                onClick={() => setMobileOpen(false)}
+                                onClick={() => { leaveCompletedItinerary(); setMobileOpen(false); }}
                                 className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${isActive
                                     ? 'bg-primary/5 text-primary'
                                     : 'text-gray-600 hover:bg-gray-50'
@@ -131,7 +140,7 @@ export default function Header() {
                         );
                     })}
                     <div className="pt-4 px-2">
-                        <Button href={headerCtaHref} fullWidth size="md" onClick={() => setMobileOpen(false)}>
+                        <Button href={headerCtaHref} fullWidth size="md" onClick={() => { leaveCompletedItinerary(); setMobileOpen(false); }}>
                             {headerCtaLabel}
                         </Button>
                     </div>

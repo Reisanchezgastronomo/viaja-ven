@@ -459,4 +459,51 @@ assert.match(read('lib/share-metadata.ts'), /VERCEL_ENV === 'preview'/);
 assert.match(ogSource, /routes\.find\(\(item\) => item\.slug === url\.searchParams\.get\("ruta"\)\)/, 'La imagen OG interpreta el slug de la ruta.');
 assert.match(ogSource, /loadRoutePhoto\(route\.imageUrl\)/, 'La imagen de ruta debe corresponder a su fotografía.');
 assert.match(metadataSource, /VIAJA \| Turismo gastronómico · Venezuela Auténtica/, 'Portada de VIAJA con nombre de plataforma.');
+
+/**
+ * G056 · Regresión del defecto reportado en el flujo real:
+ * generar → ver resultado → elegir WhatsApp/correo → volver a Experiencias.
+ * La versión previa sólo probaba cambio de ruta; nunca salida final.
+ */
+let completed = dispatch(initialState, 'START_ROUTE', {
+  slug: cafeRoute.slug, experienceSlugs: cafeRoute.experienceSlugs,
+});
+completed = dispatch(completed, 'ADD_EXPERIENCE', byId('4'));
+completed = dispatch(completed, 'ADD_EXPERIENCE', byId('14'));
+completed = dispatch(completed, 'SET_DATE', '2026-12-20');
+const completedItinerary = generateItinerary(selections, completed.selectedExperiences, completed.selectedRouteSlug);
+completed = dispatch(completed, 'SET_ITINERARY', completedItinerary);
+assert.equal(completed.itinerary.items.length, 2, 'El resumen debe existir antes de finalizar.');
+const finished = dispatch(completed, 'CLEAR_PLAN');
+assert.equal(finished.itinerary, null, 'Al finalizar no debe quedar el itinerario anterior.');
+assert.equal(finished.selectedRouteSlug, null, 'Al finalizar se libera el contexto anterior.');
+assert.deepEqual(finished.selectedExperiences, [], 'Al finalizar quedan cero tarjetas marcadas.');
+assert.equal(finished.selections.date, null, 'La fecha anterior también se borra.');
+assert.equal(finished.savedAt, null, 'El estado persistido no conserva resultados anteriores.');
+const nextFamily = dispatch(finished, 'START_ROUTE', {
+  slug: familyRoute.slug, experienceSlugs: familyRoute.experienceSlugs,
+});
+assert.equal(nextFamily.selectedExperiences.length, 0);
+assert.equal(nextFamily.itinerary, null);
+assert.equal(nextFamily.selectedRouteSlug, familyRoute.slug);
+assert.match(exploreSource, /else if \(state\.itinerary\) \{\s*dispatch\(\{ type: 'CLEAR_PLAN' \}\)/,
+  'Volver a Experiencias después de completar un itinerario debe reiniciar el plan.');
+assert.match(exploreSource, /state\.selectedRouteSlug !== selectedRoute\.slug \|\| state\.itinerary/,
+  'Volver por Atrás a la ruta original debe limpiar la selección terminada.');
+assert.match(read('components\/layout\/Header.tsx'), /const leaveCompletedItinerary = \(\) => \{\s*if \(state\.itinerary\) dispatch\(\{ type: 'CLEAR_PLAN' \}\)/,
+  'Navegar con la cabecera debe limpiar un itinerario ya terminado.');
+assert.match(modalSource, /Finalizar recorrido y explorar otras experiencias/,
+  'WhatsApp, correo y formulario deben ofrecer salida clara de la demostración.');
+assert.match(plannerSource, /onFinish=\{\(\) => \{\s*dispatch\(\{ type: 'CLEAR_PLAN' \}\)/,
+  'La vista final del plan debe reiniciar el estado al elegir Finalizar.');
+assert.match(itineraryPageSource, /onFinish=\{\(\) => \{\s*dispatch\(\{ type: 'CLEAR_PLAN' \}\)/,
+  'La vista de itinerario detallado también debe reiniciar al finalizar.');
+const allFamilyChoices = familyRoute.experienceSlugs.map(slug => currentExperiences.find(e => e.slug === slug));
+assert.equal(allFamilyChoices.length, 7);
+assert.ok(allFamilyChoices.every(Boolean), 'Familia debe tener sus siete fichas reales del catálogo.');
+const familyDirectPage = read('app/rutas/[slug]/page.tsx');
+assert.match(familyDirectPage, /<ExploreRoute routeSlug=\{route\.slug\} \/>/,
+  'El enlace de Familia debe resolver las siete experiencias desde su propio slug.');
+process.stdout.write('VIAJA · CIERRE REAL WhatsApp/correo → Experiencias: cero selecciones, nuevas rutas limpias: OK\\n');
+
 process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');

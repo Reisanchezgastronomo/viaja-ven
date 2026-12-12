@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import ExperienceCard from '@/components/ExperienceCard';
@@ -35,31 +35,30 @@ function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
     const { state, dispatch } = usePlan();
 
     const selectedRoute = routes.find((r) => r.slug === routeSlug);
-    // Los enlaces directos, antiguos y la navegación interna deben iniciar la ruta
-    // elegida, aunque el visitante tenga otro itinerario guardado en el navegador.
-    // Ref impide que un cambio de estado dentro de esta vista reinicie su selección.
-    const activatedRoute = useRef<string | null>(null);
+    // Una ruta acabada no es un borrador pendiente. Volver desde el itinerario
+    // finalizado al explorador siempre comienza una selección nueva.
+    // En rutas directas, la identidad de la ruta queda fijada y la selección
+    // anterior se limpia, incluso al volver con Atrás o recargar el navegador.
     useEffect(() => {
-        if (!selectedRoute) {
-            activatedRoute.current = null;
-            return;
+        if (selectedRoute) {
+            if (state.selectedRouteSlug !== selectedRoute.slug || state.itinerary) {
+                dispatch({
+                    type: 'START_ROUTE',
+                    payload: { slug: selectedRoute.slug, experienceSlugs: selectedRoute.experienceSlugs },
+                });
+            }
+        } else if (state.itinerary) {
+            dispatch({ type: 'CLEAR_PLAN' });
         }
-        if (activatedRoute.current === selectedRoute.slug) return;
-        activatedRoute.current = selectedRoute.slug;
-        if (state.selectedRouteSlug !== selectedRoute.slug) {
-            dispatch({
-                type: 'START_ROUTE',
-                payload: { slug: selectedRoute.slug, experienceSlugs: selectedRoute.experienceSlugs },
-            });
-        }
-    }, [selectedRoute, state.selectedRouteSlug, dispatch]);
+    }, [selectedRoute, state.selectedRouteSlug, state.itinerary, dispatch]);
     const filtered = selectedRoute
         ? selectedRoute.experienceSlugs.map((slug) => experiences.find((e) => e.slug === slug)).filter((e): e is (typeof experiences)[number] => Boolean(e))
         : activeCategory === 'all'
             ? experiences
             : experiences.filter((e) => e.category === activeCategory);
 
-    const selectedInView = selectedRoute
+    // Evitar enseñar un plan terminado durante el primer render de regreso.
+    const selectedInView = state.itinerary ? [] : selectedRoute
         ? state.selectedExperiences.filter(e => selectedRoute.experienceSlugs.includes(e.slug))
         : state.selectedExperiences;
 

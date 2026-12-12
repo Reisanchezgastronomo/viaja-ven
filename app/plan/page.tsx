@@ -616,6 +616,13 @@ export default function PlanPage() {
                 isOpen={showModal}
                 onClose={() => setShowModal(false)}
                 itinerary={state.itinerary}
+                onFinish={() => {
+                    dispatch({ type: 'CLEAR_PLAN' });
+                    setShowModal(false);
+                    setShowResult(false);
+                    setStep(1);
+                    router.push('/explore');
+                }}
             />
 
             <Toast

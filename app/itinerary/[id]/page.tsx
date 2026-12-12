@@ -1,6 +1,7 @@
 'use client';
 
 import { use, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import ConfirmationModal from '@/components/ConfirmationModal';
@@ -14,7 +15,8 @@ interface ItineraryPageProps {
 
 export default function ItineraryPage({ params }: ItineraryPageProps) {
     const { id } = use(params);
-    const { state } = usePlan();
+    const router = useRouter();
+    const { state, dispatch } = usePlan();
     const selectedRoute = routes.find(route => route.slug === state.selectedRouteSlug);
     const [showModal, setShowModal] = useState(false);
     const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle');
@@ -145,6 +147,11 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 isOpen={showModal}
                 onClose={() => setShowModal(false)}
                 itinerary={itinerary}
+                onFinish={() => {
+                    dispatch({ type: 'CLEAR_PLAN' });
+                    setShowModal(false);
+                    router.push('/explore');
+                }}
             />
         </div>
     );

@@ -9,6 +9,7 @@ interface ConfirmationModalProps {
     isOpen: boolean;
     onClose: () => void;
     itinerary: Itinerary | null;
+    onFinish?: () => void;
 }
 
 type Channel = 'whatsapp' | 'email' | 'web';
@@ -37,6 +38,7 @@ export default function ConfirmationModal({
     isOpen,
     onClose,
     itinerary,
+    onFinish,
 }: ConfirmationModalProps) {
     const [channel, setChannel] = useState<Channel | null>(null);
     const [emailSent, setEmailSent] = useState(false);
@@ -300,6 +302,16 @@ export default function ConfirmationModal({
                     <Button onClick={handleClose} variant="secondary" fullWidth>
                         Cerrar
                     </Button>
+                </div>
+            )}
+            {channel && onFinish && (
+                <div className="mt-6 border-t border-line pt-5">
+                    <Button type="button" variant="secondary" fullWidth onClick={onFinish}>
+                        Finalizar recorrido y explorar otras experiencias
+                    </Button>
+                    <p className="mt-2 text-center text-xs text-text-muted">
+                        Termina esta demostración y limpia la selección para iniciar otra.
+                    </p>
                 </div>
             )}
         </Modal>
