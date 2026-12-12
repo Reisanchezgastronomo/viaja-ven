@@ -109,7 +109,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
               {' · '}<a href={experience.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{experience.imageCredit.license}</a>
               {' · '}Recorte adaptable; la imagen no acredita un proveedor local.
             </p>
-          )
+          )}
         </div>
       </section>
 
