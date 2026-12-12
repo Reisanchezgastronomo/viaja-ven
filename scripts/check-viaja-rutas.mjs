@@ -165,27 +165,28 @@ const { routes: currentRoutes } = routesModule;
 const routeCardCode = read('components/RouteCard.tsx');
 const homeCode = read('app/page.tsx');
 const routesPageCode = read('app/rutas/[slug]/page.tsx');
-assert.match(routeCardCode, /href=\\{\\`\\/rutas\\/\\$\\{encodeURIComponent\\(route\\.slug\\)\\}\\`\\}/,
+assert.ok(routeCardCode.includes('href={`/rutas/${encodeURIComponent(route.slug)}`}'),
   'Cada tarjeta debe enlazar a la URL independiente de su ruta.');
-assert.match(routesPageCode, /generateStaticParams\\(\\)/,
+assert.ok(routesPageCode.includes('generateStaticParams()'),
   'Las tres rutas deben generarse como páginas reales.');
-assert.match(routesPageCode, /dynamicParams = false/,
+assert.ok(routesPageCode.includes('dynamicParams = false'),
   'Un slug inexistente no debe confundirse con otra ruta.');
-assert.match(routesPageCode, /ExploreClient fixedRouteSlug=\\{route\\.slug\\}/,
+assert.ok(routesPageCode.includes('<ExploreClient fixedRouteSlug={route.slug} />'),
   'La ficha independiente debe mostrar únicamente sus propias experiencias.');
-assert.match(exploreSource, /fixedRouteSlug \\?\\? useSearchParams\\(\\)\\.get\\('route'\\)/,
+assert.ok(exploreSource.includes("fixedRouteSlug ?? useSearchParams().get('route')"),
   'Conservar enlaces anteriores de explorador con parámetro route.');
-assert.doesNotMatch(exploreSource, /ref=\\{gridRef\\}|className="reveal grid/,
+assert.ok(!exploreSource.includes('ref={gridRef}') && !exploreSource.includes('className="reveal grid'),
   'Una animación no puede dejar la cuadrícula invisible al cambiar de ruta.');
-assert.doesNotMatch(homeCode, /ref=\\{routesRef\\}/,
+assert.ok(!homeCode.includes('ref={routesRef}'),
   'Las tres tarjetas principales deben seguir visibles aunque falle IntersectionObserver.');
 for (const route of currentRoutes) {
-  const path = '/rutas/' + route.slug;
-  assert.ok(path.length > 8 && route.experienceSlugs.length === 4, 'Ruta individual incompleta: ' + path);
+  const url = '/rutas/' + route.slug;
+  assert.ok(url.length > 8 && route.experienceSlugs.length === 4,
+    'Ruta individual incompleta: ' + url);
   assert.ok(route.experienceSlugs.every(slug => currentExperiences.some(e => e.slug === slug)),
-    'La ruta enlaza a una experiencia ausente: ' + path);
+    'La ruta enlaza a una experiencia ausente: ' + url);
 }
-process.stdout.write('VIAJA · rutas directas /rutas/<slug>, compatibilidad legado y tarjetas siempre visibles: OK\\n');
+process.stdout.write('VIAJA · rutas directas /rutas/<slug>, legado y tarjetas visibles: OK\\n');
 
 const selections = {
   date: '2026-12-12',
