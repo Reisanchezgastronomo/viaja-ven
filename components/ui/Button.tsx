@@ -28,17 +28,17 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variantClasses: Record<ButtonVariant, string> = {
     primary:
-        'bg-accent-hot text-white font-medium hover:bg-accent-soft active:scale-[0.97] shadow-sm hover:shadow-md hover:shadow-accent-hot/20 disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none',
+        'bg-primary-dark text-white font-medium hover:bg-primary active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none',
     secondary:
-        'border border-primary-soft text-primary font-medium hover:bg-primary-soft/10 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none',
+        'border border-primary-dark text-primary-dark font-medium hover:bg-primary-dark hover:text-white active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none',
     ghost:
         'text-text-main hover:bg-surface active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-    sm: 'px-4 py-2 text-sm rounded-lg',
-    md: 'px-6 py-3 text-base rounded-xl',
-    lg: 'px-8 py-4 text-lg rounded-xl',
+    sm: 'px-5 py-2.5 text-sm',
+    md: 'px-7 py-3 text-base',
+    lg: 'px-8 py-4 text-base',
 };
 
 const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(

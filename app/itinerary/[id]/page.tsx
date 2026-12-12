@@ -1,11 +1,13 @@
 'use client';
 
 import { use, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import ConfirmationModal from '@/components/ConfirmationModal';
 import ItineraryTimeline from '@/components/ItineraryTimeline';
 import { usePlan } from '@/lib/plan-context';
+import { routes } from '@/lib/mock/routes';
 
 interface ItineraryPageProps {
     params: Promise<{ id: string }>;
@@ -13,8 +15,11 @@ interface ItineraryPageProps {
 
 export default function ItineraryPage({ params }: ItineraryPageProps) {
     const { id } = use(params);
-    const { state } = usePlan();
+    const router = useRouter();
+    const { state, dispatch } = usePlan();
+    const selectedRoute = routes.find(route => route.slug === state.selectedRouteSlug);
     const [showModal, setShowModal] = useState(false);
+    const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
     const itinerary = state.itinerary;
 
@@ -34,10 +39,34 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 <p className="text-text-muted mb-8 max-w-sm mx-auto">
                     Crea tu plan personalizado con nuestro planificador para ver tu itinerario aquí.
                 </p>
-                <Button href="/plan">Crear mi plan</Button>
+                <Button href="/plan">Crear mi recorrido</Button>
             </div>
         );
     }
+
+    const shareItinerary = async () => {
+        if (!itinerary) return;
+        const summary = [
+            'VIAJA · Itinerario gastronómico de referencia',
+            `Fecha: ${itinerary.date} · Personas: ${itinerary.groupSize}`,
+            ...itinerary.items.map(item => `${item.time} · ${item.experience.title}`),
+            'Recorrido de demostración. No constituye una reserva ni confirma disponibilidad.',
+        ].join('\n');
+        if (typeof navigator.share === 'function') {
+            try {
+                await navigator.share({ title: 'Mi itinerario · VIAJA', text: summary });
+                return;
+            } catch (error) {
+                if (error instanceof Error && error.name === 'AbortError') return;
+            }
+        }
+        try {
+            await navigator.clipboard.writeText(summary);
+            setShareStatus('copied');
+        } catch {
+            setShareStatus('error');
+        }
+    };
 
     const paceLabel: Record<string, string> = {
         relajado: 'Relajado',
@@ -51,7 +80,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 {/* Header */}
                 <div className="flex items-center gap-3 mb-6">
                     <Link
-                        href="/plan"
+                        href="/plan?source=edit"
                         className="p-2 rounded-lg text-text-main hover:bg-surface transition"
                         aria-label="Volver al planificador"
                     >
@@ -60,23 +89,16 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                         </svg>
                     </Link>
                     <h1 className="font-heading font-semibold text-lg text-[#1D2939] flex-1">
-                        Tu itinerario
+                        {selectedRoute ? `Tu itinerario · ${selectedRoute.title}` : 'Tu itinerario'}
                     </h1>
                     <div className="flex gap-2">
                         <button
-                            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-line text-text-main hover:bg-surface transition cursor-pointer"
-                            onClick={() => {
-                                // Mock: share
-                                if (navigator.share) {
-                                    navigator.share({
-                                        title: 'Mi itinerario en Viaja',
-                                        text: 'Mira mi plan gastronómico en VenezueLautentica',
-                                        url: window.location.href,
-                                    }).catch(() => { });
-                                }
-                            }}
+                            type="button"
+                            className="px-3 py-1.5 text-xs font-medium rounded-sm border border-line text-text-main hover:bg-surface transition"
+                            onClick={shareItinerary}
+                            aria-label="Compartir resumen de mi itinerario"
                         >
-                            Compartir
+                            {shareStatus === 'copied' ? 'Resumen copiado' : shareStatus === 'error' ? 'No se pudo copiar' : 'Compartir resumen'}
                         </button>
                     </div>
                 </div>
@@ -84,7 +106,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 {/* Summary */}
                 <div className="bg-surface rounded-2xl p-5 mb-8">
                     <h2 className="font-heading font-bold text-xl text-[#1D2939] mb-3">
-                        Tu itinerario
+                        {selectedRoute ? `Tu itinerario · ${selectedRoute.title}` : 'Tu itinerario'}
                     </h2>
                     <div className="flex flex-wrap gap-3">
                         <span className="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-line text-text-main">
@@ -103,26 +125,11 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 </div>
 
                 {/* Timeline */}
-                <ItineraryTimeline
-                    items={itinerary.items}
-                    onViewLocation={(itemId) => {
-                        // Mock: open map
-                        const item = itinerary.items.find((i) => i.id === itemId);
-                        if (item) {
-                            window.open(
-                                `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.experience.locationName)}`,
-                                '_blank'
-                            );
-                        }
-                    }}
-                    onSwap={() => {
-                        // Mock: would open a swap modal
-                    }}
-                />
+                <ItineraryTimeline items={itinerary.items} />
 
                 {/* Notes */}
                 <p className="text-xs text-text-muted mt-8 text-center">
-                    Puedes modificar tu plan en cualquier momento.
+                    <Link href="/plan?source=edit" className="font-semibold text-primary-dark underline underline-offset-4">Volver al planificador</Link> para modificar la selección o el horario.
                 </p>
             </div>
 
@@ -130,7 +137,7 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
             <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-line p-4 z-30 sticky-cta">
                 <div className="max-w-2xl mx-auto">
                     <Button onClick={() => setShowModal(true)} fullWidth size="lg">
-                        Confirmar este plan
+                        Ver solicitud de ejemplo
                     </Button>
                 </div>
             </div>
@@ -140,6 +147,11 @@ export default function ItineraryPage({ params }: ItineraryPageProps) {
                 isOpen={showModal}
                 onClose={() => setShowModal(false)}
                 itinerary={itinerary}
+                onFinish={() => {
+                    dispatch({ type: 'CLEAR_PLAN' });
+                    setShowModal(false);
+                    router.push('/explore');
+                }}
             />
         </div>
     );

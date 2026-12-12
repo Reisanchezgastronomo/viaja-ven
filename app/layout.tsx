@@ -3,6 +3,7 @@ import { Outfit, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { PlanProvider } from "@/lib/plan-context";
 import AppShell from "@/components/layout/AppShell";
+import { publicSiteUrl, activeSiteUrl, shareImageUrl } from "@/lib/share-metadata";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -15,54 +16,40 @@ const inter = Inter({
 });
 
 const playfair = Playfair_Display({
-  variable: "--font-display",
+  variable: "--font-editorial",
   subsets: ["latin"],
   weight: ["400", "700", "800"],
   style: ["normal", "italic"],
 });
 
-// Dominio público de la plataforma. Debe coincidir con la URL que se comparte.
-const siteUrl = "https://viaja-ven-rei-sanchez.vercel.app";
-const shareImage = siteUrl + "/api/og?v=3";
-const pageTitle = "VIAJA | Venezuela Auténtica · Demostrador gastronómico";
-const shareDescription =
-  "Explora el potencial de rutas y experiencias gastronómicas organizadas en Colonia Tovar. Demostrador ilustrativo de Rei Sánchez | Dirección Ejecutiva, sin reservas ni pagos.";
-
+// Enlaces distribuidos por WhatsApp, DM y correo: metadatos de la URL compartida.
+// La URL canónica pública permanece intacta; la vista previa muestra sus propios artes.
 export const metadata: Metadata = {
-  title: pageTitle,
-  description: shareDescription,
-  metadataBase: new URL(siteUrl),
-  alternates: {
-    canonical: siteUrl,
-  },
-  icons: {
-    icon: "/icon.png",
-    apple: "/apple-icon.png",
-  },
+  title: "VIAJA | Turismo gastronómico · Venezuela Auténtica",
+  description: "Rutas gastronómicas de La Colonia Tovar, Café + Bakery y una mirada a Costa Aragüeña. Experiencias con identidad en VIAJA.",
+  metadataBase: new URL(activeSiteUrl),
+  alternates: { canonical: publicSiteUrl },
+  icons: { icon: "/icon.png", apple: "/apple-icon.png" },
   openGraph: {
-    title: "Venezuela Auténtica | VIAJA",
-    description:
-      "Del valor de un territorio a experiencias gastronómicas organizadas. VIAJA: demostrador de Colonia Tovar, sin reservas ni pagos.",
-    url: siteUrl,
-    siteName: "Venezuela Auténtica",
-    images: [
-      {
-        url: shareImage,
-        width: 1200,
-        height: 630,
-        alt: "Venezuela Auténtica | VIAJA. Del valor de un territorio a experiencias gastronómicas organizadas.",
-        type: "image/png",
-      },
-    ],
+    title: "VIAJA | Turismo gastronómico · Venezuela Auténtica",
+    description: "Conectamos rutas, marcas y experiencias gastronómicas para descubrir territorios con identidad. Conoce VIAJA.",
+    url: activeSiteUrl,
+    siteName: "VIAJA · Venezuela Auténtica",
+    images: [{
+      url: shareImageUrl("colonia"),
+      width: 1200,
+      height: 630,
+      alt: "VIAJA · Turismo gastronómico y experiencias de Venezuela Auténtica",
+      type: "image/jpeg",
+    }],
     locale: "es_VE",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Venezuela Auténtica | VIAJA",
-    description:
-      "Rutas y experiencias gastronómicas organizadas. Demostrador de Colonia Tovar, sin reservas ni pagos.",
-    images: [shareImage],
+    title: "VIAJA · La Colonia Tovar | Turismo gastronómico",
+    description: "Experiencias, rutas e identidad gastronómica. Conoce VIAJA, de Venezuela Auténtica.",
+    images: [shareImageUrl("colonia")],
   },
 };
 

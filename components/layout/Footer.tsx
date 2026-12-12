@@ -1,104 +1,61 @@
+'use client';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
-
-const socialLinks = [
-    {
-        label: 'Instagram',
-        href: '#',
-        icon: (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" />
-                <circle cx="12" cy="12" r="5" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-        ),
-    },
-    {
-        label: 'TikTok',
-        href: '#',
-        icon: (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-            </svg>
-        ),
-    },
-    {
-        label: 'WhatsApp',
-        href: 'https://wa.me/573019900983?text=Hola%20Rei%2C%20conoc%C3%AD%20VIAJA%20y%20quisiera%20conversar%20sobre%20una%20oportunidad%20de%20colaboraci%C3%B3n.',
-        icon: (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
-            </svg>
-        ),
-    },
-];
 
 export default function Footer() {
+    const isCostaConcept = usePathname() === '/destinos/costa-araguena';
     return (
-        <footer className="relative border-t border-transparent bg-white">
-            {/* Gradient top border */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-
+        <footer className="relative border-t border-line bg-[#F3F0E9]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-10">
                     {/* Brand */}
                     <div className="sm:col-span-2">
                         <Link href="/" className="flex items-center gap-2 mb-4 group">
-                            <Image
-                                src="/logo.svg"
-                                alt="VenezueLautentica logo"
-                                width={28}
-                                height={28}
-                                className="w-7 h-7 transition-transform group-hover:rotate-90 duration-500"
-                            />
-                            <span className="font-[family-name:var(--font-display)] font-bold text-xl tracking-tight text-primary-dark italic">
-                                VenezueLautentica
-                            </span>
+                            <span className="font-[family-name:var(--font-editorial)] text-2xl text-primary-dark">VIAJA</span>
+                            <span className="ml-3 border-l border-line pl-3 text-xs uppercase tracking-[0.12em] text-text-muted">Venezuela Auténtica</span>
                         </Link>
                         <p className="text-sm text-text-muted leading-relaxed max-w-xs mb-6">
-                            Demostrador de turismo gastronómico en Colonia Tovar.
-                            Las experiencias son ilustrativas; Sello Valor está en desarrollo.
+                            Explora la identidad gastronómica de La Colonia Tovar. Una plataforma de Venezuela Auténtica para conectar destinos, experiencias y visitantes.
                         </p>
 
                         <div className="mb-5 flex flex-wrap gap-3 text-xs font-semibold">
+                            <a href="https://venezuela-autentica.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Venezuela Auténtica</a>
                             <a href="https://reisanchez-direccion-ejecutiva.netlify.app" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Dirección Ejecutiva</a>
-                            <a href="https://integra-operacion-mvp.vercel.app" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">INTEGRA</a>
+                            <a href="https://reisanchez-direccion-ejecutiva.netlify.app/integra" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">INTEGRA</a>
                         </div>
 
-                        {/* Social icons */}
-                        <div className="flex items-center gap-3">
-                            {socialLinks.map((s) => (
-                                <a
-                                    key={s.label}
-                                    href={s.href}
-                                    aria-label={s.label}
-                                    className="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-text-muted hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all duration-200"
-                                >
-                                    {s.icon}
-                                </a>
-                            ))}
-                        </div>
+                        <p className="mt-6 max-w-xl text-[11px] leading-relaxed text-text-muted">
+                            Créditos de fotografía: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Colonia_Tovar,_estado_Aragua,_Venezuela.jpg" target="_blank" rel="noopener noreferrer">Aldo Sánchez · paisaje de La Colonia Tovar</a>
+                            {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>);
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Gegrillter_Schweinehaxen_Becherbr%C3%A4u_Bayreuth.jpg" target="_blank" rel="noopener noreferrer">Benreis · plato de tradición alemana</a>
+                            {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>; fotografía culinaria referencial tomada en Alemania);
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Entrada_Colonia_Tovar.jpg" target="_blank" rel="noopener noreferrer">Rjcastillo · entrada de La Colonia</a>
+                            {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>);
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Bah%C3%ADa_de_Cata,_Costas_de_Aragua.jpg" target="_blank" rel="noopener noreferrer">Carlos E. Pérez S. L. · Costa Aragüeña</a>
+                            {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).
+                            Se han adaptado encuadres para la interfaz.
+                        </p>
+
+                        <a className="mt-6 inline-flex border-b border-primary-dark pb-1 text-sm font-medium text-primary-dark" href="https://wa.me/573019900983?text=Hola%20Rei%2C%20conoc%C3%AD%20VIAJA%20y%20quisiera%20conversar." target="_blank" rel="noopener noreferrer">Conversar sobre VIAJA</a>
                     </div>
 
-                    {/* Links */}
+                    {/* Navegación contextual: no enviar Costa conceptual al planificador coloniero */}
                     <div>
-                        <h4 className="text-sm font-semibold text-gray-900 mb-4">Explorar</h4>
+                        <h4 className="mb-4 text-sm font-semibold text-[#30231E]">Explorar</h4>
                         <ul className="space-y-3">
-                            <li>
-                                <Link href="/explore" className="text-sm text-text-muted hover:text-primary transition-colors hover-underline">
-                                    Experiencias
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/#rutas" className="text-sm text-text-muted hover:text-primary transition-colors hover-underline">
-                                    Rutas curadas
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/plan" className="text-sm text-text-muted hover:text-primary transition-colors hover-underline">
-                                    Planificar visita
-                                </Link>
-                            </li>
+                            {isCostaConcept ? (
+                                <>
+                                    <li><Link href="/" className="text-sm text-text-muted hover:text-primary-dark">VIAJA · Inicio</Link></li>
+                                    <li><Link href="/destinos/costa-araguena#explorar" className="text-sm text-text-muted hover:text-primary-dark">Experiencias de la Costa</Link></li>
+                                    <li><Link href="/#rutas" className="text-sm text-text-muted hover:text-primary-dark">La Colonia Tovar</Link></li>
+                                </>
+                            ) : (
+                                <>
+                                    <li><Link href="/explore" className="text-sm text-text-muted hover:text-primary-dark">Experiencias</Link></li>
+                                    <li><Link href="/#rutas" className="text-sm text-text-muted hover:text-primary-dark">Rutas de La Colonia Tovar</Link></li>
+                                    <li><Link href="/plan" className="text-sm text-text-muted hover:text-primary-dark">Planificar La Colonia Tovar</Link></li>
+                                </>
+                            )}
                         </ul>
                     </div>
 
@@ -113,17 +70,17 @@ export default function Footer() {
                                 </svg>
                                 Colonia Tovar, Aragua
                             </li>
-                            <li className="text-sm text-text-muted">Venezuela 🇻🇪</li>
+                            <li className="text-sm text-text-muted">Venezuela</li>
                         </ul>
                     </div>
                 </div>
 
                 <div className="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p className="text-xs text-text-muted">
-                        © {new Date().getFullYear()} VenezueLautentica · Turismo Gastronómico. Todos los derechos reservados.
+                        © {new Date().getFullYear()} Venezuela Auténtica · VIAJA | Turismo gastronómico.
                     </p>
                     <p className="text-xs text-text-muted">
-                        Hecho con ❤️ desde Colonia Tovar
+                        Experiencias · Rutas · Identidad · Negocio
                     </p>
                 </div>
             </div>

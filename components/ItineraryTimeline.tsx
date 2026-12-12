@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { categoryLabel } from '@/lib/category-labels';
 import Badge from '@/components/ui/Badge';
 import type { ItineraryItem as ItineraryItemType } from '@/lib/types';
 
@@ -43,7 +44,7 @@ export default function ItineraryTimeline({
 
                                 <div className="flex-1 min-w-0">
                                     <Badge variant="category" className="mb-1 text-[10px]">
-                                        {item.experience.category}
+                                        {categoryLabel(item.experience.category)}
                                     </Badge>
                                     <h4 className="font-heading font-semibold text-sm text-[#1D2939] leading-tight line-clamp-1">
                                         {item.experience.title}
