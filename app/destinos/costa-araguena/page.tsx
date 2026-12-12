@@ -118,6 +118,14 @@ export default function CostaAraguenaPage() {
               <span className="text-xs font-semibold tracking-[0.16em] text-primary">{v.numero}</span>
               <h3 className="mt-4 font-[family-name:var(--font-editorial)] text-[clamp(1.8rem,2.6vw,2.4rem)] font-normal leading-[1.14] text-[#30231E]">{v.titulo}</h3>
               <p className="mt-4 max-w-sm text-sm leading-[1.8] text-text-muted">{v.texto}</p>
+              {v.numero === '01' && (
+                <p className="mt-4 max-w-sm text-xs leading-[1.8] text-text-muted">
+                  En 2026, Chuao fue reconocido por ONU Turismo entre los <em>Best Tourism Villages</em>, una distinción a su identidad territorial y patrimonio vivo.{' '}
+                  <a href="https://tourism-villages.unwto.org/es/villages/chuao/" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary-dark underline underline-offset-4 hover:text-primary">
+                    Conocer el reconocimiento oficial ↗
+                  </a>
+                </p>
+              )}
             </article>
           ))}
         </div>
