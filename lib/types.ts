@@ -22,12 +22,14 @@ export interface Experience {
     locationName: string;
     priceTier: PriceTier;
     imageUrl: string;
+    imageCredit?: { author: string; sourceUrl: string; license: string; licenseUrl: string };
     description: string;
     shortDescription: string;
     includes: string[];
     idealFor: string[];
-    rating: number;
-    reviewCount: number;
+    /** Sólo se completan con evidencia verificable; el demostrador no publica valoraciones inventadas. */
+    rating?: number;
+    reviewCount?: number;
     pricePerPerson?: number;
 }
 
@@ -78,11 +80,16 @@ export type PlanAction =
     | { type: 'ADD_EXPERIENCE'; payload: Experience }
     | { type: 'REMOVE_EXPERIENCE'; payload: string }
     | { type: 'SET_ITINERARY'; payload: Itinerary }
+    | { type: 'START_ROUTE'; payload: { slug: string; experienceSlugs: string[] } }
+    | { type: 'PREPARE_ROUTE_PLAN'; payload: { slug: string; experienceSlugs: string[] } }
+    | { type: 'START_FREE_PLAN' }
     | { type: 'CLEAR_PLAN' };
 
 export interface PlanState {
     selections: PlanSelections;
     selectedExperiences: Experience[];
+    /** Preset territorial activo; null para exploración libre. */
+    selectedRouteSlug: string | null;
     itinerary: Itinerary | null;
     savedAt: string | null;
 }

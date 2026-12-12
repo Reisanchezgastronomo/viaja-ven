@@ -1,22 +1,36 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Button from '@/components/ui/Button';
+import { usePlan } from '@/lib/plan-context';
 
 const navItems = [
-    { label: 'Experiencias', href: '/explore' },
-    { label: 'Rutas', href: '/#rutas' },
-    { label: 'Planificar', href: '/plan' },
+    { label: 'Categorías', href: '/explore' },
+    { label: 'Rutas gastronómicas', href: '/#rutas' },
 ];
 
 export default function Header() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
-    const isHome = pathname === '/';
+    const { state, dispatch } = usePlan();
+    // Un itinerario ya generado no debe quedar seleccionado cuando el
+    // visitante inicia otra exploración mediante la cabecera.
+    const leaveCompletedItinerary = () => {
+        if (state.itinerary) dispatch({ type: 'CLEAR_PLAN' });
+    };
+    const isCostaConcept = pathname === '/destinos/costa-araguena';
+    const currentNavItems = isCostaConcept
+        ? [
+            { label: 'VIAJA', href: '/' },
+            { label: 'Rutas de la Costa', href: '/destinos/costa-araguena#explorar' },
+            { label: 'La Colonia Tovar', href: '/#rutas' },
+          ]
+        : navItems;
+    const headerCtaHref = isCostaConcept ? '/destinos/costa-araguena#explorar' : '/plan';
+    const headerCtaLabel = isCostaConcept ? 'Explorar la Costa' : 'Crear mi recorrido';
 
     useEffect(() => {
         const handleScroll = () => {
@@ -28,47 +42,34 @@ export default function Header() {
     }, []);
 
     // Determine header appearance states
-    const isTransparent = isHome && !isScrolled && !mobileOpen;
+    const isTransparent = false; // La nueva portada editorial utiliza papel claro: legibilidad permanente.
 
     return (
         <header
             className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-in-out ${isTransparent
                 ? 'bg-transparent border-transparent'
-                : 'bg-white/70 backdrop-blur-xl border-b border-white/20 shadow-sm supports-[backdrop-filter]:bg-white/60'
-                } ${isScrolled ? 'h-10' : 'h-14'}`}
+                : 'bg-[#FFFCF8]/95 border-b border-[#DCD2C8]'
+                } ${isScrolled ? 'h-14' : 'h-16'}`}
         >
             <div className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-full`}>
                 {/* Logo */}
-                <Link href="/" className="flex items-center gap-2.5 group">
-                    <div className={`relative transition-all duration-500 ${isTransparent ? 'brightness-0 invert' : ''}`}>
-                        <Image
-                            src="/logo.svg"
-                            alt="VenezueLautentica logo"
-                            width={32}
-                            height={32}
-                            className="w-8 h-8 transition-transform group-hover:rotate-[360deg] duration-700"
-                            priority
-                        />
-                    </div>
-                    <span
-                        className={`font-[family-name:var(--font-display)] font-bold text-xl tracking-tight italic transition-colors duration-300 ${isTransparent ? 'text-white' : 'text-primary-dark'
-                            }`}
-                    >
-                        VenezueLautentica
-                    </span>
+                <Link href="/" onClick={leaveCompletedItinerary} className="flex items-center gap-2.5 group">
+                    <span className={`font-[family-name:var(--font-editorial)] text-2xl tracking-[0.02em] ${isTransparent ? 'text-white' : 'text-primary-dark'}`}>VIAJA</span>
+                    <span className={`hidden sm:block border-l pl-3 text-[10px] uppercase tracking-[0.17em] ${isTransparent ? 'text-white/85 border-white/40' : 'text-text-muted border-line'}`}>Venezuela Auténtica</span>
                 </Link>
 
                 {/* Desktop nav */}
                 <nav className="hidden md:flex items-center gap-8" aria-label="Navegación principal">
-                    {navItems.map((item) => {
+                    {currentNavItems.map((item) => {
                         const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href.split('#')[0]));
                         return (
                             <Link
                                 key={item.href}
                                 href={item.href}
+                                onClick={leaveCompletedItinerary}
                                 className={`relative text-sm font-medium transition-colors hover-underline ${isTransparent
                                     ? 'text-white/90 hover:text-white'
-                                    : isActive ? 'text-primary' : 'text-gray-600 hover:text-primary'
+                                    : isActive ? 'text-primary' : 'text-[#51443C] hover:text-primary-dark'
                                     }`}
                             >
                                 {item.label}
@@ -80,14 +81,15 @@ export default function Header() {
                 {/* Desktop CTA */}
                 <div className="hidden md:block">
                     <Button
-                        href="/plan"
+                        href={headerCtaHref}
+                        onClick={() => dispatch({ type: 'CLEAR_PLAN' })}
                         size="sm"
                         className={`transition-all duration-300 ${isTransparent
                             ? '!bg-white/20 !backdrop-blur-md !border-white/30 !text-white hover:!bg-white hover:!text-primary-dark shadow-lg'
                             : ''
                             }`}
                     >
-                        Crear mi plan
+                        {headerCtaLabel}
                     </Button>
                 </div>
 
@@ -95,7 +97,7 @@ export default function Header() {
                 <button
                     className={`md:hidden p-2 rounded-lg transition-colors cursor-pointer ${isTransparent
                         ? 'text-white hover:bg-white/10'
-                        : 'text-gray-900 hover:bg-black/5'
+                        : 'text-[#30231E] hover:bg-[#E8D5CC]/40'
                         }`}
                     onClick={() => setMobileOpen(!mobileOpen)}
                     aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
@@ -120,13 +122,13 @@ export default function Header() {
                     className="bg-white/95 backdrop-blur-xl border-t border-gray-100 px-4 py-6 space-y-2 shadow-xl"
                     aria-label="Menú móvil"
                 >
-                    {navItems.map((item) => {
+                    {currentNavItems.map((item) => {
                         const isActive = pathname === item.href;
                         return (
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                onClick={() => setMobileOpen(false)}
+                                onClick={() => { leaveCompletedItinerary(); setMobileOpen(false); }}
                                 className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${isActive
                                     ? 'bg-primary/5 text-primary'
                                     : 'text-gray-600 hover:bg-gray-50'
@@ -137,8 +139,8 @@ export default function Header() {
                         );
                     })}
                     <div className="pt-4 px-2">
-                        <Button href="/plan" fullWidth size="md" onClick={() => setMobileOpen(false)}>
-                            Crear mi plan
+                        <Button href={headerCtaHref} fullWidth size="md" onClick={() => { dispatch({ type: 'CLEAR_PLAN' }); setMobileOpen(false); }}>
+                            {headerCtaLabel}
                         </Button>
                     </div>
                 </nav>

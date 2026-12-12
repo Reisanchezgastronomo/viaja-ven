@@ -20,7 +20,7 @@ export default function Stepper({ currentStep, totalSteps, labels }: StepperProp
                         className="h-1 flex-1 rounded-full transition-all duration-300"
                         style={{
                             backgroundColor:
-                                i < currentStep ? '#8e22bb' : '#EAECF0',
+                                i < currentStep ? '#720F22' : '#DCD2C8',
                         }}
                         role="progressbar"
                         aria-valuenow={i < currentStep ? 100 : 0}

@@ -9,6 +9,7 @@ interface ConfirmationModalProps {
     isOpen: boolean;
     onClose: () => void;
     itinerary: Itinerary | null;
+    onFinish?: () => void;
 }
 
 type Channel = 'whatsapp' | 'email' | 'web';
@@ -37,6 +38,7 @@ export default function ConfirmationModal({
     isOpen,
     onClose,
     itinerary,
+    onFinish,
 }: ConfirmationModalProps) {
     const [channel, setChannel] = useState<Channel | null>(null);
     const [emailSent, setEmailSent] = useState(false);
@@ -102,7 +104,7 @@ export default function ConfirmationModal({
                             </div>
                             <div>
                                 <p className="font-medium text-sm text-[#1D2939]">Correo electrónico</p>
-                                <p className="text-xs text-text-muted">Te responderemos en pocas horas</p>
+                                <p className="text-xs text-text-muted">Vista previa del envío por correo</p>
                             </div>
                         </button>
 
@@ -119,7 +121,7 @@ export default function ConfirmationModal({
                             </div>
                             <div>
                                 <p className="font-medium text-sm text-[#1D2939]">Formulario web</p>
-                                <p className="text-xs text-text-muted">Completa tu solicitud aquí</p>
+                                <p className="text-xs text-text-muted">Vista previa del formulario de solicitud</p>
                             </div>
                         </button>
                     </div>
@@ -300,6 +302,16 @@ export default function ConfirmationModal({
                     <Button onClick={handleClose} variant="secondary" fullWidth>
                         Cerrar
                     </Button>
+                </div>
+            )}
+            {channel && onFinish && (
+                <div className="mt-6 border-t border-line pt-5">
+                    <Button type="button" variant="secondary" fullWidth onClick={onFinish}>
+                        Finalizar recorrido y explorar otras experiencias
+                    </Button>
+                    <p className="mt-2 text-center text-xs text-text-muted">
+                        Termina esta demostración y limpia la selección para iniciar otra.
+                    </p>
                 </div>
             )}
         </Modal>
