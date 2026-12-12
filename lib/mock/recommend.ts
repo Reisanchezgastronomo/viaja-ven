@@ -74,7 +74,7 @@ export function generateItinerary(
     const totalDuration = selected.reduce((sum, e) => sum + e.durationMinutes, 0);
 
     return {
-        id: `itin-${Date.now()}`,
+        id: `itin-${crypto.randomUUID()}`,
         date: date || new Date().toISOString().split('T')[0],
         groupSize,
         pace: pace || 'balanceado',
