@@ -185,7 +185,13 @@ export default function HomePage() {
               >
                 Conocer Venezuela Auténtica <span className="ml-4" aria-hidden="true">↗</span>
               </a>
-              <div className="mt-6 border-t border-line pt-5"><p className="text-sm leading-relaxed text-[#51443C]">Descubre las personas, los productos, los oficios y las historias que dan origen a cada experiencia. Un explorador interactivo para disfrutar, aprender y compartir.</p><a href="/descubre-venezuela-autentica" className="mt-3 inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">Descubre a VenezueLAuténtica <span className="ml-3" aria-hidden="true">↗</span></a></div>
+              <div className="mt-8 border-t border-line pt-6">
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.20em] text-primary-dark">Producto digital · Explorador interactivo</p>
+                <h3 className="font-[family-name:var(--font-editorial)] text-2xl font-normal leading-tight text-[#30231E]">Descubre a VenezueLAuténtica.</h3>
+                <p className="mt-3 text-sm font-medium text-[#30231E]">Turismo gastronómico. Una industria, un país de oportunidades.</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#51443C]">Descubre las personas, los productos, los oficios y las historias que dan origen a cada experiencia. Un explorador interactivo para disfrutar, aprender y compartir.</p>
+                <a href="/descubre-venezuela-autentica" className="mt-5 inline-flex min-h-12 max-w-full items-center justify-center bg-[#720F22] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#8A1528] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#720F22]">Abrir el explorador interactivo <span className="ml-3" aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </div>
         </section>
