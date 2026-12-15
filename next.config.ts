@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   // La redirección a VIAJA Venezuela se aplica sólo al host anterior.
   async redirects() {
     return [{
+      source: "/venezuela-en-una-taza",
+      destination: "/descubre-venezuela-autentica",
+      permanent: true,
+    }, {
       source: "/:path*",
       has: [{ type: "host", value: "viaja-gastro.vercel.app" }],
       destination: "https://viaja-venezuela.vercel.app/:path*",
@@ -12,7 +16,7 @@ const nextConfig: NextConfig = {
     }];
   },
   async rewrites() {
-    return [{ source: "/venezuela-en-una-taza", destination: "/cuadernos/taza/index.html" }];
+    return [{ source: "/descubre-venezuela-autentica", destination: "/cuadernos/taza/index.html" }];
   },
   images: {
     qualities: [75, 85],

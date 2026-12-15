@@ -15,7 +15,7 @@ export async function POST(request:Request) {
  try{const raw=await request.text();if(raw.length>1200)throw Error();value=JSON.parse(raw);if(!value||typeof value!=="object"||Array.isArray(value))throw Error();}catch{return NextResponse.json({ok:false},{status:400});}
  if(typeof value.eventId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.eventId))return NextResponse.json({ok:false},{status:400});
  if(typeof value.event!=="string"||!allowed.has(value.event))return NextResponse.json({ok:false},{status:400});
- if(typeof value.path!=="string"||!/^\/(?:venezuela-en-una-taza|preferencias-taza\/(?:origen|sabor|cultura|pausa)[123])\/?$/.test(value.path))return NextResponse.json({ok:false},{status:400});
+ if(typeof value.path!=="string"||!/^\/(?:descubre-venezuela-autentica|venezuela-en-una-taza|preferencias-taza\/(?:origen|sabor|cultura|pausa)[123])\/?$/.test(value.path))return NextResponse.json({ok:false},{status:400});
  const clean=(input:unknown)=>typeof input==="string"&&input.length<=80&&/^[a-zA-Z0-9 _.\-]*$/.test(input)?input:"";
  if(value.channel!==undefined&&typeof value.channel!=="string")return NextResponse.json({ok:false},{status:400});
  if(value.campaign!==undefined&&typeof value.campaign!=="string")return NextResponse.json({ok:false},{status:400});

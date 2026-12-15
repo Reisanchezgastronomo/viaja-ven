@@ -1,6 +1,6 @@
 /* SCI | Analítica propia: eventos agregables y anónimos; no cookies ni datos personales. */
 (()=>{"use strict";
- const product="venezuela-en-una-taza",basePath="/venezuela-en-una-taza";
+ const product="venezuela-en-una-taza",basePath="/descubre-venezuela-autentica";
  const safe=s=>String(s||"").replace(/[^a-zA-Z0-9 _.\-]/g,"").slice(0,80);
  const qa=new URLSearchParams(location.search).get("sci_qa")==="1";
  function track(event){
@@ -11,7 +11,7 @@
   }catch{}
  }
  window.sciTrack=track;
- if(location.pathname!==basePath&&location.pathname!=="/venezuela-en-una-taza/")return;
+ if(location.pathname!==basePath&&location.pathname!==basePath+"/")return;
  const ready=()=>{
   if(document.visibilityState==="visible")track("page_view");
   document.addEventListener("click",e=>{
