@@ -185,6 +185,7 @@ export default function HomePage() {
               >
                 Conocer Venezuela Auténtica <span className="ml-4" aria-hidden="true">↗</span>
               </a>
+              <div className="mt-6 border-t border-line pt-5"><p className="text-sm leading-relaxed text-[#51443C]">Descubre las personas, los productos, los oficios y las historias que dan origen a cada experiencia. Un explorador interactivo para disfrutar, aprender y compartir.</p><a href="/descubre-venezuela-autentica" className="mt-3 inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">Descubre a VenezueLAuténtica <span className="ml-3" aria-hidden="true">↗</span></a></div>
             </div>
           </div>
         </section>
