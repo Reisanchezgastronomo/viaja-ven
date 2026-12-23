@@ -133,6 +133,11 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
                             </div>
                         </div>
 
+                        <div className="mb-8 rounded-2xl border border-line p-5">
+                            <h2 className="font-heading font-semibold text-lg mb-2">Identidad y condiciones</h2>
+                            <p className="text-sm">Ficha demostrativa · anfitrión, disponibilidad, capacidad y accesibilidad pendientes de confirmación.</p>
+                            <p className="text-sm mt-2">Dimensiones: {experience.context?.dimensions.join(' · ') || 'Por verificar'}</p>
+                        </div>
                         {/* Description */}
                         <div className="mb-8">
                             <h2 className="font-heading font-semibold text-lg text-[#1D2939] mb-3">
@@ -192,19 +197,19 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
                         <div className="sticky top-24 bg-white border border-line rounded-2xl p-6 shadow-sm">
                             <div className="flex items-center justify-between mb-4">
                                 <div>
-                                    <p className="text-xs text-text-muted">Precio por persona</p>
+                                    <p className="text-xs text-text-muted">Precio orientativo · no confirmado</p>
                                     <p className="font-heading font-bold text-2xl text-[#1D2939]">
                                         {experience.pricePerPerson
                                             ? `$${experience.pricePerPerson}`
-                                            : 'Gratis'}
+                                            : 'Por confirmar'}
                                     </p>
                                 </div>
                                 <div className="flex items-center gap-1 text-sm">
                                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                                         <path d="M7 1l1.8 3.65L13 5.24 9.97 8.15l.7 4L7 10.365 3.33 12.15l.7-4L1 5.24l4.2-.59L7 1z" fill="#F59E0B" />
                                     </svg>
-                                    <span className="font-medium">{experience.rating}</span>
-                                    <span className="text-text-muted">({experience.reviewCount})</span>
+                                    <span className="font-medium">Sin valoración verificada</span>
+                                    
                                 </div>
                             </div>
 
@@ -225,7 +230,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
                     <p className="text-xs text-text-muted">
                         {experience.pricePerPerson
                             ? `$${experience.pricePerPerson} / persona`
-                            : 'Gratis'}
+                            : 'Por confirmar'}
                     </p>
                 </div>
                 <Button onClick={handleTogglePlan} size="md">

@@ -1,6 +1,6 @@
 import { Experience } from '@/lib/types';
 
-export const experiences: Experience[] = [
+const demoExperiences: Experience[] = [
     {
         id: '1',
         slug: 'la-casita-del-fondue',
@@ -290,6 +290,18 @@ export const experiences: Experience[] = [
         pricePerPerson: 8,
     },
 ];
+
+export const experiences: Experience[] = demoExperiences.map(e => ({
+    ...e,
+    context: {
+        territoryId: 'TERR-VE-AR-COLONIA-TOVAR',
+        dimensions: e.category === 'paseos cortos' ? ['cultural'] : ['gastronómico'],
+        evidence: [{ source: 'Catálogo demostrativo VIAJA', verified: false, rights: null }],
+        hostId: null, providerIds: [], communityParticipation: null, remuneration: null,
+        capacity: null, availability: null, accessibility: null,
+        status: 'demostrativa', markets: ['territorial', 'mice'],
+    },
+}));
 
 export function getExperienceBySlug(slug: string): Experience | undefined {
     return experiences.find((e) => e.slug === slug);

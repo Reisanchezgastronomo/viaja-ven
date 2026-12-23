@@ -12,7 +12,23 @@ export type Category =
     | 'familiar'
     | 'alemana';
 
+export type HeritageDimension = 'gastronómico' | 'cultural' | 'productivo' | 'comunitario';
+export interface ExperienceContext {
+    territoryId: string;
+    dimensions: HeritageDimension[];
+    evidence: { source: string; verified: boolean; rights: string | null }[];
+    hostId: string | null;
+    providerIds: string[];
+    communityParticipation: string | null;
+    remuneration: string | null;
+    capacity: number | null;
+    availability: string | null;
+    accessibility: string | null;
+    status: 'demostrativa' | 'disponible' | 'habilitada';
+    markets: ('territorial' | 'mice')[];
+}
 export interface Experience {
+    context?: ExperienceContext;
     id: string;
     slug: string;
     title: string;
