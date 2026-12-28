@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {foodProviders,foodHref,foodOffer,selectedProviders,foodRequestText,validateFoodRequest} from '../lib/mock/food-directory.ts';
+const menu=selectedProviders({nodo:'colonia',oferta:'menu-viajacon',edicion:'colonia-demo'});
+const zoowa=selectedProviders({nodo:'colonia',oferta:'zoowa-kaffee',edicion:'colonia-demo'});
+assert.equal(menu.length,1);assert.equal(zoowa.length,2);
+assert.equal(selectedProviders({nodo:'colonia',oferta:'cafe-bakery-origen'}).length,2);
+assert.equal(selectedProviders({nodo:'costa',oferta:'menus-litoral'}).length,1);
+assert.equal(selectedProviders({nodo:'costa',oferta:'zoowa-kaffee'}).length,0);
+assert.equal(selectedProviders({oferta:'consumo'}).length,foodProviders.length);
+const p=zoowa[1],o=foodOffer(p,'zoowa-kaffee');assert(o);
+const r={fecha:'2027-03-01',hora:'15:00',personas:'2',notas:'Sin comentarios'};
+assert.equal(validateFoodRequest(r),'');assert(validateFoodRequest({...r,personas:'0'}));
+const text=foodRequestText(p,o,r,'viajacon');assert(text.includes(p.name));assert(text.includes('Zoowa Kaffee'));assert(text.includes('Colonia Tovar'));assert(text.includes('VIAJACon Venezuela'));assert(text.includes('no confirma reserva'));
+const url=new URL(foodHref({nodo:'colonia',oferta:'zoowa-kaffee',prestador:p.id,origen:'viajacon',edicion:'colonia-demo'}),'https://viaja-venezuela.vercel.app');
+assert.equal(url.pathname,'/explore');assert.equal(url.searchParams.get('prestador'),p.id);
+console.log('OK: directorio, ofertas multiestablecimiento, nodos, oferta autónoma, atribución, ficha, WhatsApp, sin confirmación.');

@@ -9,6 +9,7 @@ import { usePlan } from '@/lib/plan-context';
 const navItems = [
     { label: 'Categorías', href: '/explore' },
     { label: 'Rutas gastronómicas', href: '/#rutas' },
+    { label: 'Dónde comer', href: '/explore?seccion=comer' },
 ];
 
 export default function Header() {
@@ -27,6 +28,7 @@ export default function Header() {
             { label: 'VIAJA', href: '/' },
             { label: 'Rutas de la Costa', href: '/destinos/costa-araguena#explorar' },
             { label: 'La Colonia Tovar', href: '/#rutas' },
+            { label: 'Dónde comer', href: '/explore?seccion=comer' },
           ]
         : navItems;
     const headerCtaHref = isCostaConcept ? '/destinos/costa-araguena#explorar' : '/plan';

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import ExperienceCard from '@/components/ExperienceCard';
 import FiltersBar from '@/components/FiltersBar';
+import FoodDirectory from './FoodDirectory';
 import { experiences } from '@/lib/mock/experiences';
 import { routes } from '@/lib/mock/routes';
 import { usePlan } from '@/lib/plan-context';
@@ -20,6 +21,8 @@ export default function ExplorePage() {
 
 function LegacyRouteExplore() {
     const routeSlug = useSearchParams().get('route');
+    const section = useSearchParams().get('seccion');
+    if (section === 'comer') return <FoodDirectory />;
     return <ExploreContent routeSlug={routeSlug} />;
 }
 

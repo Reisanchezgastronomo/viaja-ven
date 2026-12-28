@@ -1,0 +1,89 @@
+// Donde comer: establecimientos y ofertas son entidades distintas.
+// Cada oferta pertenece a un establecimiento y, opcionalmente, a una edición.
+// Estos registros son demostrativos, no establecimientos ni reservas confirmadas.
+export const foodDestinations = [
+  { id: 'colonia', name: 'Colonia Tovar' },
+  { id: 'costa', name: 'Costa de Aragua' },
+] as const;
+export type FoodNode = typeof foodDestinations[number]['id'];
+export const foodOffers = [
+  { id: 'menu-viajacon', title: 'Menús VIAJACon', pricing: 'Precio fijo por menú, por acordar', node: 'colonia' },
+  { id: 'zoowa-kaffee', title: 'Zoowa Kaffee', pricing: 'Merienda a precio fijo común, por acordar', node: 'colonia' },
+  { id: 'cafe-bakery-origen', title: 'Café, Bakery y productos de origen', pricing: 'Precio y oferta por confirmar', node: 'colonia' },
+  { id: 'menus-litoral', title: 'Menús del litoral', pricing: 'Precio fijo por menú, por acordar', node: 'costa' },
+  { id: 'cacao-origen', title: 'Cacao y sabores de origen', pricing: 'Precio y oferta por confirmar', node: 'costa' },
+  { id: 'consumo', title: 'Carta y consumo habitual', pricing: 'Según condiciones del prestador, por confirmar', node: null },
+] as const;
+export type FoodOfferId = typeof foodOffers[number]['id'];
+export type ProviderOffer = { id: FoodOfferId; edition?: string; description: string };
+export type FoodProvider = {
+  id: string; name: string; node: FoodNode; kind: 'Restaurante' | 'Cafetería' | 'Panadería' | 'Productor';
+  description: string; photoExperience: string; offers: ProviderOffer[]; status: 'demo';
+};
+export const foodProviders: FoodProvider[] = [
+  { id: 'colonia-restaurante-demo', name: 'Restaurante de muestra', node: 'colonia', kind: 'Restaurante', description: 'Cocina de identidad coloniera, menús de edición y servicio de mesa.', photoExperience: 'cocina-herencia-alemana', status: 'demo', offers: [
+    { id: 'menu-viajacon', edition: 'colonia-demo', description: 'Menú de edición especial; platos, bebida, precio y horarios por acordar.' },
+    { id: 'zoowa-kaffee', edition: 'colonia-demo', description: 'Merienda de identidad y hospitalidad; composición y precio común por acordar.' },
+    { id: 'consumo', description: 'Solicitud de mesa para consumo habitual, independiente de la temporada.' },
+  ] },
+  { id: 'colonia-cafeteria-demo', name: 'Cafetería de muestra', node: 'colonia', kind: 'Cafetería', description: 'Café de origen, productos de obrador y meriendas de montaña.', photoExperience: 'cafe-de-montana', status: 'demo', offers: [
+    { id: 'zoowa-kaffee', edition: 'colonia-demo', description: 'Merienda de café y productos de obrador; precio fijo común por acordar.' },
+    { id: 'cafe-bakery-origen', edition: 'colonia-demo', description: 'Especialidades de café y panadería durante la edición.' },
+    { id: 'consumo', description: 'Solicitud de mesa para consumo habitual, independiente de la temporada.' },
+  ] },
+  { id: 'colonia-panaderia-demo', name: 'Panadería de muestra', node: 'colonia', kind: 'Panadería', description: 'Tradición del horno, strudel y productos artesanales.', photoExperience: 'strudel-de-manzana', status: 'demo', offers: [
+    { id: 'cafe-bakery-origen', edition: 'colonia-demo', description: 'Productos de obrador e identidad para conocer o consumir; condiciones por confirmar.' },
+    { id: 'consumo', description: 'Solicitud de productos para consumo habitual; disponibilidad por confirmar.' },
+  ] },
+  { id: 'costa-cocina-demo', name: 'Cocina del litoral de muestra', node: 'costa', kind: 'Restaurante', description: 'Propuesta de cocina de identidad costera; posible incorporación futura.', photoExperience: '', status: 'demo', offers: [
+    { id: 'menus-litoral', edition: 'costa-demo', description: 'Menú de identidad del litoral; platos, precio y condiciones por acordar.' },
+    { id: 'consumo', description: 'Solicitud de mesa independiente de una futura edición.' },
+  ] },
+  { id: 'costa-cacao-demo', name: 'Productor de cacao de muestra', node: 'costa', kind: 'Productor', description: 'Productos de origen y elaboración de cacao; posible incorporación futura.', photoExperience: 'chocolate-artesanal', status: 'demo', offers: [
+    { id: 'cacao-origen', edition: 'costa-demo', description: 'Productos y degustaciones de cacao; condiciones por confirmar.' },
+    { id: 'consumo', description: 'Solicitud de productos independientemente de una futura edición.' },
+  ] },
+];
+
+export type FoodSelection = { nodo?: string; oferta?: string; prestador?: string; origen?: string; edicion?: string };
+export function foodHref(s: FoodSelection = {}) {
+  const p = new URLSearchParams({ seccion: 'comer' });
+  for (const id of ['nodo', 'oferta', 'prestador', 'origen', 'edicion'] as const) {
+    if (s[id] && s[id] !== 'all') p.set(id, s[id]!);
+  }
+  return '/explore?' + p.toString();
+}
+export function selectedProviders({nodo, oferta, edicion}: FoodSelection) {
+  return foodProviders.filter(p => (!nodo || nodo === 'all' || p.node === nodo) && p.offers.some(o =>
+    (!oferta || oferta === 'all' || o.id === oferta) && (!edicion || o.edition === edicion)));
+}
+export function foodOffer(provider: FoodProvider, offerId?: string) {
+  return provider.offers.find(offer => offer.id === offerId);
+}
+export function foodOfferDefinition(id: FoodOfferId) {
+  return foodOffers.find(o => o.id === id)!;
+}
+export function foodNodeName(node: FoodNode) {
+  return foodDestinations.find(n => n.id === node)!.name;
+}
+export type FoodRequest = { fecha: string; hora: string; personas: string; notas: string };
+export function validateFoodRequest(r: FoodRequest) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.fecha)) return 'Selecciona una fecha.';
+  if (!Number.isInteger(Number(r.personas)) || Number(r.personas) < 1 || Number(r.personas) > 200) return 'Indica un número de personas entre 1 y 200.';
+  return '';
+}
+export function foodRequestText(provider: FoodProvider, offer: ProviderOffer, request: FoodRequest, source?: string) {
+  return [
+    '¡Hola! Me gustaría confirmar disponibilidad a través de VIAJA.', '',
+    'Destino: ' + foodNodeName(provider.node),
+    'Establecimiento: ' + provider.name,
+    'Oferta: ' + foodOfferDefinition(offer.id).title,
+    ...(offer.edition ? ['Edición de muestra: ' + offer.edition] : []),
+    ...(source === 'viajacon' ? ['Origen de la solicitud: VIAJACon Venezuela'] : []),
+    '📅 Fecha: ' + request.fecha,
+    ...(request.hora ? ['Hora: ' + request.hora] : []),
+    '👥 Personas: ' + request.personas,
+    ...(request.notas.trim() ? ['Comentarios: ' + request.notas.trim()] : []),
+    '', 'Este es un ejemplo para visualizar una futura solicitud; no confirma reserva ni precio. No se ha enviado ningún mensaje.',
+  ].join('\n');
+}

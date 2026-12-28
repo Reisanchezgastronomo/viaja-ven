@@ -3,6 +3,8 @@
 interface FiltersBarProps {
     activeCategory: string;
     onCategoryChange: (category: string) => void;
+    options?: { value: string; label: string }[];
+    label?: string;
 }
 
 const categories = [
@@ -18,10 +20,12 @@ const categories = [
 export default function FiltersBar({
     activeCategory,
     onCategoryChange,
+    options = categories,
+    label = "Filtrar por categoría",
 }: FiltersBarProps) {
     return (
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide" role="tablist" aria-label="Filtrar por categoría">
-            {categories.map((cat) => {
+        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide" role="tablist" aria-label={label}>
+            {options.map((cat) => {
                 const isActive = activeCategory === cat.value;
                 return (
                     <button

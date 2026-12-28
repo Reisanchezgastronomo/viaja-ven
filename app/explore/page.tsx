@@ -3,7 +3,7 @@ import ExploreClient from './ExploreClient';
 import { routes } from '@/lib/mock/routes';
 import { activeSiteUrl, publicSiteUrl, shareImageUrl } from '@/lib/share-metadata';
 
-type Search = { route?: string | string[] };
+type Search = { route?: string | string[]; seccion?: string | string[] };
 type Props = { searchParams: Promise<Search> };
 
 /** Cada enlace compartido identifica su ruta, sin duplicar el explorador. */
@@ -11,11 +11,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const query = await searchParams;
   const slug = Array.isArray(query.route) ? query.route[0] : query.route;
   const route = routes.find((item) => item.slug === slug);
-  const pagePath = route ? `/explore?route=${encodeURIComponent(route.slug)}` : '/explore';
-  const title = route
+  const isFood = query.seccion === 'comer';
+  const pagePath = isFood ? '/explore?seccion=comer' : route ? `/explore?route=${encodeURIComponent(route.slug)}` : '/explore';
+  const title = isFood ? 'VIAJA · Dónde comer | Turismo gastronómico' : route
     ? `VIAJA · ${route.title} | La Colonia Tovar`
     : 'VIAJA · Experiencias gastronómicas | La Colonia Tovar';
-  const description = route
+  const description = isFood ? 'Descubre establecimientos, menús, meriendas y productos de origen. Solicita disponibilidad en VIAJA.' : route
     ? route.description
     : 'Café + Bakery, cocina tradicional coloniera y experiencias gastronómicas de La Colonia Tovar. Explora y selecciona tu recorrido.';
   const image = shareImageUrl('colonia', route?.slug);
