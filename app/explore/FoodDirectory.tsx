@@ -1,16 +1,15 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import FiltersBar from '@/components/FiltersBar';
-import Button from '@/components/ui/Button';
+import CatalogFilter from '@/components/CatalogFilter';
+import CatalogRequest from '@/components/CatalogRequest';
 import { experiences } from '@/lib/mock/experiences';
 import {
   foodDestinations, foodProviders, foodOffers, foodHref, foodNodeName, foodOffer,
-  foodOfferDefinition, selectedProviders, validateFoodRequest, foodRequestText, foodWhatsAppHref, foodBusinessContactHref,
-  type FoodProvider, type ProviderOffer, type FoodRequest, type FoodSelection,
+  foodOfferDefinition, selectedProviders, validateFoodRequest, foodRequestText, foodBusinessContactHref,
+  type FoodProvider, type ProviderOffer, type FoodSelection,
 } from '@/lib/mock/food-directory';
 
 // Una nueva sección del explorador actual; el planificador y las experiencias no se duplican.
@@ -69,8 +68,8 @@ export default function FoodDirectory() {
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-7">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1 xl:gap-6">
-          <FoodFilter title="Destino" label="Filtrar por destino" value={node} onChange={changeNode} options={[{value:'all',label:'Todos los destinos'},...foodDestinations.map(n=>({value:n.id,label:n.name}))]}/>
-          <FoodFilter title="¿Qué te apetece?" label="Filtrar por oferta" value={activeOffer} onChange={changeOffer} options={[{value:'all',label:'Todos'},...types.map(o=>({value:o.id,label:o.title}))]}/>
+          <CatalogFilter title="Destino" label="Filtrar por destino" value={node} onChange={changeNode} options={[{value:'all',label:'Todos los destinos'},...foodDestinations.map(n=>({value:n.id,label:n.name}))]}/>
+          <CatalogFilter title="¿Qué te apetece?" label="Filtrar por oferta" value={activeOffer} onChange={changeOffer} options={[{value:'all',label:'Todos'},...types.map(o=>({value:o.id,label:o.title}))]}/>
         </div>
         {selection.edicion && <Link href={foodHref({nodo:node})} className="mt-3 inline-block text-sm text-primary-dark underline">Ver todos los establecimientos del destino en VIAJA</Link>}
       </div>
@@ -86,19 +85,6 @@ export default function FoodDirectory() {
         </div>
         <a href={foodBusinessContactHref} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4 sm:mt-0">Comercializa tus propuestas con VIAJA</a>
       </aside>
-    </div>
-  </div>;
-}
-
-function FoodFilter({title, label, value, onChange, options}: {title:string; label:string; value:string; onChange:(value:string)=>void; options:{value:string;label:string}[]}) {
-  return <div className="min-w-0">
-    <label className="block xl:hidden">
-      <span className="block mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">{title}</span>
-      <select aria-label={label} value={value} onChange={e=>onChange(e.target.value)} className="block w-full min-h-11 rounded-none border border-line bg-[#FFFCF8] px-3 py-2.5 text-sm text-[#30231E] focus-visible:outline-primary-dark">{options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>
-    </label>
-    <div className="hidden xl:block">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">{title}</p>
-      <FiltersBar activeCategory={value} onCategoryChange={onChange} options={options} label={label} wrap/>
     </div>
   </div>;
 }
@@ -128,36 +114,5 @@ function ProviderCard({provider, selection, activeOffer}: {provider: FoodProvide
 }
 
 function FoodReservation({provider, offer, source}: {provider: FoodProvider; offer: ProviderOffer; source?: string}) {
-  const [request, setRequest] = useState<FoodRequest>({fecha:'',hora:'',personas:'2',notas:''});
-  const [message,setMessage] = useState('');
-  const [error,setError] = useState('');
-  const [copied,setCopied] = useState('');
-  const update = (field: keyof FoodRequest, value: string) => {setRequest(v=>({...v,[field]:value}));setMessage('');setCopied('');setError('');};
-  function prepare(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const issue=validateFoodRequest(request);
-    setError(issue);setCopied('');setMessage(issue ? '' : foodRequestText(provider,offer,request,source));
-  }
-  const input="block w-full border border-[#DCD2C8] bg-white p-3 text-[#30231E] focus-visible:outline-primary-dark";
-  return <section className="order-first lg:order-none border border-line bg-[#FFFCF8] p-6 sm:p-8 text-[#30231E]">
-    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Solicitud en VIAJA</p>
-    <h2 className="text-2xl font-normal text-[#30231E]">{foodOfferDefinition(offer.id).title}</h2>
-    <p className="mt-3 text-sm text-text-muted">{foodOfferDefinition(offer.id).pricing}. El prestador deberá confirmar.</p>
-    <form className="mt-6 space-y-4" onSubmit={prepare}>
-      <label className="block text-sm font-medium">Fecha<input className={input} type="date" value={request.fecha} onChange={e=>update('fecha', e.target.value)} required/></label>
-      <label className="block text-sm font-medium">Hora preferida (opcional)<input className={input} type="time" value={request.hora} onChange={e=>update('hora',e.target.value)}/></label>
-      <label className="block text-sm font-medium">Personas<input className={input} type="number" min="1" max="200" value={request.personas} onChange={e=>update('personas',e.target.value)} required/></label>
-      <label className="block text-sm font-medium">Comentarios (opcional)<textarea className={input} maxLength={300} value={request.notas} onChange={e=>update('notas',e.target.value)}/></label>
-      {error && <p role="alert" className="text-sm text-primary-dark">{error}</p>}
-      <Button type="submit" fullWidth>Preparar solicitud</Button>
-    </form>
-    {message && <div className="mt-6">
-      <p className="text-sm text-text-muted mb-3">Solicitud de prueba. Puedes revisarla y abrir WhatsApp; no se envía automáticamente.</p>
-      <textarea aria-label="Mensaje de WhatsApp" readOnly value={message} rows={10} className="w-full bg-surface p-4 text-sm text-text-main whitespace-pre-wrap mb-4 border border-line"/>
-      <a href={foodWhatsAppHref(message)} target="_blank" rel="noopener noreferrer" className="flex min-h-12 w-full items-center justify-center bg-primary-dark px-5 py-3 font-medium text-white hover:bg-primary">Abrir WhatsApp</a>
-      <Button variant="ghost" size="sm" fullWidth onClick={async()=>{try{await navigator.clipboard.writeText(message);setCopied('Mensaje copiado. No enviado.');}catch{setCopied('Selecciona y copia el texto manualmente.');}}}>Copiar mensaje</Button>
-      <p className="mt-2 text-xs text-text-muted" role="status">{copied}</p>
-    </div>}
-    <p className="mt-4 text-xs text-text-muted">Demostración: no verifica disponibilidad, no confirma una reserva y no procesa ningún pago.</p>
-  </section>;
+  return <CatalogRequest title={foodOfferDefinition(offer.id).title} description={foodOfferDefinition(offer.id).pricing + '. El prestador deberá confirmar.'} validate={validateFoodRequest} buildMessage={request=>foodRequestText(provider,offer,request,source)}/>;
 }

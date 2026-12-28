@@ -10,6 +10,7 @@ const navItems = [
     { label: 'Categorías', href: '/explore' },
     { label: 'Rutas gastronómicas', href: '/#rutas' },
     { label: 'Dónde comer', href: '/explore?seccion=comer' },
+    { label: 'Programación', href: '/explore?seccion=programacion' },
 ];
 
 export default function Header() {
@@ -29,6 +30,7 @@ export default function Header() {
             { label: 'Rutas de la Costa', href: '/destinos/costa-araguena#explorar' },
             { label: 'La Colonia Tovar', href: '/#rutas' },
             { label: 'Dónde comer', href: '/explore?seccion=comer' },
+            { label: 'Programación', href: '/explore?seccion=programacion' },
           ]
         : navItems;
     const headerCtaHref = isCostaConcept ? '/destinos/costa-araguena#explorar' : '/plan';
@@ -61,7 +63,7 @@ export default function Header() {
                 </Link>
 
                 {/* Desktop nav */}
-                <nav className="hidden md:flex items-center gap-8" aria-label="Navegación principal">
+                <nav className="hidden lg:flex items-center gap-8" aria-label="Navegación principal">
                     {currentNavItems.map((item) => {
                         const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href.split('#')[0]));
                         return (
@@ -81,7 +83,7 @@ export default function Header() {
                 </nav>
 
                 {/* Desktop CTA */}
-                <div className="hidden md:block">
+                <div className="hidden lg:block">
                     <Button
                         href={headerCtaHref}
                         onClick={() => dispatch({ type: 'CLEAR_PLAN' })}
@@ -97,7 +99,7 @@ export default function Header() {
 
                 {/* Mobile hamburger */}
                 <button
-                    className={`md:hidden p-2 rounded-lg transition-colors cursor-pointer ${isTransparent
+                    className={`lg:hidden p-2 rounded-lg transition-colors cursor-pointer ${isTransparent
                         ? 'text-white hover:bg-white/10'
                         : 'text-[#30231E] hover:bg-[#E8D5CC]/40'
                         }`}
@@ -118,7 +120,7 @@ export default function Header() {
             </div>
 
             {/* Mobile menu */}
-            <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
+            <div className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
                 }`}>
                 <nav
                     className="bg-white/95 backdrop-blur-xl border-t border-gray-100 px-4 py-6 space-y-2 shadow-xl"
