@@ -1,4 +1,5 @@
 'use client';
+import {zoowaArt} from '@/lib/editorial-media';
 import CommercialTerms from '@/components/CommercialTerms';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -8,7 +9,7 @@ import {foodNodeName,promotionEdition} from '@/lib/mock/food-directory';
 import {promotionDestinations,promotionKinds,promotionHref,selectedPromotions,promotionKindName,promotionTargetHref,promotionBusinessContactHref,type Promotion,type PromotionSelection} from '@/lib/mock/promotion-directory';
 
 const photos:Record<string,{url:string;alt:string;author?:string;source?:string;license?:string;licenseUrl?:string;caption:string}>={
- strudel:{url:'/images/experiences/strudel-manzana.png',alt:'Strudel de manzana artesanal',caption:'Imagen referencial del catálogo VIAJA'},
+ strudel:zoowaArt,
  colonia:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20Tovar%2C%20estado%20Aragua%2C%20Venezuela.jpg',alt:'Paisaje y arquitectura de La Colonia Tovar',source:'https://commons.wikimedia.org/wiki/File:Colonia_Tovar,_estado_Aragua,_Venezuela.jpg',author:'Aldo Sánchez',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',caption:'Imagen del territorio'},
  montana:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Paisajes%2C%20Colonia%20Tovar.JPG',alt:'Paisaje de montaña de La Colonia Tovar',source:'https://commons.wikimedia.org/wiki/File:Paisajes%2C_Colonia_Tovar.JPG',author:'Rasiel Morella',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',caption:'Imagen del territorio'},
  pescado:{url:'https://upload.wikimedia.org/wikipedia/commons/1/15/Plato_de_pescado_frito_con_arepa.jpg',alt:'Pescado frito con arepa',source:'https://commons.wikimedia.org/wiki/File:Plato_de_pescado_frito_con_arepa.jpg',author:'Wilfredor',license:'CC0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/',caption:'Imagen referencial de Isla Margarita'},
@@ -50,7 +51,7 @@ export default function PromotionDirectory(){
   <div className="bg-[#F3F0E9] border-b border-line">
    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
     <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">VIAJA · Beneficios y escapadas</p>
-    <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Ofertas y atracciones</h1>
+    <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Ofertas y <span className="text-[#A52E25]">atracciones</span></h1>
     <p className="text-base text-text-main max-w-2xl leading-relaxed">Tu experiencia continúa más allá de la mesa. Explora menús especiales, escapadas y actividades para disfrutar más de cada destino.</p>
     <p className="mt-4 text-sm text-text-muted">Propuestas durante todo el año y de temporada VIAJACon. Beneficios, participantes, fechas y precios por confirmar.</p>
    </div>

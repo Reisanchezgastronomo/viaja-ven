@@ -1,5 +1,6 @@
 'use client';
 
+import {territoryPhotos} from '@/lib/editorial-media';
 import CommercialTerms from '@/components/CommercialTerms';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -12,10 +13,10 @@ import {stayDestinations,stayKinds,stayOffers,stayHref,selectedStays,stayKindNam
 
 const photos={
   hotel:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20Tovar%2C%20estado%20Aragua%2C%20Venezuela.jpg',alt:'Paisaje y arquitectura tradicional de La Colonia Tovar',source:'https://commons.wikimedia.org/wiki/File:Colonia_Tovar,_estado_Aragua,_Venezuela.jpg',author:'Aldo Sánchez',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
-  posada:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Entrada%20Colonia%20Tovar.jpg',alt:'Entrada de La Colonia Tovar',source:'https://commons.wikimedia.org/wiki/File:Entrada_Colonia_Tovar.jpg',author:'Rjcastillo',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
+  posada:territoryPhotos.coloniaHospedaje,
   cabana:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Paisajes%2C%20Colonia%20Tovar.JPG',alt:'Paisaje de montaña de La Colonia Tovar',source:'https://commons.wikimedia.org/wiki/File:Paisajes%2C_Colonia_Tovar.JPG',author:'Rasiel Morella',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
-  costaPosada:{url:'https://upload.wikimedia.org/wikipedia/commons/0/02/Cacao_Chuao_1.jpg',alt:'Plaza tradicional de Chuao con cacao secándose al sol',source:'https://commons.wikimedia.org/wiki/File:Cacao_Chuao_1.jpg',author:'Bucare2011',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-  costaCabana:{url:'https://upload.wikimedia.org/wikipedia/commons/d/d6/Cacao_en_la_hacienda_de_Cacao_de_Chuao.jpg',alt:'Cacao en una hacienda de Chuao',source:'https://commons.wikimedia.org/wiki/File:Cacao_en_la_hacienda_de_Cacao_de_Chuao.jpg',author:'Isamarvda',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
+  costaPosada:territoryPhotos.choroni,
+  costaCabana:territoryPhotos.cepe,
 };
 function DestinationPhoto({provider}:{provider:StayProvider}){
   const p=provider.node==='colonia'?photos[provider.kind]:provider.kind==='cabana'?photos.costaCabana:photos.costaPosada;
@@ -55,7 +56,7 @@ export default function StayDirectory(){
     <div className="bg-[#F3F0E9] border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
         <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">VIAJA · Estancias y escapadas</p>
-        <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Dónde alojarte</h1>
+        <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Dónde <span className="text-[#A52E25]">alojarte</span></h1>
         <p className="text-base text-text-main max-w-2xl leading-relaxed">Descubre hoteles, posadas y cabañas. Elige dónde quedarte o combina tu estancia con los sabores y experiencias del destino.</p>
         {selection.origen==='viajacon'&&<p className="mt-4 text-sm font-semibold text-primary-dark">Desde VIAJACon Venezuela · temporada de turismo gastronómico en preparación</p>}
         <p className="mt-4 text-sm text-text-muted">Catálogo de muestra: los alojamientos, las tarifas y las reservas no están confirmados.</p>

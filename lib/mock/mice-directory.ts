@@ -21,7 +21,7 @@ export const miceServices = [
 export type MiceService = typeof miceServices[number];
 export const micePrograms: MiceProgram[] = [
   {id:'maestros-cafe-horno',title:'Maestros del café y del horno',modality:'exclusivas',nodes:['colonia'],
-    summary:'Descubre la tradición del café, el obrador y la merienda coloniera con quienes mantienen vivos sus oficios.',
+    summary:'Descubre la tradición del café, el oficio del horno y Zoowa Kaffee, la merienda coloniera, a través de sus productos y maestros.',
     format:'Sesión privada o media jornada · por diseñar',audience:'Grupos corporativos, acompañantes y reuniones',
     activities:['del-cafetal-a-la-taza','el-oficio-del-horno','zoowa-kaffee'],photo:'zoowa-kaffee',
     recommendedServices:['Experiencias guiadas','Gastronomía y degustaciones']},

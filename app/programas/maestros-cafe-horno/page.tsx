@@ -6,11 +6,11 @@ import CommercialTerms from '@/components/CommercialTerms';
 import CatalogRequest from '@/components/CatalogRequest';
 import {micePrograms,getProgramActivities,miceHref} from '@/lib/mock/mice-directory';
 import {programHref,validateProgramRequest} from '@/lib/mock/program-directory';
-import {experiences} from '@/lib/mock/experiences';
+import {zoowaArt} from '@/lib/editorial-media';
 
 const program=micePrograms.find(p=>p.id==='maestros-cafe-horno')!;
 const activities=getProgramActivities(program);
-const photo=experiences.find(e=>e.slug==='cafe-de-montana')!;
+const photo=zoowaArt;
 export default function IntegratedProgram(){
  const [extras,setExtras]=useState<string[]>([]);
  const opts=['Alojamiento','Transporte territorial o local'];
@@ -25,10 +25,10 @@ export default function IntegratedProgram(){
  </header>
  <div className="mx-auto grid max-w-7xl gap-9 px-4 py-8 sm:px-6 lg:grid-cols-2">
   <div>
-   <figure><div className="relative aspect-[4/3] overflow-hidden bg-[#DED6CD]"><Image src={photo.imageUrl} alt={photo.title+' · imagen referencial'} fill className="object-cover" sizes="(max-width:1023px) 100vw, 50vw"/></div><figcaption className="mt-1 text-xs text-text-muted">Imagen referencial del catálogo VIAJA{photo.imageCredit&&<> · <a href={photo.imageCredit.sourceUrl} target="_blank" rel="noopener noreferrer">{photo.imageCredit.author}</a> · <a href={photo.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.imageCredit.license}</a></>}</figcaption></figure>
+   <figure><div className="relative aspect-[4/3] overflow-hidden bg-[#DED6CD]"><Image src={photo.url} alt={photo.alt} fill className="object-cover" sizes="(max-width:1023px) 100vw, 50vw"/></div><figcaption className="mt-1 text-xs text-text-muted">{photo.caption}</figcaption></figure>
    <h2 className="mt-6 font-[family-name:var(--font-editorial)] text-3xl text-[#30231E]">Tres momentos, una experiencia</h2>
    <div className="mt-4 divide-y divide-line">
-    {activities.map(a=><article key={a.id} className="py-4"><h3 className="font-semibold text-[#30231E]">{a.id==='zoowa-kaffee'?'Merienda de tradición coloniera':a.title}</h3><p className="mt-2 text-sm leading-relaxed text-text-main">{a.id==='zoowa-kaffee'?'Café y productos de obrador alrededor de una mesa. La merienda forma parte del programa propuesto; no incluye el concurso ni el precio común de edición Zoowa Kaffee.':a.summary}</p>{a.id!=='zoowa-kaffee'&&<Link href={programHref({actividad:a.id,nodo:a.node})} className="mt-2 inline-block text-sm font-semibold text-primary-dark underline">Conocer el oficio ↗</Link>}</article>)}
+    {activities.map(a=><article key={a.id} className="py-4"><h3 className="font-semibold text-[#30231E]">{a.id==='zoowa-kaffee'?'Zoowa Kaffee · Merienda de tradición coloniera':a.title}</h3><p className="mt-2 text-sm leading-relaxed text-text-main">{a.id==='zoowa-kaffee'?'La tradición del café de la tarde, con panes, queso, mantequilla, dulces y conservas. La merienda forma parte del programa; el concurso, reconocimiento y precio común son exclusivos de la propuesta de edición VIAJACon.':a.summary}</p>{a.id!=='zoowa-kaffee'&&<Link href={programHref({actividad:a.id,nodo:a.node})} className="mt-2 inline-block text-sm font-semibold text-primary-dark underline">Conocer el oficio ↗</Link>}</article>)}
    </div>
    <CommercialTerms section="integral" scope="Consulta todo el año · sesión o media jornada por diseñar"/>
    <Link href="/rutas/cafe-strudel" className="mt-5 inline-block text-sm font-semibold text-primary-dark underline">Explorar la ruta Café + Bakery ↗</Link>

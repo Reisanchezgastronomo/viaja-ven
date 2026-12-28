@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
-registerHooks({resolve(specifier,context,nextResolve){if(specifier==='./food-directory'&&context.parentURL?.includes('/lib/mock/'))return nextResolve(specifier+'.ts',context);return nextResolve(specifier,context)}});
+registerHooks({resolve(specifier,context,nextResolve){if(specifier==='../editorial-media'&&context.parentURL?.endsWith('/program-directory.ts'))return nextResolve(specifier+'.ts',context);if(specifier==='./food-directory'&&context.parentURL?.includes('/lib/mock/'))return nextResolve(specifier+'.ts',context);return nextResolve(specifier,context)}});
 const {promotions,selectedPromotions,promotionHref,promotionTargetHref,promotionBusinessContactHref}=await import('../lib/mock/promotion-directory.ts');
 const {foodProviders,foodRequestText,promotionReference,foodHref}=await import('../lib/mock/food-directory.ts');
 const {stayProviders,stayRequestText,stayHref}=await import('../lib/mock/stay-directory.ts');

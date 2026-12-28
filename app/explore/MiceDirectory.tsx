@@ -27,7 +27,7 @@ function MicePhoto({program}:{program:MiceProgram}){
       <Image src={url} alt={alt} fill quality={85} sizes="(max-width: 639px) 100vw, 50vw" className="object-cover"/>
     </div>
     <figcaption className="mt-1 text-[11px] leading-relaxed text-text-muted">
-      {photo?<>{photo.caption} · <a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a> · encuadre adaptado</>:<>Imagen referencial de la experiencia{exp?.imageCredit&&<> · <a href={exp.imageCredit.sourceUrl} target="_blank" rel="noopener noreferrer">{exp.imageCredit.author}</a> · <a href={exp.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{exp.imageCredit.license}</a></>}</>}
+      {photo?<>{photo.caption}{photo.source&&<> · <a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a> · encuadre adaptado</>}</>:<>Imagen referencial de la experiencia{exp?.imageCredit&&<> · <a href={exp.imageCredit.sourceUrl} target="_blank" rel="noopener noreferrer">{exp.imageCredit.author}</a> · <a href={exp.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{exp.imageCredit.license}</a></>}</>}
     </figcaption>
   </figure>;
 }
@@ -62,7 +62,7 @@ export default function MiceDirectory(){
         <div className="mt-4 divide-y divide-line">
           {getProgramActivities(program).map(a=><article key={a.id} className="py-5">
             <p className="text-xs font-semibold text-primary-dark">{foodNodeName(a.node)} · {a.type}</p>
-            <h3 className={editorial+' mt-2 text-xl'}>{a.id==='zoowa-kaffee'?'Merienda de tradición coloniera':a.title}</h3><p className="mt-2 text-sm leading-relaxed text-text-main">{a.id==='zoowa-kaffee'?'Merienda de identidad a cotizar para el grupo, sin concurso ni precio común de edición.':a.summary}</p>
+            <h3 className={editorial+' mt-2 text-xl'}>{a.id==='zoowa-kaffee'?'Zoowa Kaffee · Merienda de tradición coloniera':a.title}</h3><p className="mt-2 text-sm leading-relaxed text-text-main">{a.id==='zoowa-kaffee'?'La tradición del café de la tarde y los productos del obrador, a cotizar para el grupo. El concurso, reconocimiento y precio común corresponden a la edición VIAJACon, no a este programa.':a.summary}</p>
             {a.id!=='zoowa-kaffee'&&<Link href={activityLink(a.id,program.id)!} className={textLink+' mt-3 inline-block'}>Conocer la experiencia ↗</Link>}
           </article>)}
         </div>
@@ -78,9 +78,9 @@ export default function MiceDirectory(){
   return <div className="page-enter pt-16">
     <div className="border-b border-line bg-[#F3F0E9]">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary-dark">VIAJA MICE · Reuniones, congresos e incentivos</p>
-        <h1 className={editorial+' mb-3 max-w-4xl text-4xl leading-[1.05] text-[#30231E] sm:text-6xl'}>Experiencias que dan valor a tu encuentro.</h1>
-        <p className="max-w-3xl text-lg leading-relaxed text-text-main">Ofrece a tus grupos el patrimonio y la cultura de Venezuela a través del turismo gastronómico. Programas para hoteles, empresas y organizadores, antes, durante o después de sus eventos, o como experiencias independientes.</p>
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary-dark">VIAJA MICE · Turismo de reuniones, incentivos, congresos y exposiciones</p>
+        <h1 className={editorial+' mb-3 max-w-4xl text-4xl leading-[1.05] text-[#30231E] sm:text-6xl'}>Experiencias que dan valor a tu <span className="text-[#A52E25]">encuentro.</span></h1>
+        <p className="max-w-3xl text-lg leading-relaxed text-text-main">MICE es el turismo de reuniones, viajes de incentivo, congresos y exposiciones. Ofrece a tus grupos el patrimonio y la cultura de Venezuela a través del turismo gastronómico. Programas para hoteles, empresas y organizadores, antes, durante o después de sus eventos, o como experiencias independientes.</p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link href={miceHref({nodo:node,programa:'programa-a-medida',origen:selection.origen})} className={cta}>Solicitar programa a medida ↗</Link>
           <a href="#programas-mice" className={textLink}>Explorar programas</a>

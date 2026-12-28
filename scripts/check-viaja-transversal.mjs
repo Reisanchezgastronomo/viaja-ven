@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {registerHooks} from 'node:module';
-registerHooks({resolve(specifier,context,nextResolve){if(/^\.\/(food-directory|program-directory|mice-directory)$/.test(specifier)&&context.parentURL?.includes('/lib/mock/'))return nextResolve(specifier+'.ts',context);return nextResolve(specifier,context)}});
+registerHooks({resolve(specifier,context,nextResolve){if(specifier==='../editorial-media'&&context.parentURL?.endsWith('/program-directory.ts'))return nextResolve(specifier+'.ts',context);if(/^\.\/(food-directory|program-directory|mice-directory)$/.test(specifier)&&context.parentURL?.includes('/lib/mock/'))return nextResolve(specifier+'.ts',context);return nextResolve(specifier,context)}});
 const {programActivities,programScope,selectedActivities,programRequestText}=await import('../lib/mock/program-directory.ts');
 const {micePrograms,activityLink,getProgramActivities}=await import('../lib/mock/mice-directory.ts');
 const p=micePrograms.find(x=>x.id==='maestros-cafe-horno');assert.equal(getProgramActivities(p).length,3);

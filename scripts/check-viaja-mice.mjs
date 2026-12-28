@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
-registerHooks({resolve(specifier,context,nextResolve){if(['./food-directory','./program-directory'].includes(specifier) && /\/(mice|program)-directory\.ts$/.test(context.parentURL||''))return nextResolve(specifier+'.ts',context);return nextResolve(specifier,context);}});
+registerHooks({resolve(specifier,context,nextResolve){if(specifier==='../editorial-media'&&context.parentURL?.endsWith('/program-directory.ts'))return nextResolve(specifier+'.ts',context);if(['./food-directory','./program-directory'].includes(specifier) && /\/(mice|program)-directory\.ts$/.test(context.parentURL||''))return nextResolve(specifier+'.ts',context);return nextResolve(specifier,context);}});
 const m=await import('../lib/mock/mice-directory.ts');
 assert.equal(m.micePrograms.length,4);
 assert.equal(new Set(m.micePrograms.map(p=>p.modality)).size,4);

@@ -8,6 +8,7 @@ import RouteCard from '@/components/RouteCard';
 import SearchOverlay from '@/components/SearchOverlay';
 import { useScrollReveal } from '@/lib/useScrollReveal';
 import { routes } from '@/lib/mock/routes';
+import { zoowaArt } from '@/lib/editorial-media';
 import { viajaSections } from '@/lib/viaja-navigation';
 
 
@@ -30,7 +31,10 @@ export default function HomePage() {
                   <span className="block text-primary-dark">VIAJA</span><span className="block text-[#30231E]">Venezuela</span>
                 </h1>
                 {/* Franja tricolor tomada del logotipo original de Venezuela Auténtica, sin modificar el activo. */}
-                <div aria-hidden="true" className="mt-1 w-[min(82%,360px)] aspect-[740/49] bg-no-repeat bg-bottom" style={{ backgroundImage: "url('/brand/venezuela-autentica-original.png')", backgroundSize: '100% auto' }} />
+                <div role="img" aria-label="Tricolor venezolano con ocho estrellas" className="relative mt-1 w-[min(82%,360px)] aspect-[740/88] bg-no-repeat bg-bottom" style={{ backgroundImage: "url('/brand/venezuela-autentica-original.png')", backgroundSize: '100% 326.53%' }}>
+                  {/* Las estrellas acompañan la curva de la franja azul del logotipo original. */}
+                  {[ [263,129], [283,131], [303,133], [323,134], [343,135], [363,134], [383,133], [403,132] ].map(([x,y]) => <span key={x} aria-hidden="true" className="absolute -translate-x-1/2 -translate-y-1/2 font-sans text-[clamp(5px,1.5vw,8px)] leading-none text-white" style={{left:`${x/740*100}%`,top:`${(y-111)/49*100}%`}}>★</span>)}
+                </div>
                 <p className="mt-4 max-w-[485px] font-[family-name:var(--font-editorial)] text-[clamp(1.45rem,2vw,1.9rem)] leading-[1.32] text-[#392C26]">
                   Descubre Venezuela a través de su patrimonio, su cultura y sus sabores.
                 </p>
@@ -74,8 +78,8 @@ export default function HomePage() {
           </div>
         </nav>
         <section className="border-b border-line bg-[#F3F0E9]">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-8">
-            <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Programa de muestra · La Colonia Tovar</p><h2 className="mt-2 font-[family-name:var(--font-editorial)] text-3xl text-[#30231E]">Maestros del café y del horno</h2><p className="mt-2 text-sm text-text-main">Oficios, degustación y merienda de identidad en una propuesta privada o para grupos.</p></div>
+          <div className="mx-auto grid max-w-7xl items-center gap-6 px-6 py-8 sm:grid-cols-[180px_1fr_auto]">
+            <figure className="m-0"><div className="relative aspect-[16/9] overflow-hidden"><Image src={zoowaArt.url} alt={zoowaArt.alt} fill sizes="(max-width:639px) 100vw,180px" className="object-cover"/></div><figcaption className="mt-1 text-[11px] text-text-muted">Ilustración VIAJACon</figcaption></figure><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Programa de muestra · La Colonia Tovar</p><h2 className="mt-2 font-[family-name:var(--font-editorial)] text-3xl text-[#30231E]">Maestros del café y del horno</h2><p className="mt-2 text-sm text-text-main">Café de origen, oficio del horno y Zoowa Kaffee: una merienda de tradición coloniera para viajeros y grupos.</p></div>
             <a href="/programas/maestros-cafe-horno" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark">Conocer el programa ↗</a>
           </div>
         </section>
@@ -95,7 +99,7 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary-dark">Rutas gastronómicas · La Colonia Tovar</p>
             <h2 className="max-w-4xl font-[family-name:var(--font-editorial)] font-normal text-[clamp(2.7rem,4.7vw,4.8rem)] leading-[1.05] text-primary-dark mb-5">
-              La Colonia Tovar, a través de sus sabores
+              <span className="text-[#30231E]">La Colonia Tovar, a través de sus</span> <span className="text-[#A52E25]">sabores</span>
             </h2>
             <p className="text-base text-text-main mb-12 max-w-xl leading-relaxed">
               Elige uno de los tres recorridos gastronómicos y descubre sus experiencias. Si prefieres buscar por tipo de producto o actividad, utiliza el explorador por categorías.
@@ -118,7 +122,7 @@ export default function HomePage() {
 
         {/* Corredor visible en la misma portada; sustituye el antiguo nodo conceptual */}
         <section id="costa" className="scroll-mt-20 bg-[#FFFCF8] py-20 sm:py-28">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[52%_48%] lg:gap-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-16">
             <div className="relative min-h-[385px] overflow-hidden bg-[#C5C5B4] sm:min-h-[530px]">
               <Image
                 src="https://upload.wikimedia.org/wikipedia/commons/0/02/Cacao_Chuao_1.jpg"
@@ -135,7 +139,7 @@ export default function HomePage() {
             <div className="max-w-[490px] lg:py-10">
               <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark">Corredor de turismo gastronómico</p>
               <h2 className="font-[family-name:var(--font-editorial)] text-[clamp(2.9rem,4.6vw,5.2rem)] font-normal leading-[1.06] tracking-[-0.02em] text-primary-dark">
-                Montaña, Cacao y Mar
+                <span className="text-[#785319]">Montaña,</span> <span className="text-[#78452E]">Cacao</span> <span className="text-[#30231E]">y</span> <span className="text-[#245886]">Mar</span>
               </h2>
               <p className="mt-7 text-base leading-[1.9] text-[#51443C]">
                 De La Colonia Tovar a Choroní, a través de Costa de Maya, Puerto Maya, Cepe y Chuao. Historias agrícolas, oficios y sabores que conectan la montaña y el Caribe.
@@ -153,7 +157,7 @@ export default function HomePage() {
             <div>
               <p className="text-xs uppercase font-semibold tracking-[0.22em] text-primary-dark">Descubrir · Elegir · Planificar</p>
               <h2 className="mt-5 font-[family-name:var(--font-editorial)] text-[clamp(2.6rem,4.5vw,4.6rem)] font-normal leading-[1.08] text-[#30231E]">
-                Cada ruta, una manera de acercarse al territorio.
+                Cada ruta, una manera de acercarse al <span className="text-[#A52E25]">territorio.</span>
               </h2>
             </div>
             <div className="max-w-lg space-y-6 pt-2 text-[15px] leading-[1.9] text-text-main sm:pt-12">

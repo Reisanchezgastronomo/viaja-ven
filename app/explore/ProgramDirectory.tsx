@@ -52,7 +52,7 @@ export default function ProgramDirectory(){
     <div className="bg-[#F3F0E9] border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
         <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">VIAJA · Actividades y acontecimientos turísticos</p>
-        <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Programación</h1>
+        <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2"><span className="text-[#A52E25]">Programación</span></h1>
         <p className="text-base text-text-main max-w-2xl leading-relaxed">Descubre talleres, degustaciones, recorridos y encuentros. Consulta actividades durante todo el año y propuestas especiales de VIAJACon.</p>
         <p className="mt-4 text-sm text-text-muted">Programación en preparación: fechas, sedes, cupos y precios aún no confirmados.</p>
       </div>
@@ -93,5 +93,5 @@ function ProgramPhoto({activity:a}:{activity:ProgramActivity}){
   if(!url)return <div className="border border-line bg-[#F3F0E9] px-4 py-6 text-sm text-text-muted">Fotografía de la actividad pendiente.</div>;
   return <figure className="m-0"><div className="relative aspect-[4/3] overflow-hidden bg-[#DED6CD]">
     <Image src={url} alt={photo?.alt||exp?.title+' · imagen referencial'} fill quality={85} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none"/>
-  </div><figcaption className="mt-1 text-xs text-text-muted">{photo ? <>{photo.caption} · <a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a> · encuadre adaptado</> : <>Imagen referencial{a.id==='encuentro-montana-mar'?' · La Colonia Tovar':''}{exp?.imageCredit&&<> · <a href={exp.imageCredit.sourceUrl} target="_blank" rel="noopener noreferrer">{exp.imageCredit.author}</a> · <a href={exp.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{exp.imageCredit.license}</a></>}</>}</figcaption></figure>;
+  </div><figcaption className="mt-1 text-xs text-text-muted">{photo ? <>{photo.caption}{photo.source&&<> · <a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a> · encuadre adaptado</>}</> : <>Imagen referencial{a.id==='encuentro-montana-mar'?' · La Colonia Tovar':''}{exp?.imageCredit&&<> · <a href={exp.imageCredit.sourceUrl} target="_blank" rel="noopener noreferrer">{exp.imageCredit.author}</a> · <a href={exp.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{exp.imageCredit.license}</a></>}</>}</figcaption></figure>;
 }

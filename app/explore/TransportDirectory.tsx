@@ -1,5 +1,6 @@
 'use client';
 
+import {territoryPhotos} from '@/lib/editorial-media';
 import CommercialTerms from '@/components/CommercialTerms';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -11,6 +12,7 @@ import {foodNodeName,foodWhatsAppHref} from '@/lib/mock/food-directory';
 import {transportDestinations,transportKinds,transportHref,selectedTransport,transportKindName,transportOrigins,transportArrivals,initialTransportRequest,validateTransportRequest,transportRequestText,transportBusinessContactHref,type TransportRequest,type TransportService,type TransportSelection} from '@/lib/mock/transport-directory';
 
 const photos:Record<string,{url:string;alt:string;author:string;source:string;license:string;licenseUrl:string}>={
+ lanchas:territoryPhotos.lanchas,
  entrada:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Entrada%20Colonia%20Tovar.jpg',alt:'Entrada de La Colonia Tovar',source:'https://commons.wikimedia.org/wiki/File:Entrada_Colonia_Tovar.jpg',author:'Rjcastillo',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
  colonia:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20Tovar%2C%20estado%20Aragua%2C%20Venezuela.jpg',alt:'Paisaje y arquitectura tradicional de La Colonia Tovar',source:'https://commons.wikimedia.org/wiki/File:Colonia_Tovar,_estado_Aragua,_Venezuela.jpg',author:'Aldo Sánchez',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
  montana:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Paisajes%2C%20Colonia%20Tovar.JPG',alt:'Paisaje de montaña de La Colonia Tovar',source:'https://commons.wikimedia.org/wiki/File:Paisajes%2C_Colonia_Tovar.JPG',author:'Rasiel Morella',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
@@ -19,7 +21,7 @@ const photos:Record<string,{url:string;alt:string;author:string;source:string;li
 };
 function TransportPhoto({service:s}:{service:TransportService}){
  const p=photos[s.photo];
- return <figure className="m-0"><div className="relative aspect-[4/3] overflow-hidden bg-[#DED6CD]"><Image src={p.url} alt={p.alt} fill quality={85} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none"/></div><figcaption className="mt-1 text-xs text-text-muted">Imagen del territorio, no del prestador ni del trayecto · <a href={p.source} target="_blank" rel="noopener noreferrer">{p.author}</a> · <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a> · encuadre adaptado</figcaption></figure>;
+ return <figure className="m-0"><div className="relative aspect-[4/3] overflow-hidden bg-[#DED6CD]"><Image src={p.url} alt={p.alt} fill quality={85} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none"/></div><figcaption className="mt-1 text-xs text-text-muted">{s.kind==='maritimo'?'Movilidad marítima de referencia en Choroní; no es el operador ni la ruta confirmada':'Imagen del territorio, no del prestador ni del trayecto'} · <a href={p.source} target="_blank" rel="noopener noreferrer">{p.author}</a> · <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a> · encuadre adaptado</figcaption></figure>;
 }
 export default function TransportDirectory(){
  const params=useSearchParams(),router=useRouter();
@@ -47,7 +49,7 @@ export default function TransportDirectory(){
   <div className="bg-[#F3F0E9] border-b border-line">
    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
     <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">VIAJA · Movilidad y conexiones</p>
-    <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Cómo llegar y moverte</h1>
+    <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Cómo llegar y <span className="text-[#245886]">moverte</span></h1>
     <p className="text-base text-text-main max-w-2xl leading-relaxed">Solicita transporte hacia tu destino y desplázate entre alojamientos, restaurantes y experiencias. Elige la opción que necesitas y consulta disponibilidad en VIAJA.</p>
     {selection.origen==='viajacon'&&<p className="mt-4 text-sm font-semibold text-primary-dark">Desde VIAJACon Venezuela · temporada de turismo gastronómico en preparación</p>}
     <p className="mt-4 text-sm text-text-muted">Servicios de muestra: trayectos, prestadores, tarifas y reservas no confirmados.</p>

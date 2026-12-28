@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { activeSiteUrl, publicSiteUrl, shareImageUrl } from '@/lib/share-metadata';
+import { territoryPhotos } from '@/lib/editorial-media';
 import { programHref } from '@/lib/mock/program-directory';
 
 const path = '/destinos/montana-cacao-y-mar';
@@ -40,7 +41,7 @@ export default function CorridorPage() {
           <div className="flex items-center px-6 pb-16 pt-32 sm:px-12 lg:py-32 lg:pl-[max(3rem,calc((100vw-1280px)/2))] lg:pr-10">
             <div className="max-w-xl">
               <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-dark">VIAJA · Turismo gastronómico</p>
-              <h1 className="font-[family-name:var(--font-editorial)] text-[clamp(3.1rem,5vw,5.8rem)] font-normal leading-[1.04] tracking-[-0.035em] text-[#30231E]">Montaña,<br/>Cacao y Mar</h1>
+              <h1 className="font-[family-name:var(--font-editorial)] text-[clamp(3.1rem,5vw,5.8rem)] font-normal leading-[1.04] tracking-[-0.035em] text-[#30231E]"><span className="text-[#785319]">Montaña,</span><br/><span className="text-[#78452E]">Cacao</span> y <span className="text-[#245886]">Mar</span></h1>
               <p className="mt-8 max-w-lg font-[family-name:var(--font-editorial)] text-2xl leading-snug text-[#392C26]">Un corredor de patrimonio vivo, de La Colonia Tovar al Caribe.</p>
               <p className="mt-5 text-base leading-[1.85] text-[#51443C]">Descubre la historia de las comunidades a través del café, el cacao, los cultivos, los oficios y la cocina del litoral.</p>
               <a href="#explorar" className="mt-9 inline-flex min-h-12 items-center bg-[#720F22] px-7 text-sm font-semibold text-white hover:bg-[#8A1528]">Explorar el corredor ↗</a>
@@ -64,6 +65,7 @@ export default function CorridorPage() {
           {chapters.map((c,i)=><article key={c.place} id={'nucleo-'+i} className="scroll-mt-24 flex flex-col border-t border-line pt-6">
             {i===0&&<figure className="relative mb-6 aspect-[16/8] overflow-hidden bg-[#DED6CD]"><Image src="https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20Tovar%2C%20estado%20Aragua%2C%20Venezuela.jpg" alt="Paisaje y arquitectura de La Colonia Tovar" fill unoptimized sizes="(max-width: 767px) 100vw, 50vw" className="object-cover"/><figcaption className="absolute bottom-0 inset-x-0 bg-[#251A13]/65 px-4 py-2 text-xs text-white">Colonia Tovar · Aragua</figcaption></figure>}
             {i===3&&<figure className="relative mb-6 aspect-[16/8] overflow-hidden bg-[#DED6CD]"><Image src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Cacao_en_la_hacienda_de_Cacao_de_Chuao.jpg" alt="Mazorca de cacao en una hacienda de Chuao" fill unoptimized sizes="(max-width: 767px) 100vw, 50vw" className="object-cover"/><figcaption className="absolute bottom-0 inset-x-0 bg-[#251A13]/65 px-4 py-2 text-xs text-white">Cacao de Chuao · Aragua</figcaption></figure>}
+            {(i===2||i===4)&&(()=>{const photo=i===2?territoryPhotos.cepe:territoryPhotos.choroni;return <figure className="mb-6"><div className="relative aspect-[16/8] overflow-hidden bg-[#DED6CD]"><Image src={photo.url} alt={photo.alt} fill sizes="(max-width:767px) 100vw,50vw" quality={85} className="object-cover"/></div><figcaption className="mt-1 text-xs text-text-muted">{photo.caption} · <a className="underline" href={photo.source}>{photo.author}</a> · <a className="underline" href={photo.licenseUrl}>{photo.license}</a> · encuadre adaptado</figcaption></figure>})()}
             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">{c.place}</p>
             <h3 className="mt-3 font-[family-name:var(--font-editorial)] text-3xl leading-tight text-[#30231E]">{c.title}</h3>
             <p className="mt-4 text-sm leading-[1.8] text-text-main">{c.history}</p>

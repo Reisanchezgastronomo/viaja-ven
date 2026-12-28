@@ -1,5 +1,6 @@
 'use client';
 
+import {zoowaArt} from '@/lib/editorial-media';
 import CommercialTerms from '@/components/CommercialTerms';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -43,7 +44,7 @@ export default function FoodDirectory() {
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid gap-8 lg:grid-cols-2">
         <div>
-          <ProviderPhoto provider={provider}/>
+          <ProviderPhoto provider={provider} offer={validOffer?.id}/>
           <h2 className="mt-6 text-2xl font-normal text-[#30231E]">Oferta del establecimiento</h2>
           <div className="mt-4 space-y-3">{options.map(o => {
             const d = foodOfferDefinition(o.id);
@@ -63,7 +64,7 @@ export default function FoodDirectory() {
     <div className="bg-[#F3F0E9] border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
         <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">VIAJA · Establecimientos y gastronomía</p>
-        <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Dónde comer</h1>
+        <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Dónde <span className="text-[#A52E25]">comer</span></h1>
         <p className="text-base text-text-main max-w-2xl leading-relaxed">Descubre restaurantes, cafeterías, panaderías y productos de origen. Elige dónde comer y solicita disponibilidad en VIAJA.</p>
         {editionSource && <p className="mt-4 text-sm font-semibold text-primary-dark">Desde VIAJACon Venezuela · temporada de turismo gastronómico en preparación</p>}
         <p className="mt-4 text-sm text-text-muted">Catálogo de muestra: los establecimientos, los precios y las reservas no están confirmados.</p>
@@ -91,7 +92,8 @@ export default function FoodDirectory() {
   </div>;
 }
 
-function ProviderPhoto({provider}: {provider: FoodProvider}) {
+function ProviderPhoto({provider,offer}: {provider: FoodProvider; offer?:string}) {
+  if(offer==='zoowa-kaffee')return <figure className="m-0"><div className="relative aspect-[4/3] overflow-hidden bg-[#DED6CD]"><Image src={zoowaArt.url} alt={zoowaArt.alt} fill quality={85} sizes="(max-width:639px) 100vw,33vw" className="object-cover"/></div><figcaption className="mt-1 text-xs text-text-muted">{zoowaArt.caption}</figcaption></figure>;
   const exp = experiences.find(e => e.slug === provider.photoExperience);
   if (!exp) return <div className="border border-line bg-[#F3F0E9] px-4 py-6 text-sm text-text-muted">Fotografía del establecimiento pendiente.</div>;
   return <figure className="m-0">
@@ -106,7 +108,7 @@ function ProviderCard({provider, selection, activeOffer}: {provider: FoodProvide
   const matching = provider.offers.filter(o => (activeOffer === 'all' || o.id === activeOffer) && (!selection.edicion || o.edition === selection.edicion));
   const href = foodHref({ ...selection, nodo:provider.node, prestador:provider.id, oferta:activeOffer === 'all' ? undefined : activeOffer });
   return <article className="group flex min-w-0 flex-col border-b border-[#DCD2C8] bg-[#FFFCF8] pb-6">
-    <ProviderPhoto provider={provider}/>
+    <ProviderPhoto provider={provider} offer={activeOffer}/>
     <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#720F22]">{foodNodeName(provider.node)} · {provider.kind} · Demo</p>
     <h2 className="mt-2 font-[family-name:var(--font-editorial)] text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.14] text-[#30231E]"><Link href={href}>{provider.name}</Link></h2>
     <p className="mt-3 text-sm leading-[1.7] text-[#6D6058]">{provider.description}</p>
