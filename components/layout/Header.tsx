@@ -1,23 +1,20 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import { Suspense, useState, useEffect } from 'react';
+import { usePathname, useSearchParams } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import { usePlan } from '@/lib/plan-context';
-
-const navItems = [
-    { label: 'Categorías', href: '/explore' },
-    { label: 'Rutas gastronómicas', href: '/#rutas' },
-    { label: 'Dónde comer', href: '/explore?seccion=comer' },
-    { label: 'Programación', href: '/explore?seccion=programacion' },
-    { label: 'Alojamiento', href: '/explore?seccion=alojamiento' },
-    { label: 'Transporte', href: '/explore?seccion=transporte' },
-    { label: 'Ofertas', href: '/explore?seccion=ofertas' },
-    { label: 'MICE', href: '/explore?seccion=mice' },
-];
+import { viajaNavigation, activeViajaSection } from '@/lib/viaja-navigation';
 
 export default function Header() {
+    return <Suspense fallback={<HeaderContent section={null} />}><HeaderWithSection /></Suspense>;
+}
+function HeaderWithSection() {
+    const section = useSearchParams().get('seccion');
+    return <HeaderContent section={section} />;
+}
+function HeaderContent({ section }: { section: string | null }) {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
@@ -28,19 +25,8 @@ export default function Header() {
         if (state.itinerary) dispatch({ type: 'CLEAR_PLAN' });
     };
     const isCostaConcept = ['/destinos/costa-araguena','/destinos/montana-cacao-y-mar','/costa'].includes(pathname);
-    const currentNavItems = isCostaConcept
-        ? [
-            { label: 'VIAJA', href: '/' },
-            { label: 'El corredor', href: '/destinos/montana-cacao-y-mar#explorar' },
-            { label: 'La Colonia Tovar', href: '/#rutas' },
-            { label: 'Dónde comer', href: '/explore?seccion=comer&nodo=costa' },
-            { label: 'Programación', href: '/explore?seccion=programacion&nodo=costa' },
-            { label: 'Alojamiento', href: '/explore?seccion=alojamiento&nodo=costa' },
-            { label: 'Transporte', href: '/explore?seccion=transporte&nodo=costa' },
-            { label: 'Ofertas', href: '/explore?seccion=ofertas&nodo=costa' },
-            { label: 'MICE', href: '/explore?seccion=mice&nodo=costa' },
-          ]
-        : navItems;
+    const currentNavItems = viajaNavigation(isCostaConcept);
+    const currentSection = activeViajaSection(pathname, section, isCostaConcept);
     const headerCtaHref = isCostaConcept ? '/destinos/montana-cacao-y-mar#explorar' : '/plan';
     const headerCtaLabel = isCostaConcept ? 'Explorar el corredor' : 'Crear mi recorrido';
 
@@ -65,23 +51,24 @@ export default function Header() {
         >
             <div className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-full`}>
                 {/* Logo */}
-                <Link href="/" onClick={leaveCompletedItinerary} className="flex items-center gap-2.5 group">
+                <Link href="/" onClick={() => { leaveCompletedItinerary(); setMobileOpen(false); }} className="flex shrink-0 items-baseline gap-2 group" aria-label="VIAJA Venezuela · Inicio">
                     <span className={`font-[family-name:var(--font-editorial)] text-2xl tracking-[0.02em] ${isTransparent ? 'text-white' : 'text-primary-dark'}`}>VIAJA</span>
-                    <span className={`hidden sm:block border-l pl-3 text-[10px] uppercase tracking-[0.17em] ${isTransparent ? 'text-white/85 border-white/40' : 'text-text-muted border-line'}`}>Venezuela Auténtica</span>
+                    <span className={`block font-[family-name:var(--font-editorial)] text-[15px] sm:text-base font-medium tracking-tight ${isTransparent ? 'text-white/85 border-white/40' : 'text-text-muted border-line'}`}>Venezuela</span>
                 </Link>
 
                 {/* Desktop nav */}
-                <nav className="hidden xl:flex items-center gap-4 2xl:gap-8" aria-label="Navegación principal">
+                <nav className="hidden xl:flex items-center gap-3 2xl:gap-6" aria-label="Navegación principal">
                     {currentNavItems.map((item) => {
-                        const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href.split('#')[0]));
+                        const isActive = currentSection === item.id;
                         return (
                             <Link
                                 key={item.href}
                                 href={item.href}
                                 onClick={leaveCompletedItinerary}
-                                className={`relative text-sm font-medium transition-colors hover-underline ${isTransparent
+                                aria-current={isActive ? 'page' : undefined}
+                                className={`relative whitespace-nowrap text-[13px] 2xl:text-sm font-medium transition-colors hover-underline ${isTransparent
                                     ? 'text-white/90 hover:text-white'
-                                    : isActive ? 'text-primary' : 'text-[#51443C] hover:text-primary-dark'
+                                    : isActive ? 'text-primary-dark font-semibold' : 'text-primary-dark/85 hover:text-primary-dark'
                                     }`}
                             >
                                 {item.label}
@@ -114,6 +101,7 @@ export default function Header() {
                     onClick={() => setMobileOpen(!mobileOpen)}
                     aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
                     aria-expanded={mobileOpen}
+                    aria-controls="viaja-menu-movil"
                 >
                     {mobileOpen ? (
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -128,22 +116,23 @@ export default function Header() {
             </div>
 
             {/* Mobile menu */}
-            <div className={`xl:hidden overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
+            <div id="viaja-menu-movil" inert={!mobileOpen} className={`xl:hidden overflow-y-auto overscroll-contain transition-all duration-300 ease-in-out ${mobileOpen ? 'max-h-[calc(100dvh-4rem)] opacity-100' : 'max-h-0 opacity-0'
                 }`}>
                 <nav
                     className="bg-white/95 backdrop-blur-xl border-t border-gray-100 px-4 py-6 space-y-2 shadow-xl"
                     aria-label="Menú móvil"
                 >
                     {currentNavItems.map((item) => {
-                        const isActive = pathname === item.href;
+                        const isActive = currentSection === item.id;
                         return (
                             <Link
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => { leaveCompletedItinerary(); setMobileOpen(false); }}
+                                aria-current={isActive ? 'page' : undefined}
                                 className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${isActive
                                     ? 'bg-primary/5 text-primary'
-                                    : 'text-gray-600 hover:bg-gray-50'
+                                    : 'text-primary-dark/85 hover:bg-gray-50'
                                     }`}
                             >
                                 {item.label}

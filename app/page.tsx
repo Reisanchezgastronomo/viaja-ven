@@ -8,6 +8,7 @@ import RouteCard from '@/components/RouteCard';
 import SearchOverlay from '@/components/SearchOverlay';
 import { useScrollReveal } from '@/lib/useScrollReveal';
 import { routes } from '@/lib/mock/routes';
+import { viajaSections } from '@/lib/viaja-navigation';
 
 
 export default function HomePage() {
@@ -21,27 +22,29 @@ export default function HomePage() {
       <div className="page-enter">
         {/* Hero editorial | conserva el explorador, cambia la presencia gráfica */}
         <section className="bg-[#F3F0E9]">
-          <div className="mx-auto grid min-h-[630px] max-w-[1720px] grid-cols-1 lg:min-h-[780px] lg:grid-cols-[45%_55%]">
-            <div className="relative z-10 flex items-center px-6 pb-16 pt-32 sm:px-12 lg:py-36 lg:pl-[max(3rem,calc((100vw-1280px)/2))] lg:pr-10">
+          <div className="mx-auto grid min-h-[560px] max-w-[1720px] grid-cols-1 lg:min-h-[710px] lg:grid-cols-[45%_55%]">
+            <div className="relative z-10 flex items-center px-6 pb-12 pt-28 sm:px-12 lg:pb-20 lg:pt-28 lg:pl-[max(3rem,calc((100vw-1280px)/2))] lg:pr-10">
               <div className="max-w-[650px]">
-                <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-dark">Turismo gastronómico · Venezuela Auténtica</p>
+                <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark">Plataforma de turismo gastronómico</p>
                 <h1 className="font-[family-name:var(--font-editorial)] text-[#30231E] text-[clamp(3.3rem,5.4vw,6rem)] font-normal leading-[1.04] tracking-[-0.035em]">
-                  VIAJA<br />Venezuela
+                  <span className="block text-primary-dark">VIAJA</span><span className="block text-[#30231E]">Venezuela</span>
                 </h1>
-                <p className="mt-8 max-w-[485px] font-[family-name:var(--font-editorial)] text-[clamp(1.45rem,2vw,1.9rem)] leading-[1.32] text-[#392C26]">
-                  Descubre y solicita experiencias con identidad.
+                {/* Franja tricolor tomada del logotipo original de Venezuela Auténtica, sin modificar el activo. */}
+                <div aria-hidden="true" className="mt-1 w-[min(82%,360px)] aspect-[740/49] bg-no-repeat bg-bottom" style={{ backgroundImage: "url('/brand/venezuela-autentica-original.png')", backgroundSize: '100% auto' }} />
+                <p className="mt-4 max-w-[485px] font-[family-name:var(--font-editorial)] text-[clamp(1.45rem,2vw,1.9rem)] leading-[1.32] text-[#392C26]">
+                  Descubre Venezuela a través de su patrimonio, su cultura y sus sabores.
                 </p>
                 <p className="mt-5 max-w-[490px] text-[15px] leading-[1.85] text-[#51443C] sm:text-base">
-                  Plataforma de turismo gastronómico de alcance nacional. Experiencias, restaurantes, actividades, alojamiento, transporte y programas para grupos, en cualquier época del año.
+                  Encuentra experiencias, gastronomía, alojamiento, transporte y programas para grupos. Explora destinos y solicita servicios durante todo el año.
                 </p>
-                <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-                  <a href="#servicios" className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-7 text-sm font-semibold text-white transition hover:bg-[#8A1528]">Explorar servicios <span className="ml-3" aria-hidden="true">↗</span></a>
-                  <button onClick={() => setSearchOpen(true)} className="inline-flex min-h-12 items-center border-b border-[#720F22] text-sm font-semibold text-[#720F22] hover:text-[#A52E25]">Buscar experiencias</button>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <a href="#servicios" className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-7 text-sm font-semibold text-white transition hover:bg-[#8A1528]">Explorar VIAJA <span className="ml-3" aria-hidden="true">↗</span></a>
+                  <a href="#para-empresas" className="inline-flex min-h-12 items-center border-b border-[#720F22] text-sm font-semibold text-[#720F22] hover:text-[#A52E25]">Comercializa tus servicios</a>
                 </div>
-                <p className="mt-14 text-[11px] uppercase tracking-[0.18em] text-[#6D6058]">Demostrador comercial · Disponibilidad por confirmar</p>
+                <p className="mt-7 text-[11px] uppercase tracking-[0.18em] text-[#6D6058]">Demostrador comercial · Disponibilidad por confirmar</p>
               </div>
             </div>
-            <div className="relative min-h-[360px] overflow-hidden bg-[#B5A69A] sm:min-h-[500px] lg:min-h-[780px]">
+            <div className="relative min-h-[360px] overflow-hidden bg-[#B5A69A] sm:min-h-[500px] lg:min-h-[710px]">
               <Image
                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20Tovar%2C%20estado%20Aragua%2C%20Venezuela.jpg"
                 alt="Paisaje de montaña y chalets tradicionales de La Colonia Tovar, Aragua, Venezuela"
@@ -60,9 +63,12 @@ export default function HomePage() {
 
         <nav id="servicios" aria-label="Servicios de VIAJA" className="scroll-mt-24 border-b border-line bg-[#FFFCF8]">
           <div className="mx-auto max-w-7xl px-6 py-8">
-            <h2 className="font-[family-name:var(--font-editorial)] text-2xl text-[#30231E]">¿Qué quieres descubrir?</h2>
-            <div className="mt-4 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-primary-dark">
-              {[['Dónde comer','comer'],['Programación','programacion'],['Experiencias y rutas',''],['Alojamiento','alojamiento'],['Transporte','transporte'],['Ofertas','ofertas'],['MICE · Grupos corporativos','mice']].map(([label,section])=><a key={label} className="min-h-10 inline-flex items-center border-b border-line hover:border-primary-dark" href={section?'/explore?seccion='+section:'/explore'}>{label} ↗</a>)}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-[family-name:var(--font-editorial)] text-3xl text-[#30231E]">¿Qué quieres descubrir?</h2>
+              <button onClick={() => setSearchOpen(true)} className="text-sm font-semibold text-primary-dark underline underline-offset-4 min-h-11">Buscar experiencias</button>
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:grid-cols-7">
+              {viajaSections.map(item => <a key={item.id} href={item.href} className="group flex min-h-[70px] items-center justify-between gap-2 border-t border-line py-3 text-primary-dark hover:border-primary-dark focus-visible:outline-2 focus-visible:outline-primary-dark"><span><span className="block text-sm font-semibold sm:text-base">{item.label}</span>{'description' in item && <span className="mt-1 block text-[11px] font-normal text-text-muted">{item.description}</span>}</span><span aria-hidden="true" className="text-xs text-primary-soft">↗</span></a>)}
             </div>
             <p className="mt-4 text-sm text-text-muted">Consulta servicios todo el año o descubre las propuestas de VIAJACon. Disponibilidad y tarifas se confirman antes de contratar.</p>
           </div>
@@ -88,7 +94,7 @@ export default function HomePage() {
         <section id="rutas" className="scroll-mt-20 bg-[#F3F0E9] py-20 sm:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary-dark">Rutas gastronómicas · La Colonia Tovar</p>
-            <h2 className="max-w-4xl font-[family-name:var(--font-editorial)] font-normal text-[clamp(2.7rem,4.7vw,4.8rem)] leading-[1.05] text-[#30231E] mb-5">
+            <h2 className="max-w-4xl font-[family-name:var(--font-editorial)] font-normal text-[clamp(2.7rem,4.7vw,4.8rem)] leading-[1.05] text-primary-dark mb-5">
               La Colonia Tovar, a través de sus sabores
             </h2>
             <p className="text-base text-text-main mb-12 max-w-xl leading-relaxed">
@@ -128,7 +134,7 @@ export default function HomePage() {
             </div>
             <div className="max-w-[490px] lg:py-10">
               <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark">Corredor de turismo gastronómico</p>
-              <h2 className="font-[family-name:var(--font-editorial)] text-[clamp(2.9rem,4.6vw,5.2rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#30231E]">
+              <h2 className="font-[family-name:var(--font-editorial)] text-[clamp(2.9rem,4.6vw,5.2rem)] font-normal leading-[1.06] tracking-[-0.02em] text-primary-dark">
                 Montaña, Cacao y Mar
               </h2>
               <p className="mt-7 text-base leading-[1.9] text-[#51443C]">
@@ -179,25 +185,26 @@ export default function HomePage() {
         </section>
 
         {/* Puente empresarial contextual: VIAJA conserva su conversión y modelo propios. */}
-        <section aria-labelledby="va-ecosistema-title" className="border-t border-line bg-[#FFFCF8] py-14 sm:py-20">
+        <section id="para-empresas" aria-labelledby="va-ecosistema-title" className="scroll-mt-20 border-t border-line bg-[#FFFCF8] py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
             <div>
               <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.20em] text-primary-dark">
                 Para empresas, operadores e instituciones
               </p>
               <h2 id="va-ecosistema-title" className="max-w-xl font-[family-name:var(--font-editorial)] text-[clamp(2rem,3.5vw,3.2rem)] font-normal leading-[1.12] text-[#30231E]">
-                Detrás de cada experiencia hay un territorio con potencial.
+                Comercializa tus servicios con VIAJA.
               </h2>
             </div>
             <div className="max-w-xl lg:pt-10">
               <p className="text-[15px] leading-[1.9] text-[#51443C] sm:text-base">
                 VIAJA es la plataforma comercial propia de Venezuela Auténtica. Los prestadores pueden comercializar sus servicios durante todo el año y participar en temporadas VIAJACon. Cada servicio contratado genera remuneración para sus prestadores y una comisión o tarifa de coordinación para VIAJA, según el acuerdo.
               </p>
+              <a href="https://wa.me/573019900983?text=Hola%20Rei%2C%20quiero%20conocer%20las%20condiciones%20para%20comercializar%20mis%20servicios%20en%20VIAJA." target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-primary-dark px-6 text-sm font-semibold text-white hover:bg-primary">Consulta cómo participar ↗</a>
               <a
                 href="https://venezuela-autentica.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-7 inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark transition hover:text-primary"
+                className="ml-0 mt-4 sm:ml-5 inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark transition hover:text-primary"
               >
                 Conocer Venezuela Auténtica <span className="ml-4" aria-hidden="true">↗</span>
               </a>

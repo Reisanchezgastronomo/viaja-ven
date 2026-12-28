@@ -518,10 +518,15 @@ assert.match(filterLabels, /'familiar', label: 'Mercado local'/,
   'El filtro de una sola experiencia no se confunde con En familia.');
 assert.match(categoryLabels, /'café y postres': 'Café, pan y dulces'/,
   'Las fichas no deben mostrar una categoría con nombre de ruta.');
-assert.match(headerCode, /label: 'Categorías', href: '\/explore'/,
-  'La cabecera diferencia categorías de rutas gastronómicas.');
-assert.match(headerCode, /label: 'Rutas gastronómicas', href: '\/#rutas'/,
-  'La cabecera lleva a las tres rutas existentes.');
+const navDefinition = read('lib/viaja-navigation.ts');
+assert.match(navDefinition, /label: 'Experiencias y rutas', href: '\/explore'/,
+  'La cabecera agrupa categorías y rutas mediante el mismo catálogo.');
+assert.match(headerCode, /viajaNavigation\(isCostaConcept\)/,
+  'La cabecera utiliza navegación compartida y conserva contexto territorial.');
+assert.match(homeCode, /viajaSections\.map/,
+  'La portada y cabecera comparten los mismos siete accesos.');
+assert.match(homeCode, /id="rutas"/,
+  'Las tres rutas existentes conservan su acceso directo de portada.');
 assert.match(plannerSource, /onFinish=\{\(\) => \{\s*dispatch\(\{ type: 'CLEAR_PLAN' \}\)/,
   'La distinción editorial no puede romper el cierre del itinerario.');
 process.stdout.write('VIAJA · navegación: tres rutas visibles, filtros distintos, conteos dinámicos y motor intacto: OK\\n');

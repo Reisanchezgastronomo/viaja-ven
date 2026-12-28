@@ -99,18 +99,18 @@ function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
     };
 
     return (
-        <div className={`page-enter ${selectedInView.length > 0 ? 'pb-28' : ''}`}>
+        <div className={`page-enter pt-16 ${selectedInView.length > 0 ? 'pb-28' : ''}`}>
             {/* Header */}
             <div className="bg-[#F3F0E9] border-b border-line">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
                     <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">
-                        {selectedRoute ? 'VIAJA con La Colonia Tovar · Ruta gastronómica' : 'Catálogo · Filtrar por tipo de experiencia'}
+                        {selectedRoute ? 'VIAJA con La Colonia Tovar · Ruta gastronómica' : 'VIAJA · Turismo gastronómico'}
                     </p>
                     <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">
-                        {selectedRoute ? selectedRoute.title : 'Explorar por categorías'}
+                        {selectedRoute ? selectedRoute.title : 'Experiencias y rutas'}
                     </h1>
                     <p className="text-base text-text-main max-w-2xl leading-relaxed">
-                        {selectedRoute ? selectedRoute.description : 'Las categorías muestran experiencias individuales; no son las rutas gastronómicas. También puedes elegir uno de los tres recorridos preparados.'}
+                        {selectedRoute ? selectedRoute.description : 'Elige una ruta gastronómica o descubre experiencias individuales por categoría. Crea tu propio recorrido.'}
                     </p>
                 </div>
 
