@@ -419,10 +419,12 @@ assert.match(itineraryPageSource, /href="\/plan\?source=edit"/,
 process.stdout.write('VIAJA · Regresión de cierre: calendario futuro, compartir y acciones reales: OK\n');
 
 // El flujo de ejemplo no debe prometer reservas ni respuesta efectiva por correo.
-assert.match(plannerSource, /Ver solicitud de ejemplo/, 'El CTA del plan debe ser una simulación explícita.');
+assert.match(plannerSource, /Solicitar cotización/, 'El CTA del plan solicita una cotización, no una reserva.');
 assert.doesNotMatch(plannerSource, /Te contactaremos para confirmar/, 'No prometer contacto inexistente.');
-assert.match(itineraryPageSource, /Ver solicitud de ejemplo/, 'El CTA del itinerario conserva la misma denominación.');
+assert.match(itineraryPageSource, /Solicitar cotización/, 'El CTA del itinerario conserva la misma denominación.');
 const modalSource = read('components/ConfirmationModal.tsx');
+assert.match(modalSource, /foodWhatsAppHref\(whatsappMessage\)/, 'El plan conserva el mismo canal asistido que las siete secciones.');
+assert.match(modalSource, /no confirma disponibilidad, reserva ni cobro/);
 assert.doesNotMatch(modalSource, /Te responderemos en pocas horas/, 'El formulario no envía correos reales.');
 assert.match(modalSource, /No se ha enviado ninguna solicitud/, 'El resultado sigue informando claramente.');
 

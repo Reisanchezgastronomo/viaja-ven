@@ -610,12 +610,12 @@ function PlanFlow() {
                         <ItineraryTimeline items={state.itinerary.items} />
 
                         <p className="text-xs text-text-muted mt-6 mb-4">
-                            Este itinerario es una demostración; la disponibilidad y las reservas no están habilitadas.
+                            Solicita la cotización de tu recorrido. El precio, la disponibilidad y los prestadores se confirman antes de contratar.
                         </p>
 
                         <div className="space-y-3 pb-24">
                             <Button onClick={() => setShowModal(true)} fullWidth size="lg" className="">
-                                Ver solicitud de ejemplo
+                                Solicitar cotización
                             </Button>
                             <Button
                                 onClick={() => {

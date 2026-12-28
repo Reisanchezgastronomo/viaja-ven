@@ -12,6 +12,8 @@ const descriptions:Record<CommercialSection,{unit:string;capacity:string;provide
 };
 export default function CommercialTerms({section,includes,unit,scope,curation=true}:{section:CommercialSection;includes?:string;unit?:string;scope?:string;curation?:boolean}){
  const t=descriptions[section];
+ const support = section==='transporte'||section==='alojamiento';
+ const criteria = section==='transporte'?'seguridad, capacidad, trayecto y cumplimiento del servicio':section==='alojamiento'?'hospitalidad, condiciones, cumplimiento e identidad territorial cuando corresponda':section==='ofertas'?'ventaja económica real, vigencia y control de los servicios incluidos':section==='mice'?'interpretación patrimonial y cultural, capacidad, coordinación y logística del programa':section==='comer'?'autenticidad, procedencia, maestría y consistencia del servicio':'investigación, interpretación patrimonial y cultural, inmersión y calidad operativa';
  return <div className="mt-6 border-y border-line py-5 text-[#30231E]">
    <h3 className="text-base font-semibold">Condiciones de contratación</h3>
    <dl className="mt-3 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
@@ -20,7 +22,7 @@ export default function CommercialTerms({section,includes,unit,scope,curation=tr
      <div><dt className="text-xs font-semibold text-primary-dark">Capacidad y disponibilidad</dt><dd className="mt-1 leading-relaxed">Por confirmar · {t.capacity}{scope?' · '+scope:''}</dd></div>
      <div><dt className="text-xs font-semibold text-primary-dark">Quién responde</dt><dd className="mt-1 leading-relaxed">{t.provider}. VIAJA coordina la consulta.</dd></div>
    </dl>
-   {curation&&<p className="mt-4 text-xs leading-relaxed text-[#51443C]">Sello Valor: evaluación pendiente según tradición, excelencia e inmersión y alcance del servicio. No acredita un sello concedido.</p>}
-   <p className="mt-3 text-xs leading-relaxed text-[#51443C]">Solicitud → cotización y condiciones → aceptación y pago acordado → prestación. No hay cobro ni reserva automática.</p>
+   {curation&&<div className="mt-4 border-l-2 border-primary-dark pl-3 text-xs leading-relaxed text-[#51443C]"><p className="font-semibold text-primary-dark">{support?'Verificación del servicio · Sello Valor':'Sello Valor · Tradición, excelencia e inmersión'}</p><p className="mt-1">Criterios: {criteria}. Preparación y seguimiento de MASTERITY OPS según el alcance; evaluación pendiente. No acredita un sello concedido.</p></div>}
+   <p className="mt-3 text-xs leading-relaxed text-[#51443C]">Solicita por WhatsApp → recibe precio total y condiciones → confirma y acuerda el pago. No hay cobro ni reserva automática.</p>
  </div>;
 }

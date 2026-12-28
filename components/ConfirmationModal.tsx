@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Modal from '@/components/ui/Modal';
 import Button from '@/components/ui/Button';
 import type { Itinerary } from '@/lib/types';
+import { foodWhatsAppHref } from '@/lib/mock/food-directory';
 
 interface ConfirmationModalProps {
     isOpen: boolean;
@@ -17,7 +18,7 @@ type Channel = 'whatsapp' | 'email' | 'web';
 function buildWhatsAppMessage(itinerary: Itinerary | null): string {
     if (!itinerary) return '';
     const lines = [
-        `¡Hola! Me gustaría confirmar disponibilidad para mi plan en VenezueLautentica.`,
+        `¡Hola! Me gustaría solicitar disponibilidad y cotización de mi recorrido en VIAJA Venezuela.`,
         ``,
         `📅 Fecha: ${itinerary.date}`,
         `👥 Personas: ${itinerary.groupSize}`,
@@ -29,7 +30,7 @@ function buildWhatsAppMessage(itinerary: Itinerary | null): string {
             (item) => `• ${item.time} — ${item.experience.title}`
         ),
         ``,
-        `Este es un ejemplo para visualizar una futura solicitud; no confirma reserva.`,
+        `Solicito precio total, condiciones, disponibilidad y confirmación de los prestadores. No confirma reserva.`,
     ];
     return lines.join('\n');
 }
@@ -40,13 +41,13 @@ export default function ConfirmationModal({
     itinerary,
     onFinish,
 }: ConfirmationModalProps) {
-    const [channel, setChannel] = useState<Channel | null>(null);
+    const [channel, setChannel] = useState<Channel | null>('whatsapp');
     const [emailSent, setEmailSent] = useState(false);
     const [webSent, setWebSent] = useState(false);
     const [copied, setCopied] = useState(false);
 
     const handleClose = () => {
-        setChannel(null);
+        setChannel('whatsapp');
         setEmailSent(false);
         setWebSent(false);
         setCopied(false);
@@ -66,11 +67,11 @@ export default function ConfirmationModal({
     };
 
     return (
-        <Modal isOpen={isOpen} onClose={handleClose} title="¿Dónde prefieres continuar?">
+        <Modal isOpen={isOpen} onClose={handleClose} title="Solicita tu recorrido en VIAJA">
             {!channel && (
                 <div>
                     <p className="text-sm text-text-muted mb-6">
-                        Demostración de solicitud. Los canales de envío y las reservas reales aún no están habilitados.
+                        WhatsApp es el canal de solicitud asistida. El correo y el formulario web son únicamente vistas previas.
                     </p>
 
                     <div className="space-y-3">
@@ -138,18 +139,19 @@ export default function ConfirmationModal({
                         ← Volver
                     </button>
                     <p className="text-sm text-text-muted mb-3">
-                        Copia este mensaje y envíalo por WhatsApp:
+                        Revisa tu recorrido y solicita una cotización por WhatsApp:
                     </p>
                     <div className="bg-surface rounded-xl p-4 text-sm text-text-main whitespace-pre-wrap mb-4 max-h-60 overflow-y-auto border border-line">
                         {whatsappMessage}
                     </div>
+                    <a href={foodWhatsAppHref(whatsappMessage)} target="_blank" rel="noopener noreferrer" className="mb-3 flex min-h-12 w-full items-center justify-center bg-primary-dark px-5 py-3 font-medium text-white hover:bg-primary">Abrir WhatsApp</a>
                     <div className="flex gap-3">
-                        <Button onClick={handleCopy} fullWidth>
+                        <Button variant="secondary" onClick={handleCopy} fullWidth>
                             {copied ? '✓ Copiado' : 'Copiar mensaje'}
                         </Button>
                     </div>
                     <p className="text-xs text-text-muted mt-3 text-center">
-                        Este texto es ilustrativo. En este demostrador no se verifican disponibilidad ni contactos de operadores.
+                        Esta consulta no confirma disponibilidad, reserva ni cobro. VIAJA debe confirmar el precio total y las condiciones antes de contratar.
                     </p>
                 </div>
             )}

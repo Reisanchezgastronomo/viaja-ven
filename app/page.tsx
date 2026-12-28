@@ -39,7 +39,7 @@ export default function HomePage() {
                   Descubre Venezuela a través de su patrimonio, su cultura y sus sabores.
                 </p>
                 <p className="mt-5 max-w-[490px] text-[15px] leading-[1.85] text-[#51443C] sm:text-base">
-                  Elige dónde comer, qué vivir, dónde alojarte y cómo llegar. Solicita tus reservas en un solo lugar, con precio y condiciones confirmados antes de contratar.
+                  Desde una merienda de tradición hasta una escapada completa. Descubre menús, experiencias, alojamiento y transporte; compara opciones y solicita tu precio total antes de contratar.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <a href="#servicios" className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-7 text-sm font-semibold text-white transition hover:bg-[#8A1528]">Explorar VIAJA <span className="ml-3" aria-hidden="true">↗</span></a>
@@ -74,12 +74,18 @@ export default function HomePage() {
             <div className="mt-5 grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:grid-cols-7">
               {viajaSections.map(item => <a key={item.id} href={item.href} className="group flex min-h-[70px] items-center justify-between gap-2 border-t border-line py-3 text-primary-dark hover:border-primary-dark focus-visible:outline-2 focus-visible:outline-primary-dark"><span><span className="block text-sm font-semibold sm:text-base">{item.label}</span>{'description' in item && <span className="mt-1 block text-[11px] font-normal text-text-muted">{item.description}</span>}</span><span aria-hidden="true" className="text-xs text-primary-soft">↗</span></a>)}
             </div>
-            <p className="mt-4 text-sm text-text-muted">Una plataforma para todo tu viaje. Experiencias de identidad cultural y patrimonial, con criterios de Sello Valor. Solicitudes asistidas por WhatsApp.</p>
+            <p className="mt-4 text-sm text-text-muted">Elige tu experiencia, solicita por WhatsApp y acuerda el precio y las condiciones antes de pagar.</p>
           </div>
+        <div className="border-t border-line bg-[#FFFCF8]">
+          <div className="mx-auto flex max-w-7xl flex-col items-start gap-3 px-6 py-6 sm:flex-row sm:items-center sm:gap-7">
+            <a href="#sello-valor" className="shrink-0 border-l-4 border-[#A52E25] pl-4 text-primary-dark"><span className="block font-[family-name:var(--font-editorial)] text-2xl leading-tight">Sello Valor</span><span className="text-xs text-[#51443C]">Tradición · Excelencia · Inmersión</span></a>
+            <p className="max-w-3xl text-sm leading-relaxed text-[#51443C]">Nuestro estándar privado para interpretar el patrimonio y la cultura a través del turismo gastronómico y verificar la calidad de la oferta. MASTERITY OPS prepara y acompaña su ejecución. El catálogo de muestra está pendiente de evaluación.</p>
+          </div>
+        </div>
         </nav>
         <section className="border-b border-line bg-[#F3F0E9]">
           <div className="mx-auto grid max-w-7xl items-center gap-6 px-6 py-8 sm:grid-cols-[180px_1fr_auto]">
-            <figure className="m-0"><div className="relative aspect-[16/9] overflow-hidden"><Image src={zoowaArt.url} alt={zoowaArt.alt} fill sizes="(max-width:639px) 100vw,180px" className="object-cover"/></div><figcaption className="mt-1 text-[11px] text-text-muted">Ilustración VIAJACon</figcaption></figure><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Programa de muestra · La Colonia Tovar</p><h2 className="mt-2 font-[family-name:var(--font-editorial)] text-3xl text-[#30231E]">Maestros del café y del horno</h2><p className="mt-2 text-sm text-text-main">Café de origen, oficio del horno y Zoowa Kaffee: una merienda de tradición coloniera para viajeros y grupos.</p></div>
+            <figure className="m-0"><div className="relative aspect-[16/9] overflow-hidden"><Image src={zoowaArt.url} alt={zoowaArt.alt} fill sizes="(max-width:639px) 100vw,180px" className="object-cover"/></div><figcaption className="mt-1 text-[11px] text-text-muted">Ilustración VIAJACon</figcaption></figure><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Programa de muestra · La Colonia Tovar</p><h2 className="mt-2 font-[family-name:var(--font-editorial)] text-3xl text-[#30231E]">Maestros del café y del horno</h2><p className="mt-2 text-sm text-text-main">Café de origen, oficio del horno y Zoowa Kaffee: una merienda de tradición coloniera. En temporada, Zoowa Kaffee se propone a precio fijo común; los programas completos se cotizan según sus servicios.</p></div>
             <a href="/programas/maestros-cafe-horno" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark">Conocer el programa ↗</a>
           </div>
         </section>
@@ -201,14 +207,14 @@ export default function HomePage() {
             </div>
             <div className="max-w-xl lg:pt-10">
               <p className="text-[15px] leading-[1.9] text-[#51443C] sm:text-base">
-                Integra tu restaurante, alojamiento, transporte o experiencia a VIAJA, la plataforma comercial de Venezuela Auténtica. Participa en las temporadas de 90 días de VIAJACon Venezuela y conserva un canal de comercialización más allá de cada edición.
+                Integra tu restaurante, alojamiento, transporte o experiencia a VIAJA, la plataforma comercial de Venezuela Auténtica. Participa en las temporadas de 90 días de VIAJACon Venezuela para atraer demanda y conserva tu canal comercial en VIAJA todo el año, también fuera de las temporadas.
               </p>
               <div className="my-6 grid gap-4 border-y border-line py-5">
-                <div><p className="font-semibold text-primary-dark">Publica tu oferta</p><p className="mt-1 text-sm text-text-main">Define servicio, precio, capacidad y condiciones. Sello Valor orienta la selección por tradición, excelencia e inmersión.</p></div>
-                <div><p className="font-semibold text-primary-dark">Recibe solicitudes de clientes</p><p className="mt-1 text-sm text-text-main">VIAJA coordina las reservas y los programas de viajeros, hoteles y grupos MICE (reuniones, congresos e incentivos).</p></div>
+                <div id="sello-valor" className="scroll-mt-28"><p className="font-semibold text-primary-dark">Prepara y diferencia tu oferta con Sello Valor</p><p className="mt-1 text-sm text-text-main">Define el precio, la capacidad y lo que incluye. MASTERITY OPS prepara y acompaña la operación; evaluamos identidad patrimonial, tradición, excelencia e inmersión según el alcance. Los servicios complementarios se verifican con criterios adecuados a su función. Solo las ofertas que superen los controles podrán comercializarse.</p></div>
+                <div><p className="font-semibold text-primary-dark">Recibe solicitudes de clientes</p><p className="mt-1 text-sm text-text-main">Recibe solicitudes de viajeros, hoteles y grupos MICE (reuniones, congresos e incentivos). VIAJA coordina la cotización y la contratación.</p></div>
                 <div><p className="font-semibold text-primary-dark">Genera ingresos por contratación</p><p className="mt-1 text-sm text-text-main">Tu negocio recibe la remuneración del servicio; VIAJA cobra la comisión o tarifa acordada por la intermediación. Confirmación y condiciones de pago antes de contratar.</p></div>
               </div>
-              <a href="https://wa.me/573019900983?text=Hola%20Rei%2C%20quiero%20conocer%20las%20condiciones%20para%20comercializar%20mis%20servicios%20en%20VIAJA." target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-primary-dark px-6 text-sm font-semibold text-white hover:bg-primary">Quiero comercializar mi oferta ↗</a>
+              <a href="https://wa.me/573019900983?text=Hola%20Rei%2C%20quiero%20conocer%20las%20condiciones%20para%20comercializar%20mis%20servicios%20en%20VIAJA." target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-primary-dark px-6 text-sm font-semibold text-white hover:bg-primary">Quiero integrar mi empresa ↗</a>
               <a
                 href="https://venezuela-autentica.vercel.app/"
                 target="_blank"

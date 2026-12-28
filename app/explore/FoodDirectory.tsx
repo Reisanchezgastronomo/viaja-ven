@@ -65,7 +65,7 @@ export default function FoodDirectory() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
         <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">VIAJA · Establecimientos y gastronomía</p>
         <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Dónde <span className="text-[#A52E25]">comer</span></h1>
-        <p className="text-base text-text-main max-w-2xl leading-relaxed">Descubre restaurantes, cafeterías, panaderías y productos de origen. Elige dónde comer y solicita disponibilidad en VIAJA.</p>
+        <p className="text-base text-text-main max-w-2xl leading-relaxed">Descubre restaurantes, cafeterías, panaderías y productos de origen. Menús y Zoowa Kaffee a precio fijo por acordar durante VIAJACon; consulta también la oferta habitual todo el año. Elige y solicita una cotización en VIAJA.</p>
         {editionSource && <p className="mt-4 text-sm font-semibold text-primary-dark">Desde VIAJACon Venezuela · temporada de turismo gastronómico en preparación</p>}
         <p className="mt-4 text-sm text-text-muted">Catálogo de muestra: los establecimientos, los precios y las reservas no están confirmados.</p>
       </div>
