@@ -1,5 +1,6 @@
 'use client';
 
+import CommercialTerms from '@/components/CommercialTerms';
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -113,6 +114,7 @@ function ExploreContent({ routeSlug }: { routeSlug: string | null }) {
                     </p>
                 </div>
 
+                {selectedRoute&&<div className="mx-auto max-w-7xl px-4 sm:px-6 pb-5"><CommercialTerms section="ruta"/></div>}
                 {/* La ruta seleccionada mantiene sus paradas; los filtros siguen disponibles en exploración libre. */}
                 {selectedRoute ? (
                     <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 pb-7 sm:px-6">

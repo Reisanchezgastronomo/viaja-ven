@@ -1,5 +1,6 @@
 'use client';
 
+import CommercialTerms from '@/components/CommercialTerms';
 import Link from 'next/link';
 import Image from 'next/image';
 import {useRouter,useSearchParams} from 'next/navigation';
@@ -101,6 +102,7 @@ function StayReservation({provider,offer,source,promotion}:{provider:StayProvide
     <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Solicitud en VIAJA</p>
     <h2 className="text-2xl font-normal text-[#30231E]">{stayOfferDefinition(offer.id).title}</h2>
     <p className="mt-3 text-sm text-text-muted">{reference&&<>Promoción consultada: {reference}. </>}El prestador deberá confirmar alojamiento, tarifa e inclusiones.</p>
+    <CommercialTerms section="alojamiento" scope={offer.edition?'Propuesta de edición':'Consulta durante todo el año'}/>
     <form className="mt-6 space-y-4" onSubmit={prepare}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <label className="block min-w-0 text-sm font-medium">Entrada<input className={input} type="date" value={r.entrada} onChange={e=>update('entrada',e.target.value)} required/></label>

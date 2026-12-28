@@ -1,5 +1,6 @@
 'use client';
 
+import CommercialTerms from '@/components/CommercialTerms';
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -55,12 +56,14 @@ export default function MiceDirectory(){
           <p className="text-sm text-text-main"><strong>Formato:</strong> {program.format}</p>
           <p className="mt-2 text-sm text-text-main"><strong>Ideal para:</strong> {program.audience}</p>
         </div>
+        <CommercialTerms section="mice" scope="Independiente de VIAJACon"/>
+        {program.id==='maestros-cafe-horno'&&<Link href="/programas/maestros-cafe-horno" className={textLink+' mt-4 inline-block'}>Ver el programa también para viajeros particulares ↗</Link>}
         <h2 className={editorial+' mt-7 text-3xl'}>Experiencias que puedes combinar</h2>
         <div className="mt-4 divide-y divide-line">
           {getProgramActivities(program).map(a=><article key={a.id} className="py-5">
             <p className="text-xs font-semibold text-primary-dark">{foodNodeName(a.node)} · {a.type}</p>
-            <h3 className={editorial+' mt-2 text-xl'}>{a.title}</h3><p className="mt-2 text-sm leading-relaxed text-text-main">{a.summary}</p>
-            <Link href={activityLink(a.id)!} className={textLink+' mt-3 inline-block'}>Conocer la experiencia ↗</Link>
+            <h3 className={editorial+' mt-2 text-xl'}>{a.id==='zoowa-kaffee'?'Merienda de tradición coloniera':a.title}</h3><p className="mt-2 text-sm leading-relaxed text-text-main">{a.id==='zoowa-kaffee'?'Merienda de identidad a cotizar para el grupo, sin concurso ni precio común de edición.':a.summary}</p>
+            {a.id!=='zoowa-kaffee'&&<Link href={activityLink(a.id,program.id)!} className={textLink+' mt-3 inline-block'}>Conocer la experiencia ↗</Link>}
           </article>)}
         </div>
         <div className="mt-6 border-t border-line py-6">

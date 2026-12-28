@@ -59,9 +59,9 @@ export function selectMicePrograms({nodo,modalidad}:MiceSelection={}) {
 export function getProgramActivities(program:MiceProgram) {
   return program.activities.map(id=>programActivities.find(a=>a.id===id)).filter((a):a is (typeof programActivities)[number]=>!!a);
 }
-export function activityLink(id:string) {
+export function activityLink(id:string,programaMice?:string) {
   const a=programActivities.find(p=>p.id===id);
-  return a?programHref({nodo:a.node,actividad:a.id,origen:'mice'}):undefined;
+  return a?programHref({nodo:a.node,actividad:a.id,origen:'mice',programaMice}):undefined;
 }
 export type MiceRequest = {
   organization:string; buyer:string; eventType:string; timing:string; destination:string; date:string; people:string;

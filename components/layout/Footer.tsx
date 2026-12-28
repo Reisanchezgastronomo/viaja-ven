@@ -15,7 +15,7 @@ export default function Footer() {
                             <span className="ml-3 border-l border-line pl-3 text-xs uppercase tracking-[0.12em] text-text-muted">Venezuela Auténtica</span>
                         </Link>
                         <p className="text-sm text-text-muted leading-relaxed max-w-xs mb-6">
-                            Explora la identidad gastronómica de La Colonia Tovar. Una plataforma de Venezuela Auténtica para conectar destinos, experiencias y visitantes.
+                            Descubre Venezuela a través del turismo gastronómico. VIAJA conecta destinos, experiencias y servicios todo el año. Una plataforma propia de Venezuela Auténtica.
                         </p>
 
                         <div className="mb-5 flex flex-wrap gap-3 text-xs font-semibold">

@@ -35,14 +35,15 @@ export const programActivities: ProgramActivity[] = [
 ];
 
 export {foodDestinations as programDestinations};
-export type ProgramSelection = {nodo?:string; tipo?:string; actividad?:string; origen?:string; edicion?:string; promocion?:string};
+export function programScope(a:ProgramActivity) { return ['zoowa-kaffee','encuentro-cocinas-territorios','mercado-vivo'].includes(a.id)?'edicion':'permanente'; }
+export type ProgramSelection = {nodo?:string; tipo?:string; actividad?:string; origen?:string; edicion?:string; promocion?:string; programaMice?:string; alcance?:string};
 export function programHref(s:ProgramSelection = {}) {
   const p = new URLSearchParams({seccion:'programacion'});
-  for(const key of ['nodo','tipo','actividad','origen','edicion','promocion'] as const) if(s[key] && s[key] !== 'all') p.set(key,s[key]!);
+  for(const key of ['nodo','tipo','actividad','origen','edicion','promocion','programaMice','alcance'] as const) if(s[key] && s[key] !== 'all') p.set(key,s[key]!);
   return '/explore?' + p.toString();
 }
-export function selectedActivities({nodo,tipo,edicion}:ProgramSelection) {
-  return programActivities.filter(a=>(!nodo||nodo==='all'||a.node===nodo)&&(!tipo||tipo==='all'||a.kind===tipo)&&(!edicion||a.edition===edicion));
+export function selectedActivities({nodo,tipo,edicion,alcance}:ProgramSelection) {
+  return programActivities.filter(a=>(!nodo||nodo==='all'||a.node===nodo)&&(!tipo||tipo==='all'||a.kind===tipo)&&(!edicion||a.edition===edicion)&&(!alcance||alcance==='all'||programScope(a)===alcance));
 }
 export function programFoodHref(a:ProgramActivity,source?:string) {
   return a.foodOffer ? foodHref({nodo:a.node,oferta:a.foodOffer,origen:source||'viajacon',edicion:a.edition}) : undefined;
@@ -54,9 +55,10 @@ export function validateProgramRequest(r:FoodRequest) {
 }
 export function programRequestText(a:ProgramActivity,r:FoodRequest,source?:string,promotion?:string) {
   return ['¡Hola! Me gustaría consultar una actividad a través de VIAJA.','',
-    'Actividad: '+a.title,'Destino: '+foodNodeName(a.node),'Edición de muestra: '+a.edition,
+    'Actividad: '+a.title,'Destino: '+foodNodeName(a.node),
+    ...(source==='viajacon'||programScope(a)==='edicion'||!!promotionRequestLine(promotion,a.node,'programacion',a.id,a.edition).length?['Edición de muestra: '+a.edition]:['Modalidad: consulta independiente de la temporada']),
     ...promotionRequestLine(promotion,a.node,'programacion',a.id,a.edition),
-    ...(source==='viajacon'?['Origen de la solicitud: VIAJACon Venezuela']:[]),
+    ...(source==='viajacon'?['Origen de la solicitud: VIAJACon Venezuela']:source==='mice'?['Origen de la solicitud: VIAJA MICE']:[]),
     'Fecha preferida: '+(r.fecha||'Por definir'),...(r.hora?['Hora preferida: '+r.hora]:[]),'Personas: '+r.personas,
     ...(r.notas.trim()?['Comentarios: '+r.notas.trim()]:[]),'',
     'Solicitud de prueba: programación, disponibilidad y precio no confirmados. No confirma reserva ni entrada.'].join('\n');

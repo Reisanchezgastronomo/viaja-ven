@@ -26,19 +26,19 @@ export default function HomePage() {
               <div className="max-w-[650px]">
                 <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-dark">Turismo gastronómico · Venezuela Auténtica</p>
                 <h1 className="font-[family-name:var(--font-editorial)] text-[#30231E] text-[clamp(3.3rem,5.4vw,6rem)] font-normal leading-[1.04] tracking-[-0.035em]">
-                  VIAJA con<br />La Colonia Tovar
+                  VIAJA<br />Venezuela
                 </h1>
                 <p className="mt-8 max-w-[485px] font-[family-name:var(--font-editorial)] text-[clamp(1.45rem,2vw,1.9rem)] leading-[1.32] text-[#392C26]">
-                  Un territorio que se descubre a través de sus sabores.
+                  Descubre y solicita experiencias con identidad.
                 </p>
                 <p className="mt-5 max-w-[490px] text-[15px] leading-[1.85] text-[#51443C] sm:text-base">
-                  Explora una propuesta de rutas gastronómicas que reúne Café + Bakery, cocina tradicional coloniera y experiencias conectadas con los oficios y la identidad local.
+                  Plataforma de turismo gastronómico de alcance nacional. Experiencias, restaurantes, actividades, alojamiento, transporte y programas para grupos, en cualquier época del año.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-                  <a href="#rutas" className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-7 text-sm font-semibold text-white transition hover:bg-[#8A1528]">Descubrir las rutas <span className="ml-3" aria-hidden="true">↗</span></a>
+                  <a href="#servicios" className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-7 text-sm font-semibold text-white transition hover:bg-[#8A1528]">Explorar servicios <span className="ml-3" aria-hidden="true">↗</span></a>
                   <button onClick={() => setSearchOpen(true)} className="inline-flex min-h-12 items-center border-b border-[#720F22] text-sm font-semibold text-[#720F22] hover:text-[#A52E25]">Buscar experiencias</button>
                 </div>
-                <p className="mt-14 text-[11px] uppercase tracking-[0.18em] text-[#6D6058]">Experiencias · Rutas · Identidad · Negocio</p>
+                <p className="mt-14 text-[11px] uppercase tracking-[0.18em] text-[#6D6058]">Demostrador comercial · Disponibilidad por confirmar</p>
               </div>
             </div>
             <div className="relative min-h-[360px] overflow-hidden bg-[#B5A69A] sm:min-h-[500px] lg:min-h-[780px]">
@@ -55,6 +55,22 @@ export default function HomePage() {
                 La Colonia Tovar · Aragua
               </div>
             </div>
+          </div>
+        </section>
+
+        <nav id="servicios" aria-label="Servicios de VIAJA" className="scroll-mt-24 border-b border-line bg-[#FFFCF8]">
+          <div className="mx-auto max-w-7xl px-6 py-8">
+            <h2 className="font-[family-name:var(--font-editorial)] text-2xl text-[#30231E]">¿Qué quieres descubrir?</h2>
+            <div className="mt-4 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-primary-dark">
+              {[['Dónde comer','comer'],['Programación','programacion'],['Experiencias y rutas',''],['Alojamiento','alojamiento'],['Transporte','transporte'],['Ofertas','ofertas'],['MICE · Grupos corporativos','mice']].map(([label,section])=><a key={label} className="min-h-10 inline-flex items-center border-b border-line hover:border-primary-dark" href={section?'/explore?seccion='+section:'/explore'}>{label} ↗</a>)}
+            </div>
+            <p className="mt-4 text-sm text-text-muted">Consulta servicios todo el año o descubre las propuestas de VIAJACon. Disponibilidad y tarifas se confirman antes de contratar.</p>
+          </div>
+        </nav>
+        <section className="border-b border-line bg-[#F3F0E9]">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-8">
+            <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Programa de muestra · La Colonia Tovar</p><h2 className="mt-2 font-[family-name:var(--font-editorial)] text-3xl text-[#30231E]">Maestros del café y del horno</h2><p className="mt-2 text-sm text-text-main">Oficios, degustación y merienda de identidad en una propuesta privada o para grupos.</p></div>
+            <a href="/programas/maestros-cafe-horno" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark">Conocer el programa ↗</a>
           </div>
         </section>
 
@@ -136,7 +152,7 @@ export default function HomePage() {
             </div>
             <div className="max-w-lg space-y-6 pt-2 text-[15px] leading-[1.9] text-text-main sm:pt-12">
               <p>Elige la experiencia que despierta tu curiosidad, explora sus etapas y prepara un recorrido a tu ritmo.</p>
-              <p>VIAJA reúne las rutas y herramientas de planificación en un mismo lugar, respetando la identidad gastronómica de cada destino.</p>
+              <p>VIAJA integra experiencias y servicios de distintos prestadores. Tú eliges; coordinamos la consulta, las condiciones y la contratación. VIAJACon activa nuevas propuestas que permanecen en el catálogo cuando sus prestadores lo acuerdan.</p>
               <a href="/#rutas" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">Elegir ruta gastronómica <span className="ml-3" aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -175,7 +191,7 @@ export default function HomePage() {
             </div>
             <div className="max-w-xl lg:pt-10">
               <p className="text-[15px] leading-[1.9] text-[#51443C] sm:text-base">
-                VIAJA conecta destinos, experiencias y visitantes, con una propuesta de valor propia. También es una aplicación de Venezuela Auténtica: transformamos el potencial gastronómico de los territorios en proyectos y oportunidades de desarrollo económico para impulsar la industria del turismo gastronómico en Venezuela.
+                VIAJA es la plataforma comercial propia de Venezuela Auténtica. Los prestadores pueden comercializar sus servicios durante todo el año y participar en temporadas VIAJACon. Cada servicio contratado genera remuneración para sus prestadores y una comisión o tarifa de coordinación para VIAJA, según el acuerdo.
               </p>
               <a
                 href="https://venezuela-autentica.vercel.app/"

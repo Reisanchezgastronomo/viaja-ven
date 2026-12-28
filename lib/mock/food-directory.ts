@@ -54,9 +54,12 @@ export const promotionCatalog = [
   {id:'costa-saborea-mas',node:'costa',kind:'gastronomia',title:'Saborea más',section:'comer',targets:['menus-litoral','cacao-origen']},
   {id:'costa-quedate-y-explora',node:'costa',kind:'estancias',title:'Quédate y explora',section:'alojamiento',targets:['escapada-de-identidad']},
   {id:'costa-descubre-el-destino',node:'costa',kind:'atracciones',title:'Descubre el destino',section:'programacion',targets:['cacao-origen-oficio','encuentro-montana-mar']},
+  {id:'colonia-estancia-todo-el-ano',node:'colonia',kind:'estancias',title:'Escapada de montaña a tu medida',section:'alojamiento',targets:['estancia']},
+  {id:'costa-estancia-todo-el-ano',node:'costa',kind:'estancias',title:'Escapada de cacao y mar a tu medida',section:'alojamiento',targets:['estancia']},
 ] as const;
+export function promotionEdition(p:typeof promotionCatalog[number]){return p.id.endsWith('-todo-el-ano')?undefined:p.node+'-demo';}
 export function promotionReference(id:string|undefined,node:FoodNode,section:string,target:string,edition?:string){
-  const promotion=promotionCatalog.find(p=>p.id===id&&p.node===node&&p.section===section&&(p.targets as readonly string[]).includes(target)&&edition===node+'-demo');
+  const promotion=promotionCatalog.find(p=>p.id===id&&p.node===node&&p.section===section&&(p.targets as readonly string[]).includes(target)&&edition===promotionEdition(p));
   return promotion ? promotion.title+' ('+promotion.id+') · beneficio por acordar' : undefined;
 }
 export function promotionRequestLine(id:string|undefined,node:FoodNode,section:string,target:string,edition?:string){

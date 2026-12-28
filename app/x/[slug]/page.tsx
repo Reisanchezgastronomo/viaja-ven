@@ -1,5 +1,6 @@
 'use client';
 
+import CommercialTerms from '@/components/CommercialTerms';
 import { use, useState, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -104,6 +105,7 @@ export default function ExperienceDetailPage({ params }: ExperienceDetailPagePro
           <p className="mt-4 max-w-md text-xs leading-relaxed text-[#6D6058]">
             Recorrido ilustrativo para explorar posibilidades. La selección no confirma disponibilidad ni precio.
           </p>
+          <CommercialTerms section="experiencia"/>
           {experience.imageCredit && (
             <p className="mt-3 max-w-lg text-[11px] leading-relaxed text-[#6D6058]">
               Fotografía referencial: <a href={experience.imageCredit.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{experience.imageCredit.author}</a>

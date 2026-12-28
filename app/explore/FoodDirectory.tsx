@@ -1,5 +1,6 @@
 'use client';
 
+import CommercialTerms from '@/components/CommercialTerms';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -50,6 +51,7 @@ export default function FoodDirectory() {
               <h3 className="font-semibold text-[#720F22]">{d.title}</h3><p className="mt-2 text-sm text-text-main">{o.description}</p><p className="mt-2 text-xs text-text-muted">{d.pricing}</p>
             </Link>
           })}</div>
+          <CommercialTerms section="comer" includes={validOffer?.description} unit={validOffer?.id==='consumo'?'Según carta o producto':undefined} scope={validOffer?.edition?'Propuesta de edición':'Consulta durante todo el año'}/>
         </div>
         {validOffer ? <FoodReservation key={provider.id + ':' + validOffer.id + ':' + (selection.promocion||'')} provider={provider} offer={validOffer} source={selection.origen} promotion={selection.promocion}/> :
           <section className="border-y border-line bg-[#FFFCF8] px-4 py-8 sm:px-6"><h2 className="text-2xl text-[#30231E]">Elige una oferta</h2><p className="mt-3 text-text-muted">Selecciona el menú, merienda o consumo que deseas solicitar. VIAJA coordina la disponibilidad con el establecimiento.</p></section>}

@@ -1,5 +1,6 @@
 'use client';
 
+import CommercialTerms from '@/components/CommercialTerms';
 import Link from 'next/link';
 import Image from 'next/image';
 import {useRouter,useSearchParams} from 'next/navigation';
@@ -87,6 +88,7 @@ function TransportReservation({service:s,source,edition}:{service:TransportServi
   <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Solicitud en VIAJA</p>
   <h2 className="text-2xl font-normal text-[#30231E]">Consulta {mule?'el recorrido':'tu traslado'}</h2>
   <p className="mt-3 text-sm text-text-muted">El prestador deberá confirmar la viabilidad, las condiciones y el precio.</p>
+  <CommercialTerms section="transporte" unit={mule?'Por recorrido o pasajero':undefined}/>
   <form className="mt-6 space-y-4" onSubmit={prepare}>
    <label className="block text-sm font-medium">{mule?'Punto de encuentro':'Punto de salida'}{origins.length?<select aria-label="Punto de salida" className={input} value={r.salida} onChange={e=>update('salida',e.target.value)} required><option value="">Selecciona el punto de salida</option>{origins.map(x=><option key={x}>{x}</option>)}</select>:<input className={input} value={r.salida} onChange={e=>update('salida',e.target.value)} placeholder={mule?'Lugar de encuentro por acordar':'Ej. alojamiento o establecimiento'} maxLength={150} required/>}</label>
    <label className="block text-sm font-medium">{mule?'Recorrido de interés (opcional)':'Punto de llegada'}{arrivals.length?<select aria-label="Punto de llegada" className={input} value={r.llegada} onChange={e=>update('llegada',e.target.value)} required><option value="">Selecciona el punto de llegada</option>{arrivals.map(x=><option key={x}>{x}</option>)}</select>:<input className={input} value={r.llegada} onChange={e=>update('llegada',e.target.value)} maxLength={150} placeholder={mule?'Recorrido por acordar':'Ej. restaurante, posada o experiencia'} required={!mule}/>}</label>

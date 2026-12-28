@@ -5,12 +5,12 @@ const {promotions,selectedPromotions,promotionHref,promotionTargetHref,promotion
 const {foodProviders,foodRequestText,promotionReference,foodHref}=await import('../lib/mock/food-directory.ts');
 const {stayProviders,stayRequestText,stayHref}=await import('../lib/mock/stay-directory.ts');
 const {programActivities,programRequestText,programHref}=await import('../lib/mock/program-directory.ts');
-assert.equal(promotions.length,6);assert.equal(new Set(promotions.map(p=>p.id)).size,6);
-assert.equal(selectedPromotions({nodo:'colonia'}).length,3);assert.equal(selectedPromotions({nodo:'costa'}).length,3);assert.equal(selectedPromotions({tipo:'gastronomia'}).length,2);assert.equal(selectedPromotions({edicion:'colonia-demo'}).length,3);
+assert.equal(promotions.length,8);assert.equal(new Set(promotions.map(p=>p.id)).size,8);
+assert.equal(selectedPromotions({nodo:'colonia'}).length,4);assert.equal(selectedPromotions({nodo:'costa'}).length,4);assert.equal(selectedPromotions({tipo:'gastronomia'}).length,2);assert.equal(selectedPromotions({edicion:'colonia-demo'}).length,3);
 const r={fecha:'2027-03-15',hora:'',personas:'2',notas:''};
 const s={entrada:'2027-03-15',salida:'2027-03-17',huespedes:'2',habitaciones:'1',notas:''};
 let n=0;
-for(const p of promotions){
+for(const p of promotions.filter(p=>!p.id.endsWith('-todo-el-ano'))){
  assert.equal(p.targets.length,p.links.length);
  assert.equal(new URL(promotionHref({nodo:p.node,promocion:p.id}),'https://viaja-venezuela.vercel.app').searchParams.get('promocion'),p.id);
  for(const target of p.targets){
@@ -34,4 +34,11 @@ for(const p of promotions){
  }
 }
 assert(new URL(promotionBusinessContactHref).searchParams.get('text').includes('vigencia'));
-console.log('OK: 6 propuestas de edición, '+n+' destinos funcionales, atribución por servicio/nodo, sin beneficiarios ni descuentos ficticios.');
+for(const p of promotions.filter(p=>p.id.endsWith('-todo-el-ano'))){
+ const q=new URL(promotionTargetHref(p,'estancia'),'https://viaja-venezuela.vercel.app').searchParams;
+ assert.equal(q.get('edicion'),null);assert.equal(q.get('oferta'),'estancia');assert.equal(q.get('promocion'),p.id);
+ const prestador=stayProviders.find(x=>x.node===p.node);const offer=prestador.offers.find(o=>o.id==='estancia');
+ assert(stayRequestText(prestador,offer,s,undefined,p.id).includes(p.id));
+ assert(promotionReference(p.id,p.node,'alojamiento','estancia',undefined));assert(!promotionReference(p.id,p.node,'alojamiento','estancia',p.node+'-demo'));
+}
+console.log('OK: 6 propuestas de edición y 2 autónomas, '+n+' destinos funcionales, atribución por servicio/nodo, sin beneficiarios ni descuentos ficticios.');
