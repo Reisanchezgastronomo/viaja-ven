@@ -29,6 +29,7 @@ const sections = [
   {label:'Alojamiento',text:'Posadas, cabañas y escapadas.',section:'alojamiento'},
   {label:'Transporte',text:'Movilidad terrestre y marítima.',section:'transporte'},
   {label:'Ofertas',text:'Propuestas combinadas por acordar.',section:'ofertas'},
+  {label:'MICE',text:'Programas patrimoniales para grupos corporativos.',section:'mice'},
 ] as const;
 
 export default function CorridorPage() {
@@ -82,8 +83,8 @@ export default function CorridorPage() {
         <div className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
           <h2 className="font-[family-name:var(--font-editorial)] text-3xl text-[#30231E] sm:text-4xl">Organiza tu experiencia con VIAJA.</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-main">Consulta las propuestas del corredor desde la misma plataforma. Disponibilidad, prestadores, precios y traslados aún por confirmar.</p>
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {sections.map(s=><Link key={s.section} href={'/explore?seccion='+s.section+'&nodo=costa&origen=viajacon'} className="border border-line bg-[#FFFCF8] p-5 transition hover:border-primary-dark">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {sections.map(s=><Link key={s.section} href={'/explore?seccion='+s.section+'&nodo=costa'+(s.section==='mice'?'':'&origen=viajacon')} className="border border-line bg-[#FFFCF8] p-5 transition hover:border-primary-dark">
               <h3 className="font-semibold text-primary-dark">{s.label} ↗</h3><p className="mt-2 text-sm leading-relaxed text-text-muted">{s.text}</p>
             </Link>)}
           </div>

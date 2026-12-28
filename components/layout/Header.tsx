@@ -14,6 +14,7 @@ const navItems = [
     { label: 'Alojamiento', href: '/explore?seccion=alojamiento' },
     { label: 'Transporte', href: '/explore?seccion=transporte' },
     { label: 'Ofertas', href: '/explore?seccion=ofertas' },
+    { label: 'MICE', href: '/explore?seccion=mice' },
 ];
 
 export default function Header() {
@@ -37,6 +38,7 @@ export default function Header() {
             { label: 'Alojamiento', href: '/explore?seccion=alojamiento&nodo=costa' },
             { label: 'Transporte', href: '/explore?seccion=transporte&nodo=costa' },
             { label: 'Ofertas', href: '/explore?seccion=ofertas&nodo=costa' },
+            { label: 'MICE', href: '/explore?seccion=mice&nodo=costa' },
           ]
         : navItems;
     const headerCtaHref = isCostaConcept ? '/destinos/montana-cacao-y-mar#explorar' : '/plan';

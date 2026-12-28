@@ -10,6 +10,7 @@ import ProgramDirectory from './ProgramDirectory';
 import StayDirectory from './StayDirectory';
 import TransportDirectory from './TransportDirectory';
 import PromotionDirectory from './PromotionDirectory';
+import MiceDirectory from './MiceDirectory';
 import { experiences } from '@/lib/mock/experiences';
 import { routes } from '@/lib/mock/routes';
 import { usePlan } from '@/lib/plan-context';
@@ -31,6 +32,7 @@ function LegacyRouteExplore() {
     if (section === 'alojamiento') return <StayDirectory />;
     if (section === 'transporte') return <TransportDirectory />;
     if (section === 'ofertas') return <PromotionDirectory />;
+    if (section === 'mice') return <MiceDirectory />;
     return <ExploreContent routeSlug={routeSlug} />;
 }
 

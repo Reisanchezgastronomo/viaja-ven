@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { registerHooks } from 'node:module';
+registerHooks({resolve(specifier,context,nextResolve){if(['./food-directory','./program-directory'].includes(specifier) && /\/(mice|program)-directory\.ts$/.test(context.parentURL||''))return nextResolve(specifier+'.ts',context);return nextResolve(specifier,context);}});
+const m=await import('../lib/mock/mice-directory.ts');
+assert.equal(m.micePrograms.length,4);
+assert.equal(new Set(m.micePrograms.map(p=>p.modality)).size,4);
+assert.equal(m.selectMicePrograms({nodo:'colonia'}).length,3);
+assert.equal(m.selectMicePrograms({nodo:'costa'}).length,2);
+assert.equal(m.selectMicePrograms({nodo:'colonia',modalidad:'incentivos'}).length,0);
+for(const p of m.micePrograms){
+ assert.equal(m.getProgramActivities(p).length,p.activities.length);
+ assert(p.activities.every(id=>m.activityLink(id)?.includes('seccion=programacion')));
+ assert(!m.miceHref({programa:p.id}).includes('edicion'));
+}
+const p=m.micePrograms.find(p=>p.id==='cacao-cultura-mar');
+const r=m.createMiceRequest(p);
+assert(m.validateMiceRequest(p,r));
+Object.assign(r,{organization:'Hotel de prueba',buyer:'Hotel o alojamiento',eventType:'Viaje de incentivo',people:'24'});
+assert.equal(m.validateMiceRequest(p,r),'');
+assert(m.validateMiceRequest(p,{...r,destination:'colonia'}));
+assert(m.validateMiceRequest(p,{...r,people:'0'}));
+assert(m.validateMiceRequest(p,{...r,services:[]}));
+const msg=m.miceRequestText(p,r);
+assert(msg.includes('Montaña, Cacao y Mar')&&msg.includes('Participantes: 24')&&msg.includes('Independiente de un evento'));
+assert(msg.includes('no confirma disponibilidad, contratación ni pago'));
+assert(!msg.includes('Origen de la solicitud: VIAJACon Venezuela'));
+assert(m.miceRequestText(p,r,'viajacon').includes('Origen de la solicitud: VIAJACon Venezuela'));
+const {foodWhatsAppHref}=await import('../lib/mock/food-directory.ts');
+assert.equal(new URL(foodWhatsAppHref(msg)).searchParams.get('text'),msg);
+const custom=m.micePrograms.find(p=>p.id==='programa-a-medida');
+assert.equal(m.createMiceRequest(custom,'costa').destination,'costa');
+assert.equal(m.validateMiceRequest(custom,{...r,destination:'ambos'}),'');
+console.log('OK: cuatro modalidades, catálogo reutilizado, autonomía respecto a VIAJACon, filtros de destinos, ficha corporativa y WhatsApp sin envío automático.');
