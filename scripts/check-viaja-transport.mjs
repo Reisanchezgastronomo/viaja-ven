@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
+registerHooks({resolve(specifier,context,nextResolve){if(specifier==='./food-directory'&&context.parentURL?.endsWith('/transport-directory.ts'))return nextResolve(specifier+'.ts',context);return nextResolve(specifier,context)}});
+const {transportServices,selectedTransport,transportHref,transportOrigins,transportArrivals,initialTransportRequest,validateTransportRequest,transportRequestText,transportBusinessContactHref}=await import('../lib/mock/transport-directory.ts');
+assert.equal(transportServices.length,6);assert.equal(new Set(transportServices.map(s=>s.id)).size,6);
+assert.equal(selectedTransport({nodo:'colonia'}).length,3);assert.equal(selectedTransport({nodo:'costa'}).length,3);assert.equal(selectedTransport({tipo:'mulas'}).length,1);assert.equal(selectedTransport({tipo:'maritimo'}).length,1);assert.equal(selectedTransport({edicion:'costa-demo'}).length,3);
+const land=transportServices.find(s=>s.id==='colonia-ciudades'),sea=transportServices.find(s=>s.kind==='maritimo'),mule=transportServices.find(s=>s.kind==='mulas');
+assert(transportOrigins(land).includes('Caracas'));assert(transportOrigins(land).includes('Valencia'));assert(transportOrigins(land).includes('Maracay'));assert.deepEqual(transportArrivals(sea),['Puerto Maya','Cepe','Chuao','Choroní']);
+const r={...initialTransportRequest(land),salida:'Caracas',fecha:'2027-03-15',modalidad:'ida-vuelta',regreso:'2027-03-16'};assert.equal(validateTransportRequest(land,r),'');assert(validateTransportRequest(land,{...r,regreso:'2027-03-14'}));assert(validateTransportRequest(land,{...r,fecha:'2027-02-30'}));assert(validateTransportRequest(land,{...r,personas:'0'}));
+const sr={...initialTransportRequest(sea),salida:'Choroní',llegada:'Chuao',fecha:'2027-03-15'};assert.equal(validateTransportRequest(sea,sr),'');assert.equal(validateTransportRequest(sea,{...sr,salida:'Chuao',llegada:'Choroní'}),'');assert(validateTransportRequest(sea,{...sr,llegada:'Choroní'}));assert(validateTransportRequest(sea,{...sr,salida:'Caracas'}));
+const mr={...initialTransportRequest(mule),salida:'Punto a acordar',fecha:'2027-03-15'};assert.equal(validateTransportRequest(mule,mr),'');assert(transportRequestText(mule,mr).includes('Recorrido guiado'));
+const msg=transportRequestText(sea,sr,'viajacon','costa-demo');assert(msg.includes('Salida: Choroní'));assert(msg.includes('Llegada: Chuao'));assert(msg.includes('Origen de la solicitud: VIAJACon Venezuela'));assert(msg.includes('No confirma reserva ni pago'));
+assert.equal(new URL(transportHref({nodo:'costa',tipo:'maritimo',servicio:sea.id}),'https://viaja-venezuela.vercel.app').searchParams.get('servicio'),sea.id);assert(new URL(transportBusinessContactHref).searchParams.get('text').includes('VIAJA'));
+console.log('OK: seis servicios; movilidad territorial, local, marítima y mulas; ambos sentidos del corredor; fechas, regreso, personas, atribución y WhatsApp.');

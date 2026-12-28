@@ -8,6 +8,7 @@ import FiltersBar from '@/components/FiltersBar';
 import FoodDirectory from './FoodDirectory';
 import ProgramDirectory from './ProgramDirectory';
 import StayDirectory from './StayDirectory';
+import TransportDirectory from './TransportDirectory';
 import { experiences } from '@/lib/mock/experiences';
 import { routes } from '@/lib/mock/routes';
 import { usePlan } from '@/lib/plan-context';
@@ -27,6 +28,7 @@ function LegacyRouteExplore() {
     if (section === 'comer') return <FoodDirectory />;
     if (section === 'programacion') return <ProgramDirectory />;
     if (section === 'alojamiento') return <StayDirectory />;
+    if (section === 'transporte') return <TransportDirectory />;
     return <ExploreContent routeSlug={routeSlug} />;
 }
 
