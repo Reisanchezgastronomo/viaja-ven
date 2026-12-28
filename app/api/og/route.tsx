@@ -69,14 +69,14 @@ export async function GET(request: Request) {
   const isCosta = url.searchParams.get("destino") === "costa";
   const route = isCosta ? undefined : routes.find((item) => item.slug === url.searchParams.get("ruta"));
   const photo = (route && await loadRoutePhoto(route.imageUrl)) || await loadPhoto(url, isCosta);
-  const subject = isCosta ? "Costa Aragüeña" : route ? route.title : "VIAJA · Turismo gastronómico";
+  const subject = isCosta ? "Montaña, Cacao y Mar" : route ? route.title : "VIAJA · Turismo gastronómico";
   const headlineLines = isCosta
-    ? ["Cacao, cocina y", "cultura del mar."]
+    ? ["Patrimonio, cacao y", "sabores del Caribe."]
     : route?.slug === "cafe-strudel" ? ["Café + Bakery", "con identidad."]
     : route?.slug === "comida-tipica" ? ["La cocina de", "La Colonia."]
     : route?.slug === "en-familia" ? ["Sabores para", "descubrir juntos."]
     : ["Rutas, sabores y", "destinos de valor."];
-  const kicker = isCosta ? "CACAO · LITORAL · IDENTIDAD"
+  const kicker = isCosta ? "MONTAÑA · CACAO · MAR"
     : route ? "LA COLONIA TOVAR · RUTA GASTRONÓMICA"
     : "EXPERIENCIAS · RUTAS · IDENTIDAD · NEGOCIO";
 

@@ -38,7 +38,7 @@ export default function TransportDirectory(){
   </div></div>
   <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid gap-8 lg:grid-cols-2">
    <div><TransportPhoto service={service}/><h2 className="mt-6 text-2xl font-normal text-[#30231E]">Cómo funciona</h2><ul className="mt-4 space-y-3 text-sm leading-relaxed text-text-main">{service.details.map(d=><li key={d}>{d}</li>)}</ul>
-   {service.kind==='maritimo'&&<Link href="/explore?seccion=programacion&nodo=costa&actividad=encuentro-montana-mar" className="mt-6 inline-block text-sm font-semibold text-primary-dark underline underline-offset-4">Conoce la propuesta Encuentro montaña y mar · Programación</Link>}</div>
+   {service.kind==='maritimo'&&<Link href="/explore?seccion=programacion&nodo=costa&actividad=encuentro-montana-mar" className="mt-6 inline-block text-sm font-semibold text-primary-dark underline underline-offset-4">Conoce el corredor Montaña, Cacao y Mar · Programación</Link>}</div>
    <TransportReservation key={service.id} service={service} source={selection.origen} edition={selection.edicion}/>
   </div>
  </div>;

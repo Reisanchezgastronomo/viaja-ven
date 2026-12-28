@@ -3,7 +3,7 @@
 // Estos registros son demostrativos, no establecimientos ni reservas confirmadas.
 export const foodDestinations = [
   { id: 'colonia', name: 'Colonia Tovar' },
-  { id: 'costa', name: 'Costa de Aragua' },
+  { id: 'costa', name: 'Montaña, Cacao y Mar' },
 ] as const;
 export type FoodNode = typeof foodDestinations[number]['id'];
 export const foodOffers = [

@@ -13,7 +13,7 @@ export const transportServices:TransportService[]=[
   {id:'colonia-ciudades',node:'colonia',kind:'territorial',title:'Viajes desde la ciudad',provider:'Operador terrestre de muestra',summary:'Solicita un traslado hacia La Colonia Tovar desde Caracas, Maracay, Valencia u otro punto por acordar.',details:['Viaje de ida o ida y vuelta; punto de encuentro, horarios y capacidad por confirmar.','La conexión con la costa es una alternativa a estudiar según los accesos y el operador.'],photo:'entrada',status:'demo'},
   {id:'colonia-movilidad-interna',node:'colonia',kind:'local',title:'Movilidad en La Colonia Tovar',provider:'Transportista local de muestra',summary:'Conecta alojamientos, restaurantes, establecimientos y puntos de encuentro dentro del destino.',details:['Indica los puntos que quieres conectar.','Vehículo, trayecto, capacidad, horario y tarifa sujetos a coordinación.'],photo:'colonia',status:'demo'},
   {id:'colonia-mulas',node:'colonia',kind:'mulas',title:'Recorridos en mulas 4×4',provider:'Operador 4×4 de muestra',summary:'Descubre cómo los recorridos en vehículos conocidos localmente como mulas pueden conectar miradores, establecimientos y experiencias de montaña.',details:['Los recorridos en mulas 4×4 forman parte de la oferta turística identificada en La Colonia Tovar. Esta ficha es una demostración, no representa un prestador contratado.','Recorrido, accesos, vehículo habilitado, conductor, capacidad, condiciones del terreno y seguridad deberán verificarse antes de ofrecer el servicio.'],photo:'montana',status:'demo'},
-  {id:'costa-ciudades',node:'costa',kind:'territorial',title:'Traslados hacia la costa',provider:'Operador terrestre de muestra',summary:'Solicita conexiones terrestres hacia puntos de acceso del corredor, como Puerto Maya o Choroní.',details:['Opciones desde Caracas, Maracay, Valencia o La Colonia Tovar, sujetas a disponibilidad y verificación de accesos.','No se presupone acceso terrestre directo a Cepe o Chuao; los tramos marítimos se coordinan aparte.'],photo:'chuao',status:'demo'},
+  {id:'costa-ciudades',node:'costa',kind:'territorial',title:'Traslados terrestres del corredor',provider:'Operador terrestre de muestra',summary:'Consulta conexiones terrestres entre La Colonia Tovar, Costa de Maya y accesos del litoral, en ambos sentidos.',details:['Opciones desde Caracas, Maracay, Valencia o La Colonia Tovar, sujetas a disponibilidad y verificación de accesos.','No se presupone acceso terrestre directo a Cepe o Chuao; los tramos marítimos se coordinan aparte.'],photo:'chuao',status:'demo'},
   {id:'costa-movilidad-interna',node:'costa',kind:'local',title:'Movilidad entre experiencias',provider:'Transportista local de muestra',summary:'Solicita conexiones terrestres locales entre alojamientos, visitas y puntos de encuentro donde sean viables.',details:['El prestador debe comprobar acceso y condiciones del recorrido.','Las conexiones por mar se solicitan en el servicio marítimo.'],photo:'cacao',status:'demo'},
   {id:'costa-maritimo',node:'costa',kind:'maritimo',title:'Conexiones marítimas del corredor',provider:'Operador de lancha de muestra',summary:'Solicita conexiones entre Puerto Maya, Cepe, Chuao y Choroní, en cualquiera de los sentidos, según viabilidad.',details:['Selecciona los puntos de salida y llegada. Son referencias del corredor, no rutas regulares ni horarios confirmados.','Operador, embarque, navegación, clima, seguridad, permisos y tarifas deben confirmarse.'],photo:'chuao',status:'demo'},
 ];
@@ -31,12 +31,12 @@ export const seaPoints=['Puerto Maya','Cepe','Chuao','Choroní'];
 const cities=['Caracas','Maracay','Valencia'];
 export function transportOrigins(s:TransportService){
  if(s.kind==='maritimo')return seaPoints;
- if(s.kind==='territorial')return [...cities,...(s.node==='costa'?['Colonia Tovar']:['Puerto Maya','Choroní']),'Otro punto por acordar'];
+ if(s.kind==='territorial')return [...cities,...(s.node==='costa'?['Colonia Tovar','Costa de Maya','Puerto Maya','Choroní']:['Puerto Maya','Choroní']),'Otro punto por acordar'];
  return [];
 }
 export function transportArrivals(s:TransportService){
  if(s.kind==='maritimo')return seaPoints;
- if(s.kind==='territorial')return s.node==='colonia'?['Colonia Tovar']:['Puerto Maya','Choroní','Otro acceso por acordar'];
+ if(s.kind==='territorial')return s.node==='colonia'?['Colonia Tovar']:['Colonia Tovar','Costa de Maya','Puerto Maya','Choroní','Otro acceso por acordar'];
  return [];
 }
 export type TransportRequest={salida:string;llegada:string;fecha:string;hora:string;personas:string;modalidad:'ida'|'ida-vuelta'|'recorrido';regreso:string;notas:string};

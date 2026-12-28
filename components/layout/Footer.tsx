@@ -3,7 +3,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 export default function Footer() {
-    const isCostaConcept = usePathname() === '/destinos/costa-araguena';
+    const isCostaConcept = ['/destinos/costa-araguena','/destinos/montana-cacao-y-mar','/costa'].includes(usePathname());
     return (
         <footer className="relative border-t border-line bg-[#F3F0E9]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
@@ -32,7 +32,7 @@ export default function Footer() {
                             {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>; fotografía culinaria referencial tomada en Alemania);
                             {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Entrada_Colonia_Tovar.jpg" target="_blank" rel="noopener noreferrer">Rjcastillo · entrada de La Colonia</a>
                             {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>);
-                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Bah%C3%ADa_de_Cata,_Costas_de_Aragua.jpg" target="_blank" rel="noopener noreferrer">Carlos E. Pérez S. L. · Costa Aragüeña</a>
+                            {' '}<a className="underline" href="https://commons.wikimedia.org/wiki/File:Cacao_Chuao_1.jpg" target="_blank" rel="noopener noreferrer">Bucare2011 · patio de secado de Chuao</a>
                             {' '}(<a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).
                             Se han adaptado encuadres para la interfaz.
                         </p>
@@ -47,7 +47,7 @@ export default function Footer() {
                             {isCostaConcept ? (
                                 <>
                                     <li><Link href="/" className="text-sm text-text-muted hover:text-primary-dark">VIAJA · Inicio</Link></li>
-                                    <li><Link href="/destinos/costa-araguena#explorar" className="text-sm text-text-muted hover:text-primary-dark">Experiencias de la Costa</Link></li>
+                                    <li><Link href="/destinos/montana-cacao-y-mar#explorar" className="text-sm text-text-muted hover:text-primary-dark">Experiencias del corredor</Link></li>
                                     <li><Link href="/#rutas" className="text-sm text-text-muted hover:text-primary-dark">La Colonia Tovar</Link></li>
                                 </>
                             ) : (

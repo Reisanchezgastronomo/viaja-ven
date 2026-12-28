@@ -63,7 +63,7 @@ export default function HomePage() {
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-9 gap-y-4 px-6 py-6">
             <span className="text-[11px] font-semibold uppercase tracking-[0.20em] text-primary-dark">Descubre Aragua</span>
             <a href="#rutas" className="border-b border-primary-dark pb-1 text-sm font-semibold text-[#30231E]">La Colonia Tovar</a>
-            <a href="#costa" className="pb-1 text-sm font-semibold text-[#30231E] hover:text-primary-dark">Costa Aragüeña ↗</a>
+            <a href="#costa" className="pb-1 text-sm font-semibold text-[#30231E] hover:text-primary-dark">Montaña, Cacao y Mar ↗</a>
             <span className="ml-auto text-xs text-text-muted">Un VIAJA · Diferentes territorios</span>
           </div>
         </nav>
@@ -94,32 +94,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Costa Aragüeña visible en la portada del MISMO demostrador; concepto, no catálogo paralelo */}
+        {/* Corredor visible en la misma portada; sustituye el antiguo nodo conceptual */}
         <section id="costa" className="scroll-mt-20 bg-[#FFFCF8] py-20 sm:py-28">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[52%_48%] lg:gap-16">
             <div className="relative min-h-[385px] overflow-hidden bg-[#C5C5B4] sm:min-h-[530px]">
               <Image
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Bah%C3%ADa_de_Cata%2C_Costas_de_Aragua.jpg/1920px-Bah%C3%ADa_de_Cata%2C_Costas_de_Aragua.jpg"
-                alt="Vista panorámica de Bahía de Cata, en la Costa Aragüeña, Venezuela"
+                src="https://upload.wikimedia.org/wikipedia/commons/0/02/Cacao_Chuao_1.jpg"
+                alt="Patio de secado de cacao de Chuao, Aragua, Venezuela"
                 fill
                 unoptimized
                 sizes="(max-width: 1023px) 100vw, 52vw"
                 className="object-cover"
               />
               <div className="absolute bottom-0 inset-x-0 bg-[#251A13]/55 px-5 py-3 text-xs text-white">
-                Bahía de Cata · Costa Aragüeña
+                Chuao · Patrimonio cacaotero
               </div>
             </div>
             <div className="max-w-[490px] lg:py-10">
-              <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark">Próxima mirada · Costa Aragüeña</p>
+              <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark">Corredor de turismo gastronómico</p>
               <h2 className="font-[family-name:var(--font-editorial)] text-[clamp(2.9rem,4.6vw,5.2rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#30231E]">
-                Del paisaje de montaña al sabor del mar.
+                Montaña, Cacao y Mar
               </h2>
               <p className="mt-7 text-base leading-[1.9] text-[#51443C]">
-                Cacao, cocina costera, oficios y tradiciones. Una segunda identidad territorial que VIAJA comienza a explorar con las mismas herramientas, sin perder lo propio de cada destino.
+                De La Colonia Tovar a Choroní, a través de Costa de Maya, Puerto Maya, Cepe y Chuao. Historias agrícolas, oficios y sabores que conectan la montaña y el Caribe.
               </p>
-              <a href="/destinos/costa-araguena" className="mt-9 inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">
-                Descubrir Costa Aragüeña <span className="ml-4" aria-hidden="true">↗</span>
+              <a href="/destinos/montana-cacao-y-mar" className="mt-9 inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">
+                Descubrir el corredor <span className="ml-4" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>

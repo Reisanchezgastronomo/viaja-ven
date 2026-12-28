@@ -26,7 +26,7 @@ const playfair = Playfair_Display({
 // La URL canónica pública permanece intacta; la vista previa muestra sus propios artes.
 export const metadata: Metadata = {
   title: "VIAJA | Turismo gastronómico · Venezuela Auténtica",
-  description: "Rutas gastronómicas de La Colonia Tovar, Café + Bakery y una mirada a Costa Aragüeña. Experiencias con identidad en VIAJA.",
+  description: "Rutas gastronómicas de La Colonia Tovar, Café + Bakery y el corredor Montaña, Cacao y Mar. Experiencias con identidad en VIAJA.",
   metadataBase: new URL(activeSiteUrl),
   alternates: { canonical: publicSiteUrl },
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },

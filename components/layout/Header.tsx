@@ -26,21 +26,21 @@ export default function Header() {
     const leaveCompletedItinerary = () => {
         if (state.itinerary) dispatch({ type: 'CLEAR_PLAN' });
     };
-    const isCostaConcept = pathname === '/destinos/costa-araguena';
+    const isCostaConcept = ['/destinos/costa-araguena','/destinos/montana-cacao-y-mar','/costa'].includes(pathname);
     const currentNavItems = isCostaConcept
         ? [
             { label: 'VIAJA', href: '/' },
-            { label: 'Rutas de la Costa', href: '/destinos/costa-araguena#explorar' },
+            { label: 'El corredor', href: '/destinos/montana-cacao-y-mar#explorar' },
             { label: 'La Colonia Tovar', href: '/#rutas' },
-            { label: 'Dónde comer', href: '/explore?seccion=comer' },
-            { label: 'Programación', href: '/explore?seccion=programacion' },
-            { label: 'Alojamiento', href: '/explore?seccion=alojamiento' },
-            { label: 'Transporte', href: '/explore?seccion=transporte' },
-            { label: 'Ofertas', href: '/explore?seccion=ofertas' },
+            { label: 'Dónde comer', href: '/explore?seccion=comer&nodo=costa' },
+            { label: 'Programación', href: '/explore?seccion=programacion&nodo=costa' },
+            { label: 'Alojamiento', href: '/explore?seccion=alojamiento&nodo=costa' },
+            { label: 'Transporte', href: '/explore?seccion=transporte&nodo=costa' },
+            { label: 'Ofertas', href: '/explore?seccion=ofertas&nodo=costa' },
           ]
         : navItems;
-    const headerCtaHref = isCostaConcept ? '/destinos/costa-araguena#explorar' : '/plan';
-    const headerCtaLabel = isCostaConcept ? 'Explorar la Costa' : 'Crear mi recorrido';
+    const headerCtaHref = isCostaConcept ? '/destinos/montana-cacao-y-mar#explorar' : '/plan';
+    const headerCtaLabel = isCostaConcept ? 'Explorar el corredor' : 'Crear mi recorrido';
 
     useEffect(() => {
         const handleScroll = () => {
