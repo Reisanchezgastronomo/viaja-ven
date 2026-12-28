@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
+registerHooks({resolve(specifier,context,nextResolve){if(specifier==='./food-directory'&&context.parentURL?.endsWith('/stay-directory.ts'))return nextResolve(specifier+'.ts',context);return nextResolve(specifier,context)}});
+const {stayProviders,selectedStays,stayHref,validateStayRequest,stayRequestText,stayNights,stayBusinessContactHref}=await import('../lib/mock/stay-directory.ts');
+assert.equal(stayProviders.length,5);assert.equal(new Set(stayProviders.map(p=>p.id)).size,5);
+assert.equal(selectedStays({nodo:'colonia'}).length,3);assert.equal(selectedStays({nodo:'costa'}).length,2);
+assert.equal(selectedStays({nodo:'colonia',tipo:'cabana'}).length,1);
+assert.equal(selectedStays({nodo:'costa',tipo:'hotel'}).length,0);
+assert.equal(selectedStays({oferta:'estancia'}).length,5);
+assert.equal(selectedStays({edicion:'colonia-demo',oferta:'escapada-de-identidad'}).length,3);
+assert.equal(selectedStays({edicion:'costa-demo',oferta:'estancia'}).length,0);
+const p=stayProviders[0];const o=p.offers.find(o=>o.id==='escapada-de-identidad');
+const r={entrada:'2027-03-15',salida:'2027-03-17',huespedes:'3',habitaciones:'2',notas:'consulta'};
+assert.equal(validateStayRequest(r),'');assert.equal(stayNights(r),2);assert(validateStayRequest({...r,salida:r.entrada}));assert(validateStayRequest({...r,entrada:'2027-02-30'}));assert(validateStayRequest({...r,habitaciones:'4'}));assert(validateStayRequest({...r,huespedes:'0'}));
+let msg=stayRequestText(p,o,r,'viajacon');assert(msg.includes('Noches: 2'));assert(msg.includes('Habitaciones o unidades: 2'));assert(msg.includes('No confirma reserva ni pago'));assert(msg.includes('Origen de la solicitud: VIAJACon Venezuela'));
+assert.equal(new URL(stayHref({nodo:p.node,prestador:p.id,oferta:o.id,edicion:o.edition}),'https://viaja-venezuela.vercel.app').searchParams.get('prestador'),p.id);
+assert(new URL(stayBusinessContactHref).searchParams.get('text').includes('VIAJA'));
+console.log('OK: 5 alojamientos demo; 3 tipos; ofertas permanentes y de edición; fechas, noches, huéspedes y habitaciones; WhatsApp y atribución.');

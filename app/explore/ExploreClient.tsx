@@ -7,6 +7,7 @@ import ExperienceCard from '@/components/ExperienceCard';
 import FiltersBar from '@/components/FiltersBar';
 import FoodDirectory from './FoodDirectory';
 import ProgramDirectory from './ProgramDirectory';
+import StayDirectory from './StayDirectory';
 import { experiences } from '@/lib/mock/experiences';
 import { routes } from '@/lib/mock/routes';
 import { usePlan } from '@/lib/plan-context';
@@ -25,6 +26,7 @@ function LegacyRouteExplore() {
     const section = useSearchParams().get('seccion');
     if (section === 'comer') return <FoodDirectory />;
     if (section === 'programacion') return <ProgramDirectory />;
+    if (section === 'alojamiento') return <StayDirectory />;
     return <ExploreContent routeSlug={routeSlug} />;
 }
 

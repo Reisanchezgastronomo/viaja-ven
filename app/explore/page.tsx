@@ -13,11 +13,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const route = routes.find((item) => item.slug === slug);
   const isFood = query.seccion === 'comer';
   const isProgram = query.seccion === 'programacion';
-  const pagePath = isProgram ? '/explore?seccion=programacion' : isFood ? '/explore?seccion=comer' : route ? `/explore?route=${encodeURIComponent(route.slug)}` : '/explore';
-  const title = isProgram ? 'VIAJA · Programación | Turismo gastronómico' : isFood ? 'VIAJA · Dónde comer | Turismo gastronómico' : route
+  const isStay = query.seccion === 'alojamiento';
+  const pagePath = isStay ? '/explore?seccion=alojamiento' : isProgram ? '/explore?seccion=programacion' : isFood ? '/explore?seccion=comer' : route ? `/explore?route=${encodeURIComponent(route.slug)}` : '/explore';
+  const title = isStay ? 'VIAJA · Alojamiento | Turismo gastronómico' : isProgram ? 'VIAJA · Programación | Turismo gastronómico' : isFood ? 'VIAJA · Dónde comer | Turismo gastronómico' : route
     ? `VIAJA · ${route.title} | La Colonia Tovar`
     : 'VIAJA · Experiencias gastronómicas | La Colonia Tovar';
-  const description = isProgram ? 'Descubre talleres, recorridos, mesas y encuentros de turismo gastronómico. Consulta actividades en VIAJA.' : isFood ? 'Descubre establecimientos, menús, meriendas y productos de origen. Solicita disponibilidad en VIAJA.' : route
+  const description = isStay ? 'Descubre hoteles, posadas y cabañas. Consulta estancias y escapadas en VIAJA.' : isProgram ? 'Descubre talleres, recorridos, mesas y encuentros de turismo gastronómico. Consulta actividades en VIAJA.' : isFood ? 'Descubre establecimientos, menús, meriendas y productos de origen. Solicita disponibilidad en VIAJA.' : route
     ? route.description
     : 'Café + Bakery, cocina tradicional coloniera y experiencias gastronómicas de La Colonia Tovar. Explora y selecciona tu recorrido.';
   const image = shareImageUrl('colonia', route?.slug);
