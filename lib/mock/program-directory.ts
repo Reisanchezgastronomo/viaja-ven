@@ -1,6 +1,6 @@
 // Programación VIAJACon: catálogo de propuestas de la edición, no agenda confirmada.
 // Los identificadores y recorridos no duplican el catálogo patrimonial existente.
-import {foodDestinations, foodNodeName, foodHref, foodWhatsAppHref, type FoodNode, type FoodRequest} from './food-directory';
+import {foodDestinations, foodNodeName, foodHref, foodWhatsAppHref, promotionRequestLine, type FoodNode, type FoodRequest} from './food-directory';
 
 export const programKinds = [
   {id:'zoowa',label:'Meriendas'},
@@ -32,10 +32,10 @@ export const programActivities: ProgramActivity[] = [
 ];
 
 export {foodDestinations as programDestinations};
-export type ProgramSelection = {nodo?:string; tipo?:string; actividad?:string; origen?:string; edicion?:string};
+export type ProgramSelection = {nodo?:string; tipo?:string; actividad?:string; origen?:string; edicion?:string; promocion?:string};
 export function programHref(s:ProgramSelection = {}) {
   const p = new URLSearchParams({seccion:'programacion'});
-  for(const key of ['nodo','tipo','actividad','origen','edicion'] as const) if(s[key] && s[key] !== 'all') p.set(key,s[key]!);
+  for(const key of ['nodo','tipo','actividad','origen','edicion','promocion'] as const) if(s[key] && s[key] !== 'all') p.set(key,s[key]!);
   return '/explore?' + p.toString();
 }
 export function selectedActivities({nodo,tipo,edicion}:ProgramSelection) {
@@ -49,9 +49,10 @@ export function validateProgramRequest(r:FoodRequest) {
   if(!Number.isInteger(Number(r.personas)) || Number(r.personas)<1 || Number(r.personas)>200) return 'Indica un número de personas entre 1 y 200.';
   return '';
 }
-export function programRequestText(a:ProgramActivity,r:FoodRequest,source?:string) {
+export function programRequestText(a:ProgramActivity,r:FoodRequest,source?:string,promotion?:string) {
   return ['¡Hola! Me gustaría consultar una actividad a través de VIAJA.','',
     'Actividad: '+a.title,'Destino: '+foodNodeName(a.node),'Edición de muestra: '+a.edition,
+    ...promotionRequestLine(promotion,a.node,'programacion',a.id,a.edition),
     ...(source==='viajacon'?['Origen de la solicitud: VIAJACon Venezuela']:[]),
     'Fecha preferida: '+(r.fecha||'Por definir'),...(r.hora?['Hora preferida: '+r.hora]:[]),'Personas: '+r.personas,
     ...(r.notas.trim()?['Comentarios: '+r.notas.trim()]:[]),'',

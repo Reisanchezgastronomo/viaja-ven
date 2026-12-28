@@ -45,10 +45,29 @@ export const foodProviders: FoodProvider[] = [
   ] },
 ];
 
-export type FoodSelection = { nodo?: string; oferta?: string; prestador?: string; origen?: string; edicion?: string };
+// Las promociones de temporada remiten a servicios ya existentes.
+// Referencia validada por nodo, edición y servicio para no atribuir beneficios ajenos.
+export const promotionCatalog = [
+  {id:'colonia-saborea-mas',node:'colonia',kind:'gastronomia',title:'Saborea más',section:'comer',targets:['menu-viajacon','zoowa-kaffee']},
+  {id:'colonia-quedate-y-explora',node:'colonia',kind:'estancias',title:'Quédate y explora',section:'alojamiento',targets:['escapada-de-identidad']},
+  {id:'colonia-descubre-el-destino',node:'colonia',kind:'atracciones',title:'Descubre el destino',section:'programacion',targets:['del-mercado-a-la-mesa','el-oficio-del-horno']},
+  {id:'costa-saborea-mas',node:'costa',kind:'gastronomia',title:'Saborea más',section:'comer',targets:['menus-litoral','cacao-origen']},
+  {id:'costa-quedate-y-explora',node:'costa',kind:'estancias',title:'Quédate y explora',section:'alojamiento',targets:['escapada-de-identidad']},
+  {id:'costa-descubre-el-destino',node:'costa',kind:'atracciones',title:'Descubre el destino',section:'programacion',targets:['cacao-origen-oficio','encuentro-montana-mar']},
+] as const;
+export function promotionReference(id:string|undefined,node:FoodNode,section:string,target:string,edition?:string){
+  const promotion=promotionCatalog.find(p=>p.id===id&&p.node===node&&p.section===section&&(p.targets as readonly string[]).includes(target)&&edition===node+'-demo');
+  return promotion ? promotion.title+' ('+promotion.id+') · beneficio por acordar' : undefined;
+}
+export function promotionRequestLine(id:string|undefined,node:FoodNode,section:string,target:string,edition?:string){
+  const reference=promotionReference(id,node,section,target,edition);
+  return reference ? ['Promoción consultada: '+reference] : [];
+}
+
+export type FoodSelection = { nodo?: string; oferta?: string; prestador?: string; origen?: string; edicion?: string; promocion?: string };
 export function foodHref(s: FoodSelection = {}) {
   const p = new URLSearchParams({ seccion: 'comer' });
-  for (const id of ['nodo', 'oferta', 'prestador', 'origen', 'edicion'] as const) {
+  for (const id of ['nodo', 'oferta', 'prestador', 'origen', 'edicion', 'promocion'] as const) {
     if (s[id] && s[id] !== 'all') p.set(id, s[id]!);
   }
   return '/explore?' + p.toString();
@@ -72,12 +91,13 @@ export function validateFoodRequest(r: FoodRequest) {
   if (!Number.isInteger(Number(r.personas)) || Number(r.personas) < 1 || Number(r.personas) > 200) return 'Indica un número de personas entre 1 y 200.';
   return '';
 }
-export function foodRequestText(provider: FoodProvider, offer: ProviderOffer, request: FoodRequest, source?: string) {
+export function foodRequestText(provider: FoodProvider, offer: ProviderOffer, request: FoodRequest, source?: string, promotion?: string) {
   return [
     '¡Hola! Me gustaría confirmar disponibilidad a través de VIAJA.', '',
     'Destino: ' + foodNodeName(provider.node),
     'Establecimiento: ' + provider.name,
     'Oferta: ' + foodOfferDefinition(offer.id).title,
+    ...promotionRequestLine(promotion,provider.node,'comer',offer.id,offer.edition),
     ...(offer.edition ? ['Edición de muestra: ' + offer.edition] : []),
     ...(source === 'viajacon' ? ['Origen de la solicitud: VIAJACon Venezuela'] : []),
     '📅 Fecha: ' + request.fecha,

@@ -8,7 +8,7 @@ import CatalogRequest from '@/components/CatalogRequest';
 import { experiences } from '@/lib/mock/experiences';
 import {
   foodDestinations, foodProviders, foodOffers, foodHref, foodNodeName, foodOffer,
-  foodOfferDefinition, selectedProviders, validateFoodRequest, foodRequestText, foodBusinessContactHref,
+  foodOfferDefinition, promotionReference, selectedProviders, validateFoodRequest, foodRequestText, foodBusinessContactHref,
   type FoodProvider, type ProviderOffer, type FoodSelection,
 } from '@/lib/mock/food-directory';
 
@@ -16,7 +16,7 @@ import {
 export default function FoodDirectory() {
   const params = useSearchParams();
   const router = useRouter();
-  const selection: FoodSelection = Object.fromEntries(['nodo', 'oferta', 'prestador', 'origen', 'edicion'].map(k => [k, params.get(k) || undefined]));
+  const selection: FoodSelection = Object.fromEntries(['nodo', 'oferta', 'prestador', 'origen', 'edicion', 'promocion'].map(k => [k, params.get(k) || undefined]));
   const node = foodDestinations.find(n => n.id === selection.nodo)?.id || 'all';
   const activeOffer = foodOffers.find(o => o.id === selection.oferta)?.id || 'all';
   const provider = foodProviders.find(p => p.id === selection.prestador && (node === 'all' || p.node === node));
@@ -51,7 +51,7 @@ export default function FoodDirectory() {
             </Link>
           })}</div>
         </div>
-        {validOffer ? <FoodReservation key={provider.id + ':' + validOffer.id} provider={provider} offer={validOffer} source={selection.origen}/> :
+        {validOffer ? <FoodReservation key={provider.id + ':' + validOffer.id + ':' + (selection.promocion||'')} provider={provider} offer={validOffer} source={selection.origen} promotion={selection.promocion}/> :
           <section className="border-y border-line bg-[#FFFCF8] px-4 py-8 sm:px-6"><h2 className="text-2xl text-[#30231E]">Elige una oferta</h2><p className="mt-3 text-text-muted">Selecciona el menú, merienda o consumo que deseas solicitar. VIAJA coordina la disponibilidad con el establecimiento.</p></section>}
       </div>
     </div>;
@@ -113,6 +113,7 @@ function ProviderCard({provider, selection, activeOffer}: {provider: FoodProvide
   </article>;
 }
 
-function FoodReservation({provider, offer, source}: {provider: FoodProvider; offer: ProviderOffer; source?: string}) {
-  return <CatalogRequest title={foodOfferDefinition(offer.id).title} description={foodOfferDefinition(offer.id).pricing + '. El prestador deberá confirmar.'} validate={validateFoodRequest} buildMessage={request=>foodRequestText(provider,offer,request,source)}/>;
+function FoodReservation({provider, offer, source, promotion}: {provider: FoodProvider; offer: ProviderOffer; source?: string; promotion?:string}) {
+  const reference=promotionReference(promotion,provider.node,'comer',offer.id,offer.edition);
+  return <CatalogRequest title={foodOfferDefinition(offer.id).title} description={(reference ? 'Promoción consultada: '+reference+'. ' : '')+foodOfferDefinition(offer.id).pricing + '. El prestador deberá confirmar.'} validate={validateFoodRequest} buildMessage={request=>foodRequestText(provider,offer,request,source,promotion)}/>;
 }

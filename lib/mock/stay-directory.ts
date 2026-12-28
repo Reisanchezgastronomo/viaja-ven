@@ -1,5 +1,5 @@
 // Alojamiento: prestadores de muestra, ofertas permanentes y propuestas de edición.
-import {foodDestinations, foodNodeName, foodWhatsAppHref, type FoodNode} from './food-directory';
+import {foodDestinations, foodNodeName, foodWhatsAppHref, promotionRequestLine, type FoodNode} from './food-directory';
 
 export const stayDestinations=foodDestinations;
 export const stayKinds=[{id:'hotel',label:'Hoteles'},{id:'posada',label:'Posadas'},{id:'cabana',label:'Cabañas'}] as const;
@@ -20,10 +20,10 @@ export const stayProviders:StayProvider[]=[
   {id:'costa-posada-demo',name:'Posada de muestra',node:'costa',kind:'posada',description:'Una estancia de litoral para descubrir los pueblos, el cacao y la cocina del corredor Puerto Maya, Cepe, Chuao y Choroní.',offers:offers('costa'),status:'demo'},
   {id:'costa-cabana-demo',name:'Cabaña de muestra',node:'costa',kind:'cabana',description:'Una escapada costera para combinar descanso, gastronomía y recorridos del territorio.',offers:offers('costa'),status:'demo'},
 ];
-export type StaySelection={nodo?:string;tipo?:string;oferta?:string;prestador?:string;origen?:string;edicion?:string};
+export type StaySelection={nodo?:string;tipo?:string;oferta?:string;prestador?:string;origen?:string;edicion?:string;promocion?:string};
 export function stayHref(s:StaySelection={}){
   const p=new URLSearchParams({seccion:'alojamiento'});
-  for(const k of ['nodo','tipo','oferta','prestador','origen','edicion'] as const) if(s[k]&&s[k]!=='all')p.set(k,s[k]!);
+  for(const k of ['nodo','tipo','oferta','prestador','origen','edicion','promocion'] as const) if(s[k]&&s[k]!=='all')p.set(k,s[k]!);
   return '/explore?'+p.toString();
 }
 export function selectedStays(s:StaySelection={}){
@@ -41,9 +41,10 @@ export function validateStayRequest(r:StayRequest){
   return '';
 }
 export function stayNights(r:StayRequest){return Math.round((Date.parse(r.salida+'T00:00:00Z')-Date.parse(r.entrada+'T00:00:00Z'))/86400000)}
-export function stayRequestText(p:StayProvider,o:StayOffer,r:StayRequest,source?:string){
+export function stayRequestText(p:StayProvider,o:StayOffer,r:StayRequest,source?:string,promotion?:string){
   return ['¡Hola! Me gustaría consultar disponibilidad de alojamiento a través de VIAJA.','',
     'Destino: '+foodNodeName(p.node),'Alojamiento: '+p.name,'Propuesta: '+stayOfferDefinition(o.id).title,
+    ...promotionRequestLine(promotion,p.node,'alojamiento',o.id,o.edition),
     ...(o.edition?['Edición de muestra: '+o.edition]:[]),...(source==='viajacon'?['Origen de la solicitud: VIAJACon Venezuela']:[]),
     'Entrada: '+r.entrada,'Salida: '+r.salida,'Noches: '+stayNights(r),'Huéspedes: '+r.huespedes,'Habitaciones o unidades: '+r.habitaciones,
     ...(r.notas.trim()?['Comentarios: '+r.notas.trim()]:[]),'','Solicitud de prueba: el prestador, la tarifa, las inclusiones y la disponibilidad no están confirmados. No confirma reserva ni pago.'].join('\n');

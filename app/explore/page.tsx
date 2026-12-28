@@ -15,11 +15,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const isProgram = query.seccion === 'programacion';
   const isStay = query.seccion === 'alojamiento';
   const isTransport = query.seccion === 'transporte';
-  const pagePath = isTransport ? '/explore?seccion=transporte' : isStay ? '/explore?seccion=alojamiento' : isProgram ? '/explore?seccion=programacion' : isFood ? '/explore?seccion=comer' : route ? `/explore?route=${encodeURIComponent(route.slug)}` : '/explore';
-  const title = isTransport ? 'VIAJA · Transporte | Turismo gastronómico' : isStay ? 'VIAJA · Alojamiento | Turismo gastronómico' : isProgram ? 'VIAJA · Programación | Turismo gastronómico' : isFood ? 'VIAJA · Dónde comer | Turismo gastronómico' : route
+  const isPromotion = query.seccion === 'ofertas';
+  const pagePath = isPromotion ? '/explore?seccion=ofertas' : isTransport ? '/explore?seccion=transporte' : isStay ? '/explore?seccion=alojamiento' : isProgram ? '/explore?seccion=programacion' : isFood ? '/explore?seccion=comer' : route ? `/explore?route=${encodeURIComponent(route.slug)}` : '/explore';
+  const title = isPromotion ? 'VIAJA · Ofertas y atracciones | Turismo gastronómico' : isTransport ? 'VIAJA · Transporte | Turismo gastronómico' : isStay ? 'VIAJA · Alojamiento | Turismo gastronómico' : isProgram ? 'VIAJA · Programación | Turismo gastronómico' : isFood ? 'VIAJA · Dónde comer | Turismo gastronómico' : route
     ? `VIAJA · ${route.title} | La Colonia Tovar`
     : 'VIAJA · Experiencias gastronómicas | La Colonia Tovar';
-  const description = isTransport ? 'Consulta traslados hacia destinos, movilidad interna y conexiones marítimas en VIAJA.' : isStay ? 'Descubre hoteles, posadas y cabañas. Consulta estancias y escapadas en VIAJA.' : isProgram ? 'Descubre talleres, recorridos, mesas y encuentros de turismo gastronómico. Consulta actividades en VIAJA.' : isFood ? 'Descubre establecimientos, menús, meriendas y productos de origen. Solicita disponibilidad en VIAJA.' : route
+  const description = isPromotion ? 'Descubre propuestas gastronómicas, estancias y actividades para disfrutar más de los destinos.' : isTransport ? 'Consulta traslados hacia destinos, movilidad interna y conexiones marítimas en VIAJA.' : isStay ? 'Descubre hoteles, posadas y cabañas. Consulta estancias y escapadas en VIAJA.' : isProgram ? 'Descubre talleres, recorridos, mesas y encuentros de turismo gastronómico. Consulta actividades en VIAJA.' : isFood ? 'Descubre establecimientos, menús, meriendas y productos de origen. Solicita disponibilidad en VIAJA.' : route
     ? route.description
     : 'Café + Bakery, cocina tradicional coloniera y experiencias gastronómicas de La Colonia Tovar. Explora y selecciona tu recorrido.';
   const image = shareImageUrl('colonia', route?.slug);

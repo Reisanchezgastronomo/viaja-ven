@@ -6,7 +6,7 @@ import {useRouter,useSearchParams} from 'next/navigation';
 import {useState,type FormEvent} from 'react';
 import Button from '@/components/ui/Button';
 import CatalogFilter from '@/components/CatalogFilter';
-import {foodNodeName,foodWhatsAppHref} from '@/lib/mock/food-directory';
+import {foodNodeName,foodWhatsAppHref,promotionReference} from '@/lib/mock/food-directory';
 import {stayDestinations,stayKinds,stayOffers,stayHref,selectedStays,stayKindName,stayOfferDefinition,validateStayRequest,stayRequestText,stayNights,stayBusinessContactHref,type StaySelection,type StayProvider,type StayOffer,type StayRequest} from '@/lib/mock/stay-directory';
 
 const photos={
@@ -23,7 +23,7 @@ function DestinationPhoto({provider}:{provider:StayProvider}){
 
 export default function StayDirectory(){
   const params=useSearchParams(),router=useRouter();
-  const selection:StaySelection=Object.fromEntries(['nodo','tipo','oferta','prestador','origen','edicion'].map(k=>[k,params.get(k)||undefined]));
+  const selection:StaySelection=Object.fromEntries(['nodo','tipo','oferta','prestador','origen','edicion','promocion'].map(k=>[k,params.get(k)||undefined]));
   const node=stayDestinations.find(n=>n.id===selection.nodo)?.id||'all';
   const kind=stayKinds.find(k=>k.id===selection.tipo)?.id||'all';
   const offerId=stayOffers.find(o=>o.id===selection.oferta)?.id||'all';
@@ -46,7 +46,7 @@ export default function StayDirectory(){
         <div><DestinationPhoto provider={provider}/><h2 className="mt-6 text-2xl font-normal text-[#30231E]">Elige tu estancia</h2><div className="mt-4 space-y-3">
           {options.map(o=>{const d=stayOfferDefinition(o.id);return <Link key={o.id} href={stayHref({...selection,nodo:provider.node,prestador:provider.id,oferta:o.id})} aria-current={option?.id===o.id?'page':undefined} className={`block border p-4 bg-[#FFFCF8] text-[#30231E] ${option?.id===o.id?'border-primary-dark':'border-line hover:border-primary-dark'}`}><h3 className="font-semibold text-[#720F22]">{d.title}</h3><p className="mt-2 text-sm text-text-main">{d.description}</p><p className="mt-2 text-xs text-text-muted">Tarifa y disponibilidad por confirmar</p></Link>})}
         </div>{selection.edicion&&<Link href={stayHref({nodo:provider.node,prestador:provider.id})} className="mt-4 inline-block text-sm text-primary-dark underline">Ver todas las opciones de este alojamiento</Link>}</div>
-        {option?<StayReservation key={provider.id+':'+option.id} provider={provider} offer={option} source={selection.origen}/>:<section className="border-y border-line bg-[#FFFCF8] px-4 py-8 sm:px-6"><h2 className="text-2xl text-[#30231E]">Selecciona una propuesta</h2><p className="mt-3 text-text-muted">Elige solo alojamiento o una estancia vinculada a VIAJACon. Después indica las fechas y quiénes viajan.</p></section>}
+        {option?<StayReservation key={provider.id+':'+option.id+':'+(selection.promocion||'')} provider={provider} offer={option} source={selection.origen} promotion={selection.promocion}/>:<section className="border-y border-line bg-[#FFFCF8] px-4 py-8 sm:px-6"><h2 className="text-2xl text-[#30231E]">Selecciona una propuesta</h2><p className="mt-3 text-text-muted">Elige solo alojamiento o una estancia vinculada a VIAJACon. Después indica las fechas y quiénes viajan.</p></section>}
       </div>
     </div>;
   }
@@ -89,17 +89,18 @@ function StayCard({provider:p,selection}:{provider:StayProvider;selection:StaySe
   </article>;
 }
 
-function StayReservation({provider,offer,source}:{provider:StayProvider;offer:StayOffer;source?:string}){
+function StayReservation({provider,offer,source,promotion}:{provider:StayProvider;offer:StayOffer;source?:string;promotion?:string}){
+  const reference=promotionReference(promotion,provider.node,'alojamiento',offer.id,offer.edition);
   const [r,setR]=useState<StayRequest>({entrada:'',salida:'',huespedes:'2',habitaciones:'1',notas:''});
   const [message,setMessage]=useState(''),[error,setError]=useState(''),[copied,setCopied]=useState('');
   const update=(key:keyof StayRequest,val:string)=>{setR(v=>({...v,[key]:val}));setMessage('');setError('');setCopied('')};
   const input="block w-full min-w-0 border border-[#DCD2C8] bg-white p-3 text-[#30231E] focus-visible:outline-primary-dark";
   const nightCount=r.entrada&&r.salida&&r.salida>r.entrada?stayNights(r):0;
-  function prepare(e:FormEvent<HTMLFormElement>){e.preventDefault();const issue=validateStayRequest(r);setError(issue);setCopied('');setMessage(issue?'':stayRequestText(provider,offer,r,source))}
+  function prepare(e:FormEvent<HTMLFormElement>){e.preventDefault();const issue=validateStayRequest(r);setError(issue);setCopied('');setMessage(issue?'':stayRequestText(provider,offer,r,source,promotion))}
   return <section className="order-first lg:order-none border border-line bg-[#FFFCF8] p-6 sm:p-8 text-[#30231E]">
     <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Solicitud en VIAJA</p>
     <h2 className="text-2xl font-normal text-[#30231E]">{stayOfferDefinition(offer.id).title}</h2>
-    <p className="mt-3 text-sm text-text-muted">El prestador deberá confirmar alojamiento, tarifa e inclusiones.</p>
+    <p className="mt-3 text-sm text-text-muted">{reference&&<>Promoción consultada: {reference}. </>}El prestador deberá confirmar alojamiento, tarifa e inclusiones.</p>
     <form className="mt-6 space-y-4" onSubmit={prepare}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <label className="block min-w-0 text-sm font-medium">Entrada<input className={input} type="date" value={r.entrada} onChange={e=>update('entrada',e.target.value)} required/></label>

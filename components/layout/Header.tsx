@@ -13,6 +13,7 @@ const navItems = [
     { label: 'Programación', href: '/explore?seccion=programacion' },
     { label: 'Alojamiento', href: '/explore?seccion=alojamiento' },
     { label: 'Transporte', href: '/explore?seccion=transporte' },
+    { label: 'Ofertas', href: '/explore?seccion=ofertas' },
 ];
 
 export default function Header() {
@@ -35,6 +36,7 @@ export default function Header() {
             { label: 'Programación', href: '/explore?seccion=programacion' },
             { label: 'Alojamiento', href: '/explore?seccion=alojamiento' },
             { label: 'Transporte', href: '/explore?seccion=transporte' },
+            { label: 'Ofertas', href: '/explore?seccion=ofertas' },
           ]
         : navItems;
     const headerCtaHref = isCostaConcept ? '/destinos/costa-araguena#explorar' : '/plan';
@@ -67,7 +69,7 @@ export default function Header() {
                 </Link>
 
                 {/* Desktop nav */}
-                <nav className="hidden xl:flex items-center gap-8" aria-label="Navegación principal">
+                <nav className="hidden xl:flex items-center gap-4 2xl:gap-8" aria-label="Navegación principal">
                     {currentNavItems.map((item) => {
                         const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href.split('#')[0]));
                         return (

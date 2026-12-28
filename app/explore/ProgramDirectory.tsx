@@ -7,12 +7,12 @@ import CatalogFilter from '@/components/CatalogFilter';
 import CatalogRequest from '@/components/CatalogRequest';
 import {experiences} from '@/lib/mock/experiences';
 import {routes} from '@/lib/mock/routes';
-import {foodNodeName} from '@/lib/mock/food-directory';
+import {foodNodeName,promotionReference} from '@/lib/mock/food-directory';
 import {programDestinations,programKinds,programHref,selectedActivities,programFoodHref,programRequestText,validateProgramRequest,programBusinessContactHref,type ProgramActivity,type ProgramSelection} from '@/lib/mock/program-directory';
 
 export default function ProgramDirectory(){
   const params=useSearchParams(),router=useRouter();
-  const selection:ProgramSelection=Object.fromEntries(['nodo','tipo','actividad','origen','edicion'].map(k=>[k,params.get(k)||undefined]));
+  const selection:ProgramSelection=Object.fromEntries(['nodo','tipo','actividad','origen','edicion','promocion'].map(k=>[k,params.get(k)||undefined]));
   const node=programDestinations.find(n=>n.id===selection.nodo)?.id||'all';
   const kind=programKinds.find(k=>k.id===selection.tipo)?.id||'all';
   const selected=selectedActivities({nodo:node,tipo:kind,edicion:selection.edicion});
@@ -21,6 +21,7 @@ export default function ProgramDirectory(){
   if(activity){
     const food=programFoodHref(activity,selection.origen);
     const route=routes.find(r=>r.slug===activity.route);
+    const reference=promotionReference(selection.promocion,activity.node,'programacion',activity.id,activity.edition);
     return <div className="page-enter pt-16">
       <div className="bg-[#F3F0E9] border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-8">
@@ -39,7 +40,7 @@ export default function ProgramDirectory(){
           {route && <div className="mt-6 border-t border-line pt-5"><p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Explora también</p><Link href={'/rutas/'+route.slug} className="mt-2 block text-sm font-semibold text-primary-dark underline underline-offset-4">{route.title} · Ver recorrido</Link></div>}
         </div>
         {food ? <section className="order-first lg:order-none border border-line bg-[#FFFCF8] p-6 sm:p-8"><p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Solicitud en VIAJA</p><h2 className="text-2xl text-[#30231E]">Elige dónde disfrutar tu merienda</h2><p className="mt-3 text-sm text-text-muted">Consulta los establecimientos y la propuesta Zoowa Kaffee. Precio común y participantes por confirmar.</p><Link href={food} className="mt-6 flex min-h-12 items-center justify-center bg-primary-dark px-5 py-3 font-medium text-white hover:bg-primary">Ver establecimientos</Link></section> :
-        <CatalogRequest key={activity.id} title={activity.title} description="Consulta la actividad; fecha, cupo, prestador y precio por confirmar." dateOptional validate={validateProgramRequest} buildMessage={r=>programRequestText(activity,r,selection.origen)} note="Programación de muestra: esta solicitud no confirma disponibilidad, una entrada ni una reserva."/>}
+        <CatalogRequest key={activity.id+':'+(selection.promocion||'')} title={activity.title} description={(reference?'Promoción consultada: '+reference+'. ':'')+'Consulta la actividad; fecha, cupo, prestador y precio por confirmar.'} dateOptional validate={validateProgramRequest} buildMessage={r=>programRequestText(activity,r,selection.origen,selection.promocion)} note="Programación de muestra: esta solicitud no confirma disponibilidad, una entrada ni una reserva."/>}
       </div>
     </div>;
   }
