@@ -5,6 +5,7 @@ interface FiltersBarProps {
     onCategoryChange: (category: string) => void;
     options?: { value: string; label: string }[];
     label?: string;
+    wrap?: boolean;
 }
 
 const categories = [
@@ -22,9 +23,10 @@ export default function FiltersBar({
     onCategoryChange,
     options = categories,
     label = "Filtrar por categoría",
+    wrap = false,
 }: FiltersBarProps) {
     return (
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide" role="tablist" aria-label={label}>
+        <div className={wrap ? "flex flex-wrap gap-2 pb-2" : "flex gap-2 overflow-x-auto pb-2 scrollbar-hide"} role="tablist" aria-label={label}>
             {options.map((cat) => {
                 const isActive = activeCategory === cat.value;
                 return (

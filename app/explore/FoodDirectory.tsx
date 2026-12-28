@@ -9,7 +9,7 @@ import Button from '@/components/ui/Button';
 import { experiences } from '@/lib/mock/experiences';
 import {
   foodDestinations, foodProviders, foodOffers, foodHref, foodNodeName, foodOffer,
-  foodOfferDefinition, selectedProviders, validateFoodRequest, foodRequestText,
+  foodOfferDefinition, selectedProviders, validateFoodRequest, foodRequestText, foodWhatsAppHref, foodBusinessContactHref,
   type FoodProvider, type ProviderOffer, type FoodRequest, type FoodSelection,
 } from '@/lib/mock/food-directory';
 
@@ -63,15 +63,15 @@ export default function FoodDirectory() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
         <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">VIAJA · Establecimientos y gastronomía</p>
         <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Dónde comer</h1>
-        <p className="text-base text-text-main max-w-2xl leading-relaxed">Descubre restaurantes, cafeterías, panaderías y productos de origen. Elige un establecimiento y solicita disponibilidad directamente en VIAJA.</p>
+        <p className="text-base text-text-main max-w-2xl leading-relaxed">Descubre restaurantes, cafeterías, panaderías y productos de origen. Elige dónde comer y solicita disponibilidad en VIAJA.</p>
         {editionSource && <p className="mt-4 text-sm font-semibold text-primary-dark">Desde VIAJACon Venezuela · temporada de turismo gastronómico en preparación</p>}
         <p className="mt-4 text-sm text-text-muted">Catálogo de muestra: los establecimientos, los precios y las reservas no están confirmados.</p>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-7">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Destino</p>
-        <FiltersBar activeCategory={node} onCategoryChange={changeNode} options={[{value:'all',label:'Todos los destinos'},...foodDestinations.map(n=>({value:n.id,label:n.name}))]} label="Filtrar por destino"/>
-        <p className="mt-6 mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Oferta gastronómica</p>
-        <FiltersBar activeCategory={activeOffer} onCategoryChange={changeOffer} options={[{value:'all',label:'Todos'},...types.map(o=>({value:o.id,label:o.title}))]} label="Filtrar por oferta"/>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1 xl:gap-6">
+          <FoodFilter title="Destino" label="Filtrar por destino" value={node} onChange={changeNode} options={[{value:'all',label:'Todos los destinos'},...foodDestinations.map(n=>({value:n.id,label:n.name}))]}/>
+          <FoodFilter title="¿Qué te apetece?" label="Filtrar por oferta" value={activeOffer} onChange={changeOffer} options={[{value:'all',label:'Todos'},...types.map(o=>({value:o.id,label:o.title}))]}/>
+        </div>
         {selection.edicion && <Link href={foodHref({nodo:node})} className="mt-3 inline-block text-sm text-primary-dark underline">Ver todos los establecimientos del destino en VIAJA</Link>}
       </div>
     </div>
@@ -79,6 +79,26 @@ export default function FoodDirectory() {
       {selected.length ? <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
         {selected.map(p => <ProviderCard key={p.id} provider={p} selection={selection} activeOffer={activeOffer}/>)}
       </div> : <div className="text-center py-16"><h2 className="text-xl text-[#30231E]">No hay establecimientos para esta selección.</h2><p className="mt-2 text-text-muted">Elige otro destino u oferta.</p><Link href={foodHref()} className="mt-4 inline-block text-sm font-semibold text-primary-dark underline">Ver todos</Link></div>}
+      <aside className="mt-12 border-t border-line pt-7 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div>
+          <h2 className="text-lg font-medium text-[#30231E]">¿Tienes un establecimiento?</h2>
+          <p className="mt-2 text-sm text-text-muted">Participa en VIAJACon o comercializa tu oferta todo el año en VIAJA.</p>
+        </div>
+        <a href={foodBusinessContactHref} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4 sm:mt-0">Comercializa tus propuestas con VIAJA</a>
+      </aside>
+    </div>
+  </div>;
+}
+
+function FoodFilter({title, label, value, onChange, options}: {title:string; label:string; value:string; onChange:(value:string)=>void; options:{value:string;label:string}[]}) {
+  return <div className="min-w-0">
+    <label className="block xl:hidden">
+      <span className="block mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">{title}</span>
+      <select aria-label={label} value={value} onChange={e=>onChange(e.target.value)} className="block w-full min-h-11 rounded-none border border-line bg-[#FFFCF8] px-3 py-2.5 text-sm text-[#30231E] focus-visible:outline-primary-dark">{options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>
+    </label>
+    <div className="hidden xl:block">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">{title}</p>
+      <FiltersBar activeCategory={value} onCategoryChange={onChange} options={options} label={label} wrap/>
     </div>
   </div>;
 }
@@ -103,7 +123,7 @@ function ProviderCard({provider, selection, activeOffer}: {provider: FoodProvide
     <h2 className="mt-2 font-[family-name:var(--font-editorial)] text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.14] text-[#30231E]"><Link href={href}>{provider.name}</Link></h2>
     <p className="mt-3 text-sm leading-[1.7] text-[#6D6058]">{provider.description}</p>
     <ul className="mt-4 space-y-1 text-xs text-text-main">{matching.map(o => <li key={o.id}>{foodOfferDefinition(o.id).title}</li>)}</ul>
-    <Link href={href} className="mt-auto self-start pt-5 text-sm font-semibold text-[#720F22] underline underline-offset-4">Ver oferta y solicitar ↗</Link>
+    <Link href={href} className="mt-auto self-start pt-5 text-sm font-semibold text-[#720F22] underline underline-offset-4">Ver opciones</Link>
   </article>;
 }
 
@@ -119,7 +139,7 @@ function FoodReservation({provider, offer, source}: {provider: FoodProvider; off
     setError(issue);setCopied('');setMessage(issue ? '' : foodRequestText(provider,offer,request,source));
   }
   const input="block w-full border border-[#DCD2C8] bg-white p-3 text-[#30231E] focus-visible:outline-primary-dark";
-  return <section className="border border-line bg-[#FFFCF8] p-6 sm:p-8 text-[#30231E]">
+  return <section className="order-first lg:order-none border border-line bg-[#FFFCF8] p-6 sm:p-8 text-[#30231E]">
     <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Solicitud en VIAJA</p>
     <h2 className="text-2xl font-normal text-[#30231E]">{foodOfferDefinition(offer.id).title}</h2>
     <p className="mt-3 text-sm text-text-muted">{foodOfferDefinition(offer.id).pricing}. El prestador deberá confirmar.</p>
@@ -129,12 +149,13 @@ function FoodReservation({provider, offer, source}: {provider: FoodProvider; off
       <label className="block text-sm font-medium">Personas<input className={input} type="number" min="1" max="200" value={request.personas} onChange={e=>update('personas',e.target.value)} required/></label>
       <label className="block text-sm font-medium">Comentarios (opcional)<textarea className={input} maxLength={300} value={request.notas} onChange={e=>update('notas',e.target.value)}/></label>
       {error && <p role="alert" className="text-sm text-primary-dark">{error}</p>}
-      <Button type="submit" fullWidth>Preparar solicitud de WhatsApp</Button>
+      <Button type="submit" fullWidth>Preparar solicitud</Button>
     </form>
     {message && <div className="mt-6">
-      <p className="text-sm text-text-muted mb-3">Mensaje de muestra · no se envía automáticamente.</p>
-      <textarea aria-label="Mensaje de WhatsApp" readOnly value={message} rows={12} className="w-full bg-surface p-4 text-sm text-text-main whitespace-pre-wrap mb-4 border border-line"/>
-      <Button fullWidth onClick={async()=>{try{await navigator.clipboard.writeText(message);setCopied('Mensaje copiado. No enviado.');}catch{setCopied('Selecciona y copia el texto manualmente.');}}}>Copiar mensaje</Button>
+      <p className="text-sm text-text-muted mb-3">Solicitud de prueba. Puedes revisarla y abrir WhatsApp; no se envía automáticamente.</p>
+      <textarea aria-label="Mensaje de WhatsApp" readOnly value={message} rows={10} className="w-full bg-surface p-4 text-sm text-text-main whitespace-pre-wrap mb-4 border border-line"/>
+      <a href={foodWhatsAppHref(message)} target="_blank" rel="noopener noreferrer" className="flex min-h-12 w-full items-center justify-center bg-primary-dark px-5 py-3 font-medium text-white hover:bg-primary">Abrir WhatsApp</a>
+      <Button variant="ghost" size="sm" fullWidth onClick={async()=>{try{await navigator.clipboard.writeText(message);setCopied('Mensaje copiado. No enviado.');}catch{setCopied('Selecciona y copia el texto manualmente.');}}}>Copiar mensaje</Button>
       <p className="mt-2 text-xs text-text-muted" role="status">{copied}</p>
     </div>}
     <p className="mt-4 text-xs text-text-muted">Demostración: no verifica disponibilidad, no confirma una reserva y no procesa ningún pago.</p>

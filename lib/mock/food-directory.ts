@@ -8,11 +8,11 @@ export const foodDestinations = [
 export type FoodNode = typeof foodDestinations[number]['id'];
 export const foodOffers = [
   { id: 'menu-viajacon', title: 'Menús VIAJACon', pricing: 'Precio fijo por menú, por acordar', node: 'colonia' },
-  { id: 'zoowa-kaffee', title: 'Zoowa Kaffee', pricing: 'Merienda a precio fijo común, por acordar', node: 'colonia' },
+  { id: 'zoowa-kaffee', title: 'Zoowa Kaffee · Merienda tradicional', pricing: 'Merienda a precio fijo común, por acordar', node: 'colonia' },
   { id: 'cafe-bakery-origen', title: 'Café, Bakery y productos de origen', pricing: 'Precio y oferta por confirmar', node: 'colonia' },
   { id: 'menus-litoral', title: 'Menús del litoral', pricing: 'Precio fijo por menú, por acordar', node: 'costa' },
   { id: 'cacao-origen', title: 'Cacao y sabores de origen', pricing: 'Precio y oferta por confirmar', node: 'costa' },
-  { id: 'consumo', title: 'Carta y consumo habitual', pricing: 'Según condiciones del prestador, por confirmar', node: null },
+  { id: 'consumo', title: 'Carta habitual', pricing: 'Según condiciones del prestador, por confirmar', node: null },
 ] as const;
 export type FoodOfferId = typeof foodOffers[number]['id'];
 export type ProviderOffer = { id: FoodOfferId; edition?: string; description: string };
@@ -84,6 +84,13 @@ export function foodRequestText(provider: FoodProvider, offer: ProviderOffer, re
     ...(request.hora ? ['Hora: ' + request.hora] : []),
     '👥 Personas: ' + request.personas,
     ...(request.notas.trim() ? ['Comentarios: ' + request.notas.trim()] : []),
-    '', 'Este es un ejemplo para visualizar una futura solicitud; no confirma reserva ni precio. No se ha enviado ningún mensaje.',
+    '', 'Solicitud de prueba: no confirma reserva ni precio.',
   ].join('\n');
 }
+
+// Mismo canal de contacto público que VIAJA utiliza en su pie de página.
+// Enviar el mensaje siempre es una decisión del usuario en WhatsApp.
+export function foodWhatsAppHref(message: string) {
+  return 'https://wa.me/573019900983?text=' + encodeURIComponent(message);
+}
+export const foodBusinessContactHref = foodWhatsAppHref('Hola Rei, tengo un establecimiento y quisiera conocer cómo participar en VIAJACon y comercializar mi oferta en VIAJA.');
