@@ -39,11 +39,11 @@ export default function HomePage() {
                   Descubre Venezuela a través de su patrimonio, su cultura y sus sabores.
                 </p>
                 <p className="mt-5 max-w-[490px] text-[15px] leading-[1.85] text-[#51443C] sm:text-base">
-                  Encuentra experiencias, gastronomía, alojamiento, transporte y programas para grupos. Explora destinos y solicita servicios durante todo el año.
+                  Elige dónde comer, qué vivir, dónde alojarte y cómo llegar. Solicita tus reservas en un solo lugar, con precio y condiciones confirmados antes de contratar.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <a href="#servicios" className="inline-flex min-h-12 items-center justify-center bg-[#720F22] px-7 text-sm font-semibold text-white transition hover:bg-[#8A1528]">Explorar VIAJA <span className="ml-3" aria-hidden="true">↗</span></a>
-                  <a href="#para-empresas" className="inline-flex min-h-12 items-center border-b border-[#720F22] text-sm font-semibold text-[#720F22] hover:text-[#A52E25]">Comercializa tus servicios</a>
+                  <a href="#para-empresas" className="inline-flex min-h-12 items-center border-b border-[#720F22] text-sm font-semibold text-[#720F22] hover:text-[#A52E25]">Vende con VIAJA</a>
                 </div>
                 <p className="mt-7 text-[11px] uppercase tracking-[0.18em] text-[#6D6058]">Demostrador comercial · Disponibilidad por confirmar</p>
               </div>
@@ -74,7 +74,7 @@ export default function HomePage() {
             <div className="mt-5 grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:grid-cols-7">
               {viajaSections.map(item => <a key={item.id} href={item.href} className="group flex min-h-[70px] items-center justify-between gap-2 border-t border-line py-3 text-primary-dark hover:border-primary-dark focus-visible:outline-2 focus-visible:outline-primary-dark"><span><span className="block text-sm font-semibold sm:text-base">{item.label}</span>{'description' in item && <span className="mt-1 block text-[11px] font-normal text-text-muted">{item.description}</span>}</span><span aria-hidden="true" className="text-xs text-primary-soft">↗</span></a>)}
             </div>
-            <p className="mt-4 text-sm text-text-muted">Consulta servicios todo el año o descubre las propuestas de VIAJACon. Disponibilidad y tarifas se confirman antes de contratar.</p>
+            <p className="mt-4 text-sm text-text-muted">Una plataforma para todo tu viaje. Experiencias de identidad cultural y patrimonial, con criterios de Sello Valor. Solicitudes asistidas por WhatsApp.</p>
           </div>
         </nav>
         <section className="border-b border-line bg-[#F3F0E9]">
@@ -162,7 +162,7 @@ export default function HomePage() {
             </div>
             <div className="max-w-lg space-y-6 pt-2 text-[15px] leading-[1.9] text-text-main sm:pt-12">
               <p>Elige la experiencia que despierta tu curiosidad, explora sus etapas y prepara un recorrido a tu ritmo.</p>
-              <p>VIAJA integra experiencias y servicios de distintos prestadores. Tú eliges; coordinamos la consulta, las condiciones y la contratación. VIAJACon activa nuevas propuestas que permanecen en el catálogo cuando sus prestadores lo acuerdan.</p>
+              <p>VIAJA reúne servicios de prestadores independientes. Elige, solicita y confirma el precio, las inclusiones y la disponibilidad antes de pagar. VIAJACon activa nuevas experiencias que pueden permanecer en el catálogo todo el año.</p>
               <a href="/#rutas" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark hover:text-primary">Elegir ruta gastronómica <span className="ml-3" aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -196,14 +196,19 @@ export default function HomePage() {
                 Para empresas, operadores e instituciones
               </p>
               <h2 id="va-ecosistema-title" className="max-w-xl font-[family-name:var(--font-editorial)] text-[clamp(2rem,3.5vw,3.2rem)] font-normal leading-[1.12] text-[#30231E]">
-                Comercializa tus servicios con VIAJA.
+                Recibe nuevas oportunidades de venta. Todo el año.
               </h2>
             </div>
             <div className="max-w-xl lg:pt-10">
               <p className="text-[15px] leading-[1.9] text-[#51443C] sm:text-base">
-                VIAJA es la plataforma comercial propia de Venezuela Auténtica. Los prestadores pueden comercializar sus servicios durante todo el año y participar en temporadas VIAJACon. Cada servicio contratado genera remuneración para sus prestadores y una comisión o tarifa de coordinación para VIAJA, según el acuerdo.
+                Integra tu restaurante, alojamiento, transporte o experiencia a VIAJA, la plataforma comercial de Venezuela Auténtica. Participa en las temporadas de 90 días de VIAJACon Venezuela y conserva un canal de comercialización más allá de cada edición.
               </p>
-              <a href="https://wa.me/573019900983?text=Hola%20Rei%2C%20quiero%20conocer%20las%20condiciones%20para%20comercializar%20mis%20servicios%20en%20VIAJA." target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-primary-dark px-6 text-sm font-semibold text-white hover:bg-primary">Consulta cómo participar ↗</a>
+              <div className="my-6 grid gap-4 border-y border-line py-5">
+                <div><p className="font-semibold text-primary-dark">Publica tu oferta</p><p className="mt-1 text-sm text-text-main">Define servicio, precio, capacidad y condiciones. Sello Valor orienta la selección por tradición, excelencia e inmersión.</p></div>
+                <div><p className="font-semibold text-primary-dark">Recibe solicitudes de clientes</p><p className="mt-1 text-sm text-text-main">VIAJA coordina las reservas y los programas de viajeros, hoteles y grupos MICE (reuniones, congresos e incentivos).</p></div>
+                <div><p className="font-semibold text-primary-dark">Genera ingresos por contratación</p><p className="mt-1 text-sm text-text-main">Tu negocio recibe la remuneración del servicio; VIAJA cobra la comisión o tarifa acordada por la intermediación. Confirmación y condiciones de pago antes de contratar.</p></div>
+              </div>
+              <a href="https://wa.me/573019900983?text=Hola%20Rei%2C%20quiero%20conocer%20las%20condiciones%20para%20comercializar%20mis%20servicios%20en%20VIAJA." target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-primary-dark px-6 text-sm font-semibold text-white hover:bg-primary">Quiero comercializar mi oferta ↗</a>
               <a
                 href="https://venezuela-autentica.vercel.app/"
                 target="_blank"
