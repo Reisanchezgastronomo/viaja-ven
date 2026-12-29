@@ -16,5 +16,10 @@ assert(home.includes('venezuela-autentica-original.png'));assert(fs.statSync('pu
 assert(home.includes('href="#para-empresas"')&&home.includes('id="para-empresas"'));
 assert(head.includes('aria-current={isActive')&&head.includes('100dvh-4rem'));
 assert(head.includes('inert={!mobileOpen}')&&head.includes('aria-controls="viaja-menu-movil"'));
-assert(home.includes('Colonia%20Tovar%2C%20estado%20Aragua%2C%20Venezuela.jpg'));
+const {territoryPhotos}=await import('../lib/editorial-media.ts');
+assert(home.includes('src={territoryPhotos.coloniaPortada.url}'));
+assert.equal(territoryPhotos.coloniaPortada.source,'https://commons.wikimedia.org/wiki/File:Colonia_Tovar,_estado_Aragua,_Venezuela.jpg');
+assert.equal(territoryPhotos.coloniaPortada.author,'Aldo Sánchez');
+assert.equal(territoryPhotos.coloniaPortada.license,'CC BY-SA 3.0');
+assert(fs.statSync('public'+territoryPhotos.coloniaPortada.url).size>0);
 console.log('OK: 7 secciones comunes, contexto corredor, navegación activa, acceso empresarial, activo original y menú móvil.');

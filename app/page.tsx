@@ -8,7 +8,8 @@ import RouteCard from '@/components/RouteCard';
 import SearchOverlay from '@/components/SearchOverlay';
 import { useScrollReveal } from '@/lib/useScrollReveal';
 import { routes } from '@/lib/mock/routes';
-import { zoowaArt } from '@/lib/editorial-media';
+import { zoowaArt, territoryPhotos } from '@/lib/editorial-media';
+import { foodHref, zoowaReference } from '@/lib/mock/food-directory';
 import { viajaSections } from '@/lib/viaja-navigation';
 
 
@@ -50,7 +51,7 @@ export default function HomePage() {
             </div>
             <div className="relative min-h-[360px] overflow-hidden bg-[#B5A69A] sm:min-h-[500px] lg:min-h-[710px]">
               <Image
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Colonia%20Tovar%2C%20estado%20Aragua%2C%20Venezuela.jpg"
+                src={territoryPhotos.coloniaPortada.url}
                 alt="Paisaje de montaña y chalets tradicionales de La Colonia Tovar, Aragua, Venezuela"
                 fill
                 unoptimized
@@ -59,7 +60,7 @@ export default function HomePage() {
                 className="object-cover object-center"
               />
               <div className="absolute bottom-0 inset-x-0 bg-[#251A13]/55 px-5 py-3 text-xs text-white sm:px-8">
-                La Colonia Tovar · Aragua
+                La Colonia Tovar · Aragua · <a href={territoryPhotos.coloniaPortada.source} className="underline" target="_blank" rel="noopener noreferrer">{territoryPhotos.coloniaPortada.author}</a> · <a href={territoryPhotos.coloniaPortada.licenseUrl} className="underline" target="_blank" rel="noopener noreferrer">{territoryPhotos.coloniaPortada.license}</a> · encuadre adaptado
               </div>
             </div>
           </div>
@@ -84,9 +85,9 @@ export default function HomePage() {
         </div>
         </nav>
         <section className="border-b border-line bg-[#F3F0E9]">
-          <div className="mx-auto grid max-w-7xl items-center gap-6 px-6 py-8 sm:grid-cols-[180px_1fr_auto]">
-            <figure className="m-0"><div className="relative aspect-[16/9] overflow-hidden"><Image src={zoowaArt.url} alt={zoowaArt.alt} fill sizes="(max-width:639px) 100vw,180px" className="object-cover"/></div><figcaption className="mt-1 text-[11px] text-text-muted">Ilustración VIAJACon</figcaption></figure><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">Programa de muestra · La Colonia Tovar</p><h2 className="mt-2 font-[family-name:var(--font-editorial)] text-3xl text-[#30231E]">Maestros del café y del horno</h2><p className="mt-2 text-sm text-text-main">Café de origen, oficio del horno y Zoowa Kaffee: una merienda de tradición coloniera. En temporada, Zoowa Kaffee se propone a precio fijo común; los programas completos se cotizan según sus servicios.</p></div>
-            <a href="/programas/maestros-cafe-horno" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark">Conocer el programa ↗</a>
+          <div className="mx-auto grid max-w-7xl items-center gap-6 px-6 py-8 md:grid-cols-[minmax(180px,240px)_1fr_auto]">
+            <figure className="m-0"><div className="relative aspect-[16/9] overflow-hidden"><Image src={zoowaArt.url} alt={zoowaArt.alt} fill sizes="(max-width:639px) 100vw,180px" className="object-cover"/></div><figcaption className="mt-1 text-[11px] text-text-muted">Ilustración VIAJACon</figcaption></figure><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-dark">VIAJACon · Merienda de tradición coloniera</p><h2 className="mt-2 font-[family-name:var(--font-editorial)] text-4xl text-[#30231E]">Zoowa Kaffee</h2><p className="mt-2 text-sm text-text-main">{zoowaReference.includes} Un mismo precio de temporada propuesto para distintos establecimientos, con sus propias expresiones de la tradición.</p><p className="mt-3 text-2xl font-semibold text-primary-dark tabular-nums">{zoowaReference.amount} <span className="text-sm font-normal">{zoowaReference.unit}</span></p><p className="mt-1 text-xs text-text-muted">{zoowaReference.status}. No es una tarifa vigente.</p></div>
+            <div className="flex flex-col items-start gap-2"><a href={foodHref({nodo:'colonia',oferta:'zoowa-kaffee',origen:'viajacon',edicion:'colonia-demo'})} className="inline-flex min-h-12 items-center justify-center bg-primary-dark px-5 text-sm font-semibold text-white hover:bg-primary">Ver Zoowa Kaffee ↗</a><a href="/programas/maestros-cafe-horno" className="inline-flex min-h-12 items-center border-b border-primary-dark text-sm font-semibold text-primary-dark">Maestros del café y del horno ↗</a></div>
           </div>
         </section>
 
@@ -204,6 +205,15 @@ export default function HomePage() {
               <h2 id="va-ecosistema-title" className="max-w-xl font-[family-name:var(--font-editorial)] text-[clamp(2rem,3.5vw,3.2rem)] font-normal leading-[1.12] text-[#30231E]">
                 Recibe nuevas oportunidades de venta. Todo el año.
               </h2>
+              <div className="mt-7 max-w-xl border-y border-line py-6">
+                <h3 className="font-[family-name:var(--font-editorial)] text-2xl text-[#30231E]">Así genera ingresos una reserva</h3>
+                <p className="mt-2 text-sm text-[#51443C]">Ejemplo ilustrativo: un traslado contratado por US$ 100.</p>
+                <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+                  {[['Cliente paga','US$ 100'],['Prestador recibe','US$ 90'],['VIAJA recibe','US$ 10']].map(([label,value])=><div key={label} className="border-l-2 border-primary-dark pl-3"><dt className="text-xs text-text-muted">{label}</dt><dd className="mt-1 font-[family-name:var(--font-editorial)] text-xl text-primary-dark tabular-nums">{value}</dd></div>)}
+                </dl>
+                <p className="mt-4 text-sm font-semibold text-[#30231E]">100 reservas similares: US$ 10.000 comercializados; US$ 9.000 para el prestador y US$ 1.000 para VIAJA.</p>
+                <p className="mt-2 text-xs leading-relaxed text-text-muted">Simulación aritmética, no tarifas, comisiones ni resultados comprometidos. Antes de costes e impuestos; el reparto real se pacta con cada empresa.</p>
+              </div>
             </div>
             <div className="max-w-xl lg:pt-10">
               <p className="text-[15px] leading-[1.9] text-[#51443C] sm:text-base">
@@ -211,7 +221,7 @@ export default function HomePage() {
               </p>
               <div className="my-6 grid gap-4 border-y border-line py-5">
                 <div id="sello-valor" className="scroll-mt-28"><p className="font-semibold text-primary-dark">Prepara y diferencia tu oferta con Sello Valor</p><p className="mt-1 text-sm text-text-main">Define el precio, la capacidad y lo que incluye. MASTERITY OPS prepara y acompaña la operación; evaluamos identidad patrimonial, tradición, excelencia e inmersión según el alcance. Los servicios complementarios se verifican con criterios adecuados a su función. Solo las ofertas que superen los controles podrán comercializarse.</p></div>
-                <div><p className="font-semibold text-primary-dark">Recibe solicitudes de clientes</p><p className="mt-1 text-sm text-text-main">Recibe solicitudes de viajeros, hoteles y grupos MICE (reuniones, congresos e incentivos). VIAJA coordina la cotización y la contratación.</p></div>
+                <div><p className="font-semibold text-primary-dark">Recibe solicitudes de clientes</p><p className="mt-1 text-sm text-text-main">Accede a viajeros, hoteles y grupos MICE (reuniones, congresos e incentivos). VIAJA coordina la cotización y la contratación.</p></div>
                 <div><p className="font-semibold text-primary-dark">Genera ingresos por contratación</p><p className="mt-1 text-sm text-text-main">Tu negocio recibe la remuneración del servicio; VIAJA cobra la comisión o tarifa acordada por la intermediación. Confirmación y condiciones de pago antes de contratar.</p></div>
               </div>
               <a href="https://wa.me/573019900983?text=Hola%20Rei%2C%20quiero%20conocer%20las%20condiciones%20para%20comercializar%20mis%20servicios%20en%20VIAJA." target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-primary-dark px-6 text-sm font-semibold text-white hover:bg-primary">Quiero integrar mi empresa ↗</a>

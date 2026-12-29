@@ -2,6 +2,7 @@
 
 import {miceHref,micePrograms} from '@/lib/mock/mice-directory';
 import CommercialTerms from '@/components/CommercialTerms';
+import {zoowaReference} from '@/lib/mock/food-directory';
 import Link from 'next/link';
 import Image from 'next/image';
 import {useSearchParams,useRouter} from 'next/navigation';
@@ -32,7 +33,7 @@ export default function ProgramDirectory(){
           <p className="mt-6 mb-4 text-xs font-semibold text-primary uppercase tracking-[0.22em]">{foodNodeName(activity.node)} · {activity.type}</p>
           <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">{activity.title}</h1>
           <p className="text-base text-text-main max-w-2xl leading-relaxed">{activity.summary}</p>
-          <p className="mt-4 text-sm text-text-muted">Propuesta de programación · Fecha, sede, cupos y precio por confirmar.</p>
+          {activity.id==='zoowa-kaffee'&&<div className="mt-4 border-l-2 border-primary-dark pl-4"><p className="text-2xl font-semibold text-primary-dark">{zoowaReference.amount} <span className="text-sm font-normal">{zoowaReference.unit}</span></p><p className="mt-1 text-xs text-text-muted">{zoowaReference.status}.</p><p className="mt-2 text-sm text-text-main">{zoowaReference.includes}</p></div>}<p className="mt-4 text-sm text-text-muted">Propuesta de programación · Fecha, sede, cupos y precio por confirmar.</p>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid gap-8 lg:grid-cols-2">
@@ -81,7 +82,7 @@ function ProgramCard({activity:a,selection}:{activity:ProgramActivity;selection:
     <ProgramPhoto activity={a}/>
     <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#720F22]">{foodNodeName(a.node)} · {a.type}</p>
     <h2 className="mt-2 font-[family-name:var(--font-editorial)] text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.14] text-[#30231E]"><Link href={path}>{a.title}</Link></h2>
-    <p className="mt-3 text-sm leading-[1.7] text-[#6D6058]">{a.summary}</p>
+    <p className="mt-3 text-sm leading-[1.7] text-[#6D6058]">{a.summary}</p>{a.id==='zoowa-kaffee'&&<p className="mt-3 text-sm font-semibold text-primary-dark">{zoowaReference.amount} {zoowaReference.unit}<span className="block text-xs font-normal text-text-muted">{zoowaReference.status}</span></p>}
     <p className="mt-4 text-xs text-text-muted">{programScope(a)==='permanente'?'Consulta todo el año':'Temporada VIAJACon'} · Fecha y precio por confirmar</p>
     <Link href={path} className="mt-auto self-start pt-5 text-sm font-semibold text-[#720F22] underline underline-offset-4">Ver actividad</Link>
   </article>;

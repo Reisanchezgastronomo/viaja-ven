@@ -1,6 +1,6 @@
 'use client';
 
-import {zoowaArt} from '@/lib/editorial-media';
+import {zoowaArt, territoryPhotos} from '@/lib/editorial-media';
 import CommercialTerms from '@/components/CommercialTerms';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -10,7 +10,7 @@ import CatalogRequest from '@/components/CatalogRequest';
 import { experiences } from '@/lib/mock/experiences';
 import {
   foodDestinations, foodProviders, foodOffers, foodHref, foodNodeName, foodOffer,
-  foodOfferDefinition, promotionReference, selectedProviders, validateFoodRequest, foodRequestText, foodBusinessContactHref,
+  foodOfferDefinition, zoowaReference, promotionReference, selectedProviders, validateFoodRequest, foodRequestText, foodBusinessContactHref,
   type FoodProvider, type ProviderOffer, type FoodSelection,
 } from '@/lib/mock/food-directory';
 
@@ -49,10 +49,10 @@ export default function FoodDirectory() {
           <div className="mt-4 space-y-3">{options.map(o => {
             const d = foodOfferDefinition(o.id);
             return <Link key={o.id} href={foodHref({...selection, nodo: provider.node, prestador: provider.id, oferta: o.id})} aria-current={validOffer?.id === o.id ? 'page' : undefined} className={`block border p-4 bg-[#FFFCF8] text-[#30231E] ${validOffer?.id === o.id ? 'border-primary-dark' : 'border-line hover:border-primary-dark'}`}>
-              <h3 className="font-semibold text-[#720F22]">{d.title}</h3><p className="mt-2 text-sm text-text-main">{o.description}</p><p className="mt-2 text-xs text-text-muted">{d.pricing}</p>
+              <h3 className="font-semibold text-[#720F22]">{d.title}</h3><p className="mt-2 text-sm text-text-main">{o.description}</p><p className="mt-2 text-xs text-text-muted">{d.pricing}</p>{o.id==='zoowa-kaffee'&&<ZoowaPrice/>}
             </Link>
           })}</div>
-          <CommercialTerms section="comer" includes={validOffer?.description} unit={validOffer?.id==='consumo'?'Según carta o producto':undefined} scope={validOffer?.edition?'Propuesta de edición':'Consulta durante todo el año'}/>
+          <CommercialTerms section="comer" includes={validOffer?.id==='zoowa-kaffee'?zoowaReference.includes:validOffer?.description} unit={validOffer?.id==='zoowa-kaffee'?'Por persona':validOffer?.id==='consumo'?'Según carta o producto':undefined} scope={validOffer?.edition?'Propuesta de edición':'Consulta durante todo el año'}/>
         </div>
         {validOffer ? <FoodReservation key={provider.id + ':' + validOffer.id + ':' + (selection.promocion||'')} provider={provider} offer={validOffer} source={selection.origen} promotion={selection.promocion}/> :
           <section className="border-y border-line bg-[#FFFCF8] px-4 py-8 sm:px-6"><h2 className="text-2xl text-[#30231E]">Elige una oferta</h2><p className="mt-3 text-text-muted">Selecciona el menú, merienda o consumo que deseas solicitar. VIAJA coordina la disponibilidad con el establecimiento.</p></section>}
@@ -68,6 +68,7 @@ export default function FoodDirectory() {
         <p className="text-base text-text-main max-w-2xl leading-relaxed">Descubre restaurantes, cafeterías, panaderías y productos de origen. Menús y Zoowa Kaffee a precio fijo por acordar durante VIAJACon; consulta también la oferta habitual todo el año. Elige y solicita una cotización en VIAJA.</p>
         {editionSource && <p className="mt-4 text-sm font-semibold text-primary-dark">Desde VIAJACon Venezuela · temporada de turismo gastronómico en preparación</p>}
         <p className="mt-4 text-sm text-text-muted">Catálogo de muestra: los establecimientos, los precios y las reservas no están confirmados.</p>
+        {(node==='all'||node==='colonia')&&(activeOffer==='all'||activeOffer==='zoowa-kaffee')&&types.some(o=>o.id==='zoowa-kaffee')&&<div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-l-2 border-primary-dark pl-4"><div><p className="font-semibold text-primary-dark">Zoowa Kaffee · Una merienda, un precio común propuesto</p><ZoowaPrice/></div><Link href={foodHref({...selection,nodo:'colonia',oferta:'zoowa-kaffee',prestador:undefined})} className="text-sm font-semibold text-primary-dark underline underline-offset-4">Ver establecimientos ↗</Link></div>}
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-7">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1 xl:gap-6">
@@ -92,9 +93,12 @@ export default function FoodDirectory() {
   </div>;
 }
 
+function ZoowaPrice(){return <div className="mt-2"><p className="font-semibold text-primary-dark tabular-nums">{zoowaReference.amount} <span className="text-xs font-normal">{zoowaReference.unit}</span></p><p className="mt-1 text-xs leading-relaxed text-text-muted">{zoowaReference.status}.</p></div>}
+
 function ProviderPhoto({provider,offer}: {provider: FoodProvider; offer?:string}) {
   if(offer==='zoowa-kaffee')return <figure className="m-0"><div className="relative aspect-[4/3] overflow-hidden bg-[#DED6CD]"><Image src={zoowaArt.url} alt={zoowaArt.alt} fill quality={85} sizes="(max-width:639px) 100vw,33vw" className="object-cover"/></div><figcaption className="mt-1 text-xs text-text-muted">{zoowaArt.caption}</figcaption></figure>;
   const exp = experiences.find(e => e.slug === provider.photoExperience);
+  if (!exp && provider.node==='costa') {const p=territoryPhotos.cocinaLitoral;return <figure className="m-0"><div className="relative aspect-[4/3] overflow-hidden"><Image src={p.url} alt={p.alt} fill quality={85} sizes="(max-width:639px) 100vw,33vw" className="object-cover"/></div><figcaption className="mt-1 text-xs text-text-muted">{p.caption} · <a href={p.source} target="_blank" rel="noopener noreferrer">{p.author}</a> · <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a></figcaption></figure>}
   if (!exp) return <div className="border border-line bg-[#F3F0E9] px-4 py-6 text-sm text-text-muted">Fotografía del establecimiento pendiente.</div>;
   return <figure className="m-0">
     <div className="relative aspect-[4/3] overflow-hidden bg-[#DED6CD]">
@@ -113,11 +117,11 @@ function ProviderCard({provider, selection, activeOffer}: {provider: FoodProvide
     <h2 className="mt-2 font-[family-name:var(--font-editorial)] text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.14] text-[#30231E]"><Link href={href}>{provider.name}</Link></h2>
     <p className="mt-3 text-sm leading-[1.7] text-[#6D6058]">{provider.description}</p>
     <ul className="mt-4 space-y-1 text-xs text-text-main">{matching.map(o => <li key={o.id}>{foodOfferDefinition(o.id).title}</li>)}</ul>
-    <Link href={href} className="mt-auto self-start pt-5 text-sm font-semibold text-[#720F22] underline underline-offset-4">Ver opciones</Link>
+    {matching.some(o=>o.id==='zoowa-kaffee')&&<ZoowaPrice/>}<Link href={href} className="mt-auto self-start pt-5 text-sm font-semibold text-[#720F22] underline underline-offset-4">Ver opciones</Link>
   </article>;
 }
 
 function FoodReservation({provider, offer, source, promotion}: {provider: FoodProvider; offer: ProviderOffer; source?: string; promotion?:string}) {
   const reference=promotionReference(promotion,provider.node,'comer',offer.id,offer.edition);
-  return <CatalogRequest title={foodOfferDefinition(offer.id).title} description={(reference ? 'Promoción consultada: '+reference+'. ' : '')+foodOfferDefinition(offer.id).pricing + '. El prestador deberá confirmar.'} validate={validateFoodRequest} buildMessage={request=>foodRequestText(provider,offer,request,source,promotion)}/>;
+  return <CatalogRequest title={foodOfferDefinition(offer.id).title} description={(reference ? 'Promoción consultada: '+reference+'. ' : '')+(offer.id==='zoowa-kaffee'?zoowaReference.amount+' '+zoowaReference.unit+' · '+zoowaReference.status+'. '+zoowaReference.includes:foodOfferDefinition(offer.id).pricing) + '. El prestador deberá confirmar.'} validate={validateFoodRequest} buildMessage={request=>foodRequestText(provider,offer,request,source,promotion)}/>;
 }

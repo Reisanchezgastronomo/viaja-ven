@@ -592,3 +592,18 @@ assert.match(nextConfigSource, /permanent: true/, 'Redirección editorial establ
 process.stdout.write('VIAJA · enlace antiguo redirige de forma permanente y conserva rutas: OK\\n');
 
 process.stdout.write('VIAJA · enlace /costa y metadatos sociales por destino: OK\n');
+
+// Precisión comercial: compartir hipótesis de precio sin convertirlas en tarifa.
+const foodPrecision = read('lib/mock/food-directory.ts');
+assert.match(foodPrecision,/US\$ 9,99/);
+assert.match(foodPrecision,/Precio objetivo de demostración/);
+assert.match(foodPrecision,/Precio objetivo consultado:/);
+for (const path of ['app/page.tsx','app/explore/FoodDirectory.tsx','app/explore/ProgramDirectory.tsx','app/explore/PromotionDirectory.tsx']) {
+  const source=read(path);assert.match(source,/zoowaReference\.amount/);assert.match(source,/zoowaReference\.status/);
+}
+assert.match(homeCode,/US\$ 100/);assert.match(homeCode,/US\$ 90/);assert.match(homeCode,/US\$ 10/);assert.match(homeCode,/Simulación aritmética/);
+const photoPrecision=read('lib/editorial-media.ts');
+for (const f of ['transporte-minibus','transporte-mulas','transporte-pittier','colonia-portada','cocina-litoral']) {
+  assert.ok(photoPrecision.includes('/images/editorial/'+f+'.webp'));
+}
+process.stdout.write('VIAJA · precisión precio-valor, economía demostrativa y activos con procedencia: OK\n');

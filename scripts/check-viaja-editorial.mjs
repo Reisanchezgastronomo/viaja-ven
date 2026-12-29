@@ -9,7 +9,11 @@ assert(home.includes('Tricolor venezolano con ocho estrellas')&&home.includes('v
 const stars=home.match(/\[\s*\[263,129\].*?\]\s*\.map/s);assert(stars);assert.equal((stars[0].match(/\[\d+,\d+\]/g)||[]).length,8);
 assert(home.includes('Zoowa Kaffee')&&home.includes('zoowaArt.url'));
 const zoowa=programActivities.find(a=>a.id==='zoowa-kaffee');assert.equal(zoowa.title,'Zoowa Kaffee');assert(zoowa.details.join(' ').includes('reconocimiento'));assert.equal(zoowa.photo.url,zoowaArt.url);assert(fs.statSync('public'+zoowaArt.url).size>0);assert(zoowaArt.caption.includes('Ilustración'));
-for(const photo of Object.values(territoryPhotos)){assert(photo.url.startsWith('https://upload.wikimedia.org/'));assert(photo.source.includes('commons.wikimedia.org/wiki/File:'));assert(photo.author&&photo.licenseUrl&&photo.license);}
+for(const photo of Object.values(territoryPhotos)){if(photo.url.startsWith('/images/editorial/'))assert(fs.statSync('public'+photo.url).size>0);else assert(photo.url.startsWith('https://upload.wikimedia.org/'));assert(photo.source.includes('commons.wikimedia.org/wiki/File:')||photo.source.startsWith('https://www.pexels.com/photo/'));assert(photo.author&&photo.licenseUrl&&photo.license);}
+assert.equal(territoryPhotos.mulas.source,'https://www.pexels.com/photo/off-road-adventure-with-a-dune-buggy-on-sandy-trail-31234513/');
+assert.equal(territoryPhotos.mulas.licenseUrl,'https://www.pexels.com/license/');
+assert(territoryPhotos.minibus.caption.includes('Bali'));
+assert(territoryPhotos.cocinaLitoral.caption.includes('Isla Margarita'));
 for(const file of ['app/programas/maestros-cafe-horno/page.tsx','app/explore/MiceDirectory.tsx']){const s=fs.readFileSync(file,'utf8');assert(s.includes('Zoowa Kaffee · Merienda de tradición coloniera')&&s.includes('reconocimiento')&&s.includes('precio común'));}
 assert(fs.readFileSync('app/explore/MiceDirectory.tsx','utf8').includes('turismo de reuniones, viajes de incentivo, congresos y exposiciones'));
 assert(programActivities.find(a=>a.id==='cepe-cacao-y-mar').photo.url===territoryPhotos.cepe.url);

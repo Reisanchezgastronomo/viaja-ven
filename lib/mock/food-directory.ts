@@ -6,6 +6,14 @@ export const foodDestinations = [
   { id: 'costa', name: 'Montaña, Cacao y Mar' },
 ] as const;
 export type FoodNode = typeof foodDestinations[number]['id'];
+// Hipótesis comercial para la edición de muestra: no es una tarifa ni se cobra.
+export const zoowaReference = {
+  amount: 'US$ 9,99',
+  unit: 'por persona',
+  status: 'Precio objetivo de demostración · por acordar',
+  includes: 'Café, pan artesanal, queso, mantequilla o conserva y un dulce de tradición.',
+  condition: 'Composición mínima propuesta y precio común sujetos a acuerdo con los establecimientos de VIAJACon.',
+} as const;
 export const foodOffers = [
   { id: 'menu-viajacon', title: 'Menús VIAJACon', pricing: 'Precio fijo por menú, por acordar', node: 'colonia' },
   { id: 'zoowa-kaffee', title: 'Zoowa Kaffee · Merienda tradicional', pricing: 'Merienda a precio fijo común, por acordar', node: 'colonia' },
@@ -100,6 +108,7 @@ export function foodRequestText(provider: FoodProvider, offer: ProviderOffer, re
     'Destino: ' + foodNodeName(provider.node),
     'Establecimiento: ' + provider.name,
     'Oferta: ' + foodOfferDefinition(offer.id).title,
+    ...(offer.id === 'zoowa-kaffee' ? ['Precio objetivo consultado: '+zoowaReference.amount+' '+zoowaReference.unit+' (referencia de demostración; por confirmar).'] : []),
     ...promotionRequestLine(promotion,provider.node,'comer',offer.id,offer.edition),
     ...(offer.edition ? ['Edición de muestra: ' + offer.edition] : []),
     ...(source === 'viajacon' ? ['Origen de la solicitud: VIAJACon Venezuela'] : []),

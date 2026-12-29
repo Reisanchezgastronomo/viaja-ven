@@ -1,6 +1,7 @@
 'use client';
 import {zoowaArt} from '@/lib/editorial-media';
 import CommercialTerms from '@/components/CommercialTerms';
+import {zoowaReference} from '@/lib/mock/food-directory';
 import Link from 'next/link';
 import Image from 'next/image';
 import {useRouter,useSearchParams} from 'next/navigation';
@@ -36,11 +37,11 @@ export default function PromotionDirectory(){
    <p className="mt-4 text-sm text-text-muted">{promotionEdition(promotion)?'Propuesta de edición':'Consulta todo el año'} · Beneficio, vigencia y disponibilidad por confirmar.</p>
   </div></div>
   <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid gap-8 lg:grid-cols-2">
-   <div><PromotionPhoto promotion={promotion}/><h2 className="mt-6 text-2xl font-normal text-[#30231E]">Beneficio propuesto</h2><p className="mt-4 text-sm leading-relaxed text-text-main">{promotion.benefit}</p></div>
+   <div><PromotionPhoto promotion={promotion}/><h2 className="mt-6 text-2xl font-normal text-[#30231E]">Beneficio propuesto</h2><p className="mt-4 text-sm leading-relaxed text-text-main">{promotion.benefit}</p>{promotion.id==='colonia-saborea-mas'&&<p className="mt-4 font-semibold text-primary-dark">Zoowa Kaffee · {zoowaReference.amount} {zoowaReference.unit}<span className="block text-xs font-normal text-text-muted">{zoowaReference.status}</span></p>}</div>
    <section className="order-first lg:order-none border border-line bg-[#FFFCF8] p-6 sm:p-8">
     <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-primary-dark">Consulta en VIAJA</p>
     <h2 className="text-2xl font-normal text-[#30231E]">Elige cómo disfrutarla</h2>
-    <p className="mt-3 text-sm text-text-muted">Selecciona una propuesta y prepara una solicitud al prestador. VIAJA identificaría el beneficio consultado.</p>
+    <p className="mt-3 text-sm text-text-muted">Elige el servicio: VIAJA coordina una cotización con las inclusiones, el precio total y el beneficio propuesto, antes de contratar.</p>
     <CommercialTerms section="ofertas" includes={promotion.benefit}/>
     <div className="mt-6 space-y-3">{promotion.targets.map((target,i)=><Link key={target} href={promotionTargetHref(promotion,target,selection.origen)} className="flex min-h-12 items-center justify-center bg-primary-dark px-5 py-3 text-center font-medium text-white hover:bg-primary">{promotion.links[i]}</Link>)}</div>
     <p className="mt-4 text-xs text-text-muted">No hay descuentos, códigos promocionales, precios ni cupos confirmados. La solicitud no constituye reserva ni pago.</p>
@@ -52,7 +53,7 @@ export default function PromotionDirectory(){
    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
     <p className="text-xs font-semibold text-primary uppercase tracking-[0.22em] mb-4">VIAJA · Beneficios y escapadas</p>
     <h1 className="font-[family-name:var(--font-editorial)] font-normal text-4xl sm:text-6xl text-[#30231E] mb-2">Ofertas y <span className="text-[#A52E25]">atracciones</span></h1>
-    <p className="text-base text-text-main max-w-2xl leading-relaxed">Tu experiencia continúa más allá de la mesa. Explora menús especiales, escapadas y actividades para disfrutar más de cada destino.</p>
+    <p className="text-base text-text-main max-w-2xl leading-relaxed">Combina más por tu viaje: menús de precio cerrado, escapadas con experiencias y actividades especiales. Consulta qué incluye cada propuesta y su precio total antes de contratar.</p>
     <p className="mt-4 text-sm text-text-muted">Propuestas durante todo el año y de temporada VIAJACon. Beneficios, participantes, fechas y precios por confirmar.</p>
    </div>
    <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-7">
@@ -71,5 +72,5 @@ export default function PromotionDirectory(){
 }
 function PromotionCard({promotion:p,selection}:{promotion:Promotion;selection:PromotionSelection}){
  const href=promotionHref({...selection,nodo:p.node,promocion:p.id});
- return <article className="group flex min-w-0 flex-col border-b border-[#DCD2C8] bg-[#FFFCF8] pb-6"><PromotionPhoto promotion={p}/><p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#720F22]">{foodNodeName(p.node)} · {promotionKindName(p.kind)}</p><h2 className="mt-2 font-[family-name:var(--font-editorial)] text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.14] text-[#30231E]"><Link href={href}>{p.title}</Link></h2><p className="mt-3 text-sm leading-[1.7] text-[#6D6058]">{p.summary}</p><p className="mt-4 text-xs text-text-muted">{promotionEdition(p)?'Temporada VIAJACon':'Consulta todo el año'} · Beneficio y vigencia por confirmar</p><Link href={href} className="mt-auto self-start pt-5 text-sm font-semibold text-[#720F22] underline underline-offset-4">Ver propuesta</Link></article>;
+ return <article className="group flex min-w-0 flex-col border-b border-[#DCD2C8] bg-[#FFFCF8] pb-6"><PromotionPhoto promotion={p}/><p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#720F22]">{foodNodeName(p.node)} · {promotionKindName(p.kind)}</p><h2 className="mt-2 font-[family-name:var(--font-editorial)] text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.14] text-[#30231E]"><Link href={href}>{p.title}</Link></h2><p className="mt-3 text-sm leading-[1.7] text-[#6D6058]">{p.summary}</p>{p.id==='colonia-saborea-mas'&&<p className="mt-3 text-sm font-semibold text-primary-dark">Zoowa Kaffee · {zoowaReference.amount} {zoowaReference.unit}<span className="block text-xs font-normal text-text-muted">{zoowaReference.status}</span></p>}<p className="mt-4 text-xs text-text-muted">{promotionEdition(p)?'Temporada VIAJACon':'Consulta todo el año'} · Beneficio y vigencia por confirmar</p><Link href={href} className="mt-auto self-start pt-5 text-sm font-semibold text-[#720F22] underline underline-offset-4">Ver propuesta</Link></article>;
 }
